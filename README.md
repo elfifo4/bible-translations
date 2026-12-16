@@ -48,3 +48,6 @@ The full Bible-RAG reference and actual app inventory (all 929 original chapter 
     python scripts/verify_app_inventory.py --assets /path/to/allChapters --package build/jps1917/v1/tanakh.json.gz
 
 The full direct app check succeeded. Both approvals are recorded and the [shared production deployment](https://github.com/elfifo4/bible-translations/actions/runs/49882905211) verified both live packages. To build BSB candidate after building JPS, run `python scripts/build_bsb.py`. Both editions use the same schema and target references; source identifiers are edition-specific.
+
+## Verse partition research (unreleased)
+See [design](docs/VERSE_PARTITIONING.md), [reference behavior](docs/PARTITION_ALGORITHM.md), [validation](docs/PARTITION_VALIDATION.md), [app integration](docs/APP_INTEGRATION.md) and [Claude prompt](docs/CLAUDE_APP_IMPLEMENTATION_PROMPT.md). Production remains v1.
