@@ -5,5 +5,6 @@
   "approvedReferenceSha256": "c61f116948ce3eca9103560e39459231686fbc8f450403b3f729d7918491829f",
   "approvedPackageSha256": "a120f6f2d17af9eef9356f13c59ee2737b3e88782f47a1f50cb4b5a7d00a4f29",
   "approvedAppReferenceSha256": "b43d23e1bb43ac1a59cf5f6c2daa2707489872bf6573aa2c217ddc924dd344e0",
-  "appReferenceReviewed": false
+  "appReferenceReviewed": true,
+  "approvedAppInventorySha256": "8f4cdf098fcc56b50074eb566eb62faae03e817875c65c01127c1772d63a2143"
 }

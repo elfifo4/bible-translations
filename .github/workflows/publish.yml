@@ -1,6 +1,9 @@
 name: Publish reviewed editions
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['config/release.json']
 permissions:
   contents: read
   pages: write
@@ -29,3 +32,5 @@ jobs:
           path: build
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verify public manifest and package
+        run: python scripts/verify_published.py

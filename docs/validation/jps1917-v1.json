@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "editionId": "jps1917",
+  "version": 1,
+  "method": "Extract packaged assets from existing Windows installer; independently compare sorted filename/Git blob SHA fingerprint against current app Git tree; count sof pasuq and compare all chapter/verse IDs.",
+  "appChapterCount": 929,
+  "appAssetBytes": 5963456,
+  "appInventorySha256": "8f4cdf098fcc56b50074eb566eb62faae03e817875c65c01127c1772d63a2143",
+  "packageSha256": "a120f6f2d17af9eef9356f13c59ee2737b3e88782f47a1f50cb4b5a7d00a4f29",
+  "appVerseCount": 23202,
+  "packageVerseCount": 23202,
+  "missing": [],
+  "extra": [],
+  "duplicates": 0,
+  "semanticReview": "Not a verse-by-verse semantic review; prior 11 targeted anchors passed.",
+  "verifiedOn": "2026-12-16"
+}
