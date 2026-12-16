@@ -37,3 +37,8 @@ Run 49781346275 succeeded (13 tests); Bible-RAG reference contains 23,202 verses
 
 ## JPS + BSB release task — 2026-12-16
 User authorized full app inventory verification (read-only), JPS publication, BSB Old Testament import, then shared catalog publication. Work on `work/jps-bsb-catalog`. Preserve release gates and immutable JPS bytes. Step 1 in progress; steps 2–3 pending. No app changes. Check Pages access and workflow dispatch capability before claiming publication.
+
+### Step 1 checkpoint
+Pinned private app master commit 6ba3df43b739e87a5250e4af3bd84408d719722d, directory shared/src/commonMain/moko-resources/assets/allChapters: all 929 filenames listed. Six additional files read by exact SHA and verse endings counted (1 Kings chapters 1–6: 53, 46, 28, 20, 32, 38). Full file-content audit remains incomplete: connector returns no bulk archive; 30-file batch hit per-call limit; container cannot resolve external DNS. Do not flip appReferenceReviewed. Pages settings and workflow dispatch are not exposed by connected GitHub actions. No production publication verified.
+### Step 2 checkpoint
+BSB selected from eBible engbsb USFM, https://ebible.org/bible/details.php?id=engbsb (source files dated 2026-12-07) and publisher https://berean.bible/licensing.htm (public domain since 2023-04-30). Import OT only. Preserve exact verse text, separate source refs, flag non-trivial splits and superscriptions for human review. Candidate mapping based on JPS English-numbered references is provisional, not evidence of equivalent BSB verse divisions. No BSB release before real archive, complete coverage and independent review.
