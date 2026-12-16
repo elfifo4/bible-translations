@@ -14,7 +14,7 @@ class ImportTests(unittest.TestCase):
         rows = parse_usfm("\\id MAL\n\\c 4\n\\v 1 \\va 3-19\\va* Text")
         self.assertEqual(rows[0]["target"], "MAL.3.19")
     def test_notes_and_continuation(self):
-        rows = parse_usfm("\\id GEN\n\\c 1\n\\v 1 In the \nd LORD\nd* \\f + \\ft note\\f* \n\\q1 beginning.\n\\s1 Heading\n\\v 2 Text")
+        rows = parse_usfm("\\id GEN\n\\c 1\n\\v 1 In the \\nd LORD\\nd* \\f + \\ft note\\f* \n\\q1 beginning.\n\\s1 Heading\n\\v 2 Text")
         self.assertEqual(rows[0]["text"], "In the LORD beginning.")
     def test_unknown_marker_rejected(self):
         with self.assertRaises(ValueError):
