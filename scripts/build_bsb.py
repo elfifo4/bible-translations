@@ -122,11 +122,13 @@ def candidate(rows, titles, jps, overrides, combined_titles=()):
     unknown = set(overrides)-reviewed
     if unknown:
         raise ValueError(f"Unknown source overrides: {sorted(unknown)}")
-    missing_source = sorted(set(source_to_targets)-seen,key=sort_ref)
+    known_source = set(source_to_targets) | original_only
+    missing_source = sorted(known_source-seen,key=sort_ref)
+    unexpected_source = sorted(seen-known_source,key=sort_ref)
     missing = sorted(expected-mapped.keys(),key=sort_ref)
     audit = {"sourceVerseCount":len(rows),"mappedVerseCount":len(mapped),
              "referenceVerseCount":len(expected),"missing":missing,"issues":issues,
-             "missingJpsSourceRefs":missing_source,"unusedSuperscriptions":sorted(set(titles)-used_titles,key=sort_ref),
+             "missingJpsSourceRefs":missing_source,"unexpectedSourceRefs":unexpected_source,"unusedSuperscriptions":sorted(set(titles)-used_titles,key=sort_ref),
              "sourceOnlyCount":len(source_only)}
     return mapped, audit, source_only
 
@@ -145,6 +147,8 @@ def main():
     source_hash=digest(archive.read_bytes())
     rows,titles=read_bsb(archive)
     mapped,audit,source_only=candidate(rows,titles,jps,overrides,review.get("combinedSuperscriptions",[]))
+    anchors = {"GEN.1.1":"In the beginning", "JOL.4.1":"restore Judah and Jerusalem", "MAL.3.19":"burning like a furnace", "PSA.3.1":"Absalom", "PSA.3.2":"my foes", "PSA.51.2":"Nathan the prophet", "PSA.51.3":"Have mercy on me", "EXO.20.12":"You shall not steal", "1SA.21.1":"Jonathan went back into the city", "JOS.21.36":"tribe of Gad", "ISA.63.19":"rend the heavens"}
+    audit["anchorChecks"]={k:phrase in mapped.get(k,{}).get("text","") for k,phrase in anchors.items()}
     audit["sourceSha256"]=source_hash
     audit["jpsReferencePackageSha256"]=digest(jps_path.read_bytes())
     # Preserve all source text and headings for review, including unresolved rows.
@@ -175,7 +179,7 @@ def main():
         manifest=json.loads(manifest_path.read_text())
         if manifest["editions"] != jps_manifest["editions"] or len(manifest["editions"])!=1:
             raise SystemExit("BSB RELEASE BLOCKED: expected approved JPS-only manifest")
-        if (audit["missing"] or audit["issues"] or audit["missingJpsSourceRefs"] or audit["unusedSuperscriptions"]
+        if (audit["missing"] or audit["issues"] or audit["missingJpsSourceRefs"] or audit["unexpectedSourceRefs"] or audit["unusedSuperscriptions"] or not all(audit["anchorChecks"].values())
                 or cfg["mappingReviewed"] is not True or cfg["approvedSourceSha256"]!=source_hash
                 or cfg["approvedPackageSha256"]!=entry["sha256"]
                 or cfg["approvedJpsPackageSha256"]!=audit["jpsReferencePackageSha256"]):
