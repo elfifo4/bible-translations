@@ -1,12 +1,11 @@
 name: Publish reviewed editions
 on:
   workflow_dispatch:
-    inputs:
-      include_bsb:
-        description: 'Include independently approved BSB edition'
-        type: boolean
-        default: false
-        required: true
+  push:
+    branches: [main]
+    paths:
+      - 'config/release.json'
+      - 'config/bsb-release.json'
 permissions:
   contents: read
   pages: write
@@ -28,8 +27,11 @@ jobs:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -v
       - run: python scripts/build.py --release
-      - if: inputs.include_bsb
-        run: python scripts/build_bsb.py --release
+      - name: Include BSB only if reviewed
+        run: |
+          if python -c 'import json,sys; sys.exit(not json.load(open("config/bsb-release.json"))["mappingReviewed"])'; then
+            python scripts/build_bsb.py --release
+          fi
       - run: rm -f build/candidate-manifest.json build/audit.json build/source-hashes.json build/source-rows.json.gz build/engjps_usfm.zip build/bsb-candidate-manifest.json build/bsb-audit.json build/bsb-source-rows.json.gz
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
@@ -37,3 +39,5 @@ jobs:
           path: build
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Verify public catalog and every payload
+        run: python scripts/verify_public.py
