@@ -1,8 +1,8 @@
 {
   "editionId": "bsb",
   "version": 1,
-  "mappingReviewed": false,
-  "approvedSourceSha256": null,
-  "approvedPackageSha256": null,
-  "approvedJpsPackageSha256": null
+  "mappingReviewed": true,
+  "approvedSourceSha256": "6afa872ce853160e8ef3b7c8f7a18fcaf37ee1de97ec1dd1fab272275e860564",
+  "approvedPackageSha256": "4cbb02838a53b6e77a7b9fb1551f419bf9240f3b6cee12feba3286815601cc2b",
+  "approvedJpsPackageSha256": "a120f6f2d17af9eef9356f13c59ee2737b3e88782f47a1f50cb4b5a7d00a4f29"
 }
