@@ -19,3 +19,8 @@ README, license/notice, schema docs, importer and tests, review config, CI candi
 3. After independent review set source/reference/package SHA-256 and appReferenceReviewed in config/release.json. Preserve immutable v1 bytes; bump version for changes. Run unit/integration validation.
 4. Enable Pages Settings > Pages > Build and deployment > Source > GitHub Actions. Run manual Publish workflow from main. Verify HTTPS manifest, downloaded byte size, digest and decompression from a client.
 5. Integrate downloader in app in separate authorized work; later add BSB with its own data license and mapping.
+
+## Real-data run and follow-up (2026-12-16)
+CI run 49780838479 passed 10 tests and downloaded both full archives. 23,145 source verses; WLC 23,213; initial mapped 23,137, 77 missing, 1 extra, 8 collisions. Four anchors passed. Candidate compressed size 1,148,885 bytes. Source SHA-256 997d2a09fac576edbb9292c33070249acdcac488e28bf97c3da8d03b80f61d51. Artifact 16988778728. The initial candidate is not suitable for production.
+
+Read-only inspection of pinned Bible-RAG chapter data revealed different verse divisions (Exodus 20:22 verses, Deuteronomy 5:29, Numbers 25:18, Nehemiah 7:72). The next importer version uses this corpus as target, splits inline Hebrew reference markers, joins reviewed commandments/Psalm 13/Isaiah 63 segments, keeps Nehemiah horses/mules as a source-only textual variant, and preserves all source rows in the candidate artifact. These adjustments were checked against relevant Bible-RAG chapter text; the new full-run audit is still required. No changes to Bible-RAG.

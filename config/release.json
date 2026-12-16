@@ -4,5 +4,6 @@
   "approvedJpsSha256": null,
   "approvedReferenceSha256": null,
   "approvedPackageSha256": null,
+  "approvedAppReferenceSha256": null,
   "appReferenceReviewed": false
 }

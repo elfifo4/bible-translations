@@ -4,16 +4,16 @@ Versioned, downloadable Tanakh editions for bilingual reading, offline use and B
 
 ## Status
 
-Initial edition: **JPS Tanakh 1917**, English, from [eBible.org](https://ebible.org/Bible/details.php?id=engjps) (public domain). BSB and further languages are planned, not advertised as available. No Mechon Mamre content is used. The initial importer and release pipeline are under validation; do not integrate a candidate or assume Pages is live.
+Initial edition: **JPS Tanakh 1917**, English, from [eBible.org](https://ebible.org/Bible/details.php?id=engjps) (public domain). BSB and further languages are planned, not advertised as available. No Mechon Mamre content is used. The initial importer has run successfully on the complete source; the release pipeline is under alignment validation; do not integrate a candidate or assume Pages is live.
 
 ## Build locally (Python 3.11+, standard library only)
 
     python -m unittest discover -s tests -v
     python scripts/build.py
 
-The build downloads the original USFM ZIP and a versioned Open Scriptures Hebrew Bible reference archive, caches both in .cache/, and writes a candidate into build/. Offline: supply --jps-zip and --reference-zip pointing to downloaded archives. See --help.
+The build downloads the original USFM ZIP a versioned Open Scriptures Hebrew Bible reference archive and the pinned Bible-RAG reference corpus, caches both in .cache/, and writes a candidate into build/. Offline: supply --jps-zip and --reference-zip and --app-reference pointing to downloaded inputs. See --help.
 
-The output includes source SHA-256, source references, Hebrew mapping, a coverage audit, deterministic compressed JSON and a candidate manifest. No original Hebrew text or morphological data is redistributed. All 39 book IDs represent the same 24-book Tanakh canon.
+The output includes source SHA-256, source references, Hebrew mapping, a coverage audit, deterministic compressed JSON and a candidate manifest. No original Hebrew text or morphological data is redistributed. The app's related Bible-RAG corpus provides target IDs; WLC is an independent comparison. Explicit split markers are resolved and known differences are documented. All 39 book IDs represent the same 24-book Tanakh canon.
 
 ## Consumer contract
 

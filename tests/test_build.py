@@ -1,5 +1,5 @@
 import unittest
-from scripts.build import parse_usfm, map_rows, digest, json_bytes
+from scripts.build import parse_usfm, map_rows, map_app_rows, digest, json_bytes
 
 class ImportTests(unittest.TestCase):
     def test_identity(self):
@@ -39,3 +39,22 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(mapped["GEN.1.2"]["sourceRef"], "GEN.1.1")
     def test_deterministic_json(self):
         self.assertEqual(digest(json_bytes({"b": 2, "a": 1})), digest(json_bytes({"a": 1, "b": 2})))
+
+    def test_split_inline_psalm(self):
+        rows = parse_usfm("\\id PSA\n\\c 3\n\\v 1 (3-1) A Psalm. (3-2) LORD, help.")
+        mapped, audit, only = map_app_rows(rows, {"PSA.3.1","PSA.3.2"}, {})
+        self.assertEqual(mapped["PSA.3.1"]["text"],"A Psalm.")
+        self.assertEqual(mapped["PSA.3.2"]["text"],"LORD, help.")
+        self.assertEqual(audit["missing"],[])
+    def test_join_app_commandments(self):
+        rows = parse_usfm("\\id EXO\n\\c 20\n\\v 2 First.\n\\v 3 Second.")
+        mapped, audit, _ = map_app_rows(rows,{"EXO.20.2"},{})
+        self.assertEqual(mapped["EXO.20.2"]["text"],"First. Second.")
+        self.assertEqual(mapped["EXO.20.2"]["sourceRefs"],["EXO.20.2","EXO.20.3"])
+        self.assertEqual(audit["collisions"],[])
+    def test_textual_variant_kept(self):
+        rows = parse_usfm("\\id NEH\n\\c 7\n\\v 68 Horses.\n\\v 69 Camels.")
+        mapped, audit, only = map_app_rows(rows,{"NEH.7.68"},{})
+        self.assertEqual(mapped["NEH.7.68"]["text"],"Camels.")
+        self.assertEqual(only[0]["text"],"Horses.")
+        self.assertEqual(audit["missing"],[])
