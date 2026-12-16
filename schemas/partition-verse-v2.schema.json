@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "book",
+    "chapter",
+    "verse",
+    "text",
+    "sourceRef",
+    "sourceRefs",
+    "mappingMethod",
+    "splitOffsets",
+    "partitionStatus",
+    "hebrewPartCount"
+  ],
+  "properties": {
+    "book": {
+      "type": "string",
+      "pattern": "^[A-Z1-3]{3}$"
+    },
+    "chapter": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "verse": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceRef": {
+      "type": "string"
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mappingMethod": {
+      "type": "string"
+    },
+    "splitOffsets": {
+      "type": "array",
+      "maxItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "partitionStatus": {
+      "enum": [
+        "aligned",
+        "not_applicable",
+        "unresolved"
+      ]
+    },
+    "hebrewPartCount": {
+      "enum": [
+        null,
+        1,
+        2,
+        3
+      ]
+    },
+    "partitionConfidence": {
+      "const": "high"
+    },
+    "partitionMethod": {
+      "const": "manual_review"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "partitionStatus": {
+            "const": "aligned"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "partitionConfidence",
+          "partitionMethod"
+        ],
+        "properties": {
+          "splitOffsets": {
+            "minItems": 1
+          },
+          "hebrewPartCount": {
+            "enum": [
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "splitOffsets": {
+            "maxItems": 0
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "partitionConfidence"
+              ]
+            },
+            {
+              "required": [
+                "partitionMethod"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "partitionStatus": {
+            "const": "not_applicable"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "hebrewPartCount": {
+            "const": 1
+          }
+        }
+      }
+    }
+  ]
+}
