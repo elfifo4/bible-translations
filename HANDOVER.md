@@ -58,3 +58,9 @@ Manual publish workflow now accepts include_bsb (default false). JPS-only releas
 PR #5 merged as 9e43a3e4f9ebade6ad807599fc0b978492294eb1. Main publish run 49882128920 passed unit tests, JPS release gate, configure-pages and artifact upload (17039875197, 1,246,401 bytes); deploy-pages failed to discover freshly uploaded artifact. Artifact is visible via REST; requested rerun of failed job. No live JPS verified yet. Branch work/approve-bsb-v1 created for later BSB approval; do not approve BSB until JPS public verification succeeds.
 
 - Rerun of 49882128920 failed because two artifacts share the name github-pages, consistent with actions/deploy-pages issue #451. Fix: unique run/attempt artifact names, actions:read and wait for artifact metadata to appear before deploy. Explicit publicationAttempt=3 config change triggers fresh run on main. BSB remains unapproved until JPS live verification.
+
+## 2026-12-16 — JPS production verified; BSB release approved
+
+- Step 1 COMPLETE: JPS v1 publicly deployed and verified by [run 49882557768](https://github.com/elfifo4/bible-translations/actions/runs/49882557768). Live catalog and gzip payload matched the reviewed SHA-256, 1,243,599 bytes, and 23,202 target verses. Unique artifact naming plus API visibility polling fixed the Pages deployment race.
+- Step 2 COMPLETE: BSB v1 import, direct app inventory verification, mapping review and all release checks completed. Reviewed source SHA-256 `6afa872ce853160e8ef3b7c8f7a18fcaf37ee1de97ec1dd1fab272275e860564`; payload `4cbb02838a53b6e77a7b9fb1551f419bf9240f3b6cee12feba3286815601cc2b`.
+- Step 3 IN PROGRESS: BSB release configuration approved only after successful live JPS verification. Merge this branch to main; then inspect the triggered Publish reviewed editions run. Do not mark complete until the public verifier confirms both editions and their hashes. No changes to the application or Bible-RAG.
