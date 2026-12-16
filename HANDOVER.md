@@ -82,3 +82,6 @@ Branch work/verse-partitioning-v2 from 20a96e308125295e8cc2541bfda709ed9c8512e0.
 
 ### Candidate implementation checkpoint
 Implemented independent Hebrew reference behavior, licensed WLC cross-check, conservative per-edition corpus lexical ranking, UTF-16 validator, immutable v1 checks, reviewed-override-only enrichment, candidate report, JSON Schemas and synthetic tests. No automatic proposal promoted. No app accent parity yet, no semantic sample, no approved override, no release. Next: run real corpus CI, fix failures, add viewer and inspect quality report. Candidate directory must stay outside Pages build.
+
+### Viewer and CI checkpoint
+Added local RTL/LTR viewer, filtering, colored licensed Hebrew/English segments, candidate scores, override export, and CI steps to rebuild and verify v1, then generate separate v2 candidates. CI may fail if source hashes change; do not bypass. Next check actual run logs and artifact, review candidate stats, verify direct app accent parity offline using original assets, conduct stratified semantic review, only then design release gate/manifest update. Current v2 not approved; no Pages workflow or production config changed.

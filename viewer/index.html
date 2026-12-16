@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>בדיקת חלוקת פסוקים</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#17222e;background:#f2f5f8}body{margin:0}main{max-width:1000px;margin:auto;padding:20px}h1{font-size:1.6rem}section{background:white;padding:16px;margin:12px 0;border:1px solid #dce2e9;border-radius:12px}label{display:inline-grid;gap:5px;margin:5px}button,select,input{font:inherit;padding:8px;border:1px solid #b9c6d5;border-radius:7px;background:white}button{cursor:pointer}button:disabled{opacity:.5}button:focus-visible,select:focus-visible{outline:3px solid #135ed0}p{line-height:1.7;overflow-wrap:anywhere}.p0{background:#ccead9}.p1{background:#ffe8b6}.p2{background:#dce3ff}.segment{padding:2px 4px;border-radius:4px;box-decoration-break:clone}small{color:#536274}.ed{display:grid;grid-template-columns:1fr 1fr;gap:12px}.text{font-size:1.25rem;white-space:pre-wrap}.notice{color:#9d4a09}.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}@media(max-width:650px){.ed{grid-template-columns:1fr}main{padding:12px}}
+</style></head><body><main>
+<h1>בדיקת חלוקת פסוקים — מועמד v2</h1>
+<p>תצוגת מחקר מקומית בלבד. הצעות אלגוריתמיות אינן חלוקות מאושרות. הטקסט העברי מוצג רק ממקור WLC המורשה שנמצא תואם לקורפוס הייחוס.</p>
+<section><label>טען קובץ review.json מההרצה <input type="file" id="file" accept=".json,application/json"></label><div id="error" role="alert"></div></section>
+<section id="controls" hidden>
+<label>ספר<select id="book"></select></label><label>פרק<select id="chapter"></select></label><label>פסוק<select id="verse"></select></label>
+<label>מספר חלקים<select id="count"><option value="">הכול</option><option>1</option><option>2</option><option>3</option><option value="null">חריגה</option></select></label>
+<label>סינון<select id="filter"><option value="">הכול</option><option value="unresolved">לא פתור באחת המהדורות</option><option value="proposal">יש הצעה אלגוריתמית</option><option value="mismatch">אי התאמה למקור WLC</option><option value="aligned">אושר באחת המהדורות</option></select></label>
+<div class="nav"><button id="prev">הקודם</button><button id="next">הבא</button><span id="position"></span><button id="download">ייצוא קובץ תיקונים</button></div>
+</section><div id="content"></div><p><small>Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb (CC BY 4.0; WLC public domain). JPS 1917 and BSB public domain, eBible.org.</small></p>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+let data, rows, all=[], visible=[], current, overrides={jps1917:{},bsb:{}};
+const ids=["jps1917","bsb"];
+const key=v=>[v.book,v.chapter,v.verse].join(".");
+const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+function opt(select,values,wanted){select.replaceChildren(...values.map(v=>{const o=node("option",v);o.value=v;return o}));if(values.includes(wanted))select.value=wanted}
+function parts(text,offsets){const b=[0,...offsets,text.length];return b.slice(1).map((end,i)=>text.slice(b[i],end))}
+function color(parent,segments){parent.replaceChildren(...segments.map((p,i)=>node("span",p,"segment p"+i)))}
+function selectId(k){if(!visible.includes(k))k=visible[0];current=k;if(!k){$("content").textContent="אין פסוקים בסינון";$("position").textContent="0";$("prev").disabled=$("next").disabled=true;return}const [b,c,v]=k.split(".");opt($("book"),[...new Set(visible.map(x=>x.split(".")[0]))],b);opt($("chapter"),[...new Set(visible.filter(x=>x.startsWith(b+".")).map(x=>x.split(".")[1]))],c);opt($("verse"),visible.filter(x=>x.startsWith(b+"."+c+".")).map(x=>x.split(".")[2]),v);render()}
+function applyFilter(){const count=$("count").value,f=$("filter").value;visible=all.filter(k=>{const h=data.hebrew[k];if(count&&String(h.partCount)!==count)return false;if(f==="mismatch")return !h.referenceParity;if(f==="proposal")return ids.some(id=>data.editions[id].proposals[k]);if(f)return ids.some(id=>rows[id].get(k).partitionStatus===f);return true});selectId(current)}
+function render(){const k=current,h=data.hebrew[k],root=$("content");root.replaceChildren();let pos=visible.indexOf(k);$("position").textContent=(pos+1)+" / "+visible.length;$("prev").disabled=pos<=0;$("next").disabled=pos>=visible.length-1;
+const heb=node("section");heb.append(node("h2",k+" — עברית"),node("p","טעמים: "+(h.accents.join(", ")||"ללא")+" | חלקים: "+h.partCount+" | "+(h.anomaly||"") ));
+const ht=node("p",null,"text");ht.dir="rtl";if(h.referenceParity)color(ht,h.parts);else ht.textContent="לא הוצג טקסט: אין התאמה מאומתת למקור WLC";heb.append(ht);root.append(heb);
+const grid=node("div",null,"ed");for(const id of ids){const v=rows[id].get(k),p=data.editions[id].proposals[k],draft=overrides[id][k];const box=node("section");box.append(node("h2",id==="jps1917"?"JPS 1917":"BSB"),node("p",v.partitionStatus+" | "+(v.partitionConfidence||"—")+" | "+(v.partitionMethod||"—")));const t=node("p",null,"text");t.dir="ltr";const offsets=draft?.splitOffsets||v.splitOffsets; if(offsets.length)color(t,parts(v.text,offsets));else t.textContent=v.text;box.append(t);
+if(p){box.append(node("p","הצעה בלבד | score "+p.score+" | margin "+p.margin+" | "+p.method,"notice"));const pt=node("p",null,"text");pt.dir="ltr";color(pt,parts(v.text,p.offsets));box.append(pt)}
+if(h.referenceParity&&[2,3].includes(h.partCount)&&!h.anomaly){const form=node("div"),sel=node("input");sel.placeholder="UTF-16 offsets, e.g. 15,30";sel.dir="ltr";sel.value=(draft?.splitOffsets||v.splitOffsets||[]).join(",")||p?.offsets.join(",")||"";const reason=node("input");reason.placeholder="נימוק תיקון";const reviewer=node("input");reviewer.placeholder="שם בודק";const save=node("button","שמור תיקון לבדיקה");const status=node("p");save.onclick=async()=>{try{const off=sel.value.split(",").map(s=>Number(s.trim()));if(off.length!==h.partCount-1||off.some((n,i)=>!Number.isInteger(n)||n<=0||n>=v.text.length-1||v.text[n]!==" "||v.text[n-1]===" "||v.text[n+1]===" "||(i&&n<=off[i-1])))throw Error("נקודות חלוקה לא תקינות");if(!reason.value.trim()||!reviewer.value.trim())throw Error("נימוק ושם בודק נדרשים");if(!parts(v.text,off).every(s=>/[\p{L}\p{N}]/u.test(s)))throw Error("חלק ריק");const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)))).map(b=>b.toString(16).padStart(2,"0")).join("");overrides[id][k]={splitOffsets:off,textSha256:await hash(v.text),hebrewSha256:await hash(JSON.stringify(h.parts)+"\n"),reason:reason.value,reviewer:reviewer.value};render()}catch(e){status.textContent=e.message}};form.append(sel,reason,reviewer,save,status);box.append(form);if(draft)box.append(node("p","תיקון מקומי ממתין לבדיקת רגרסיה"))}grid.append(box)}root.append(grid)}
+$("file").onchange=async()=>{try{data=JSON.parse(await $("file").files[0].text());rows=Object.fromEntries(ids.map(id=>[id,new Map(data.editions[id].verses.map(v=>[key(v),v]))]));all=data.editions.jps1917.verses.map(key);if(all.some(k=>!data.hebrew[k]||ids.some(id=>!rows[id].has(k))))throw Error("מזהי פסוקים לא תואמים");$("controls").hidden=false;$("error").textContent="";applyFilter()}catch(e){$("error").textContent=e.message}};
+$("book").onchange=()=>selectId(visible.find(k=>k.startsWith($("book").value+".")));
+$("chapter").onchange=()=>selectId(visible.find(k=>k.startsWith($("book").value+"."+$("chapter").value+".")));
+$("verse").onchange=()=>selectId([$("book").value,$("chapter").value,$("verse").value].join("."));
+$("filter").onchange=$("count").onchange=applyFilter;
+$("prev").onclick=()=>selectId(visible[visible.indexOf(current)-1]);$("next").onclick=()=>selectId(visible[visible.indexOf(current)+1]);
+$("download").onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(overrides,null,2)+"\n"],{type:"application/json"}));const a=node("a");a.href=url;a.download="partition-overrides.json";a.click();URL.revokeObjectURL(url)};
+</script></body></html>
