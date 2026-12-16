@@ -1,0 +1,33 @@
+{
+  "appCommit": "6ba3df43b739e87a5250e4af3bd84408d719722d",
+  "installerCommit": "b25befbfa2c160738ceac6a81c412eed2207fd22",
+  "installerArtifactId": 11512419950,
+  "chapterCount": 929,
+  "appVerseCount": 23202,
+  "encoding": "UTF-16 BOM",
+  "fileInventorySha256": "8f4cdf098fcc56b50074eb566eb62faae03e817875c65c01127c1772d63a2143",
+  "inventoryDigestDefinition": "SHA-256 of sorted filename TAB Git blob SHA-1 LF rows; identical for current app directory listing and all extracted installer files",
+  "candidateRunId": 49881065300,
+  "candidateArtifactId": 17039575108,
+  "editions": [
+    {
+      "id": "jps1917",
+      "sha256": "a120f6f2d17af9eef9356f13c59ee2737b3e88782f47a1f50cb4b5a7d00a4f29",
+      "verseCount": 23202,
+      "missing": 0,
+      "extra": 0,
+      "duplicates": 0,
+      "empty": 0
+    },
+    {
+      "id": "bsb",
+      "sha256": "4cbb02838a53b6e77a7b9fb1551f419bf9240f3b6cee12feba3286815601cc2b",
+      "verseCount": 23202,
+      "missing": 0,
+      "extra": 0,
+      "duplicates": 0,
+      "empty": 0
+    }
+  ],
+  "note": "All 929 extracted files verified byte-for-byte against pinned app Git blob inventory before counting sof pasuq. No private Hebrew text copied into public repository. Structural full coverage and reviewed exceptions, not independent semantic validation of every translation."
+}

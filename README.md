@@ -4,7 +4,7 @@ Versioned, downloadable Tanakh editions for bilingual reading, offline use and B
 
 ## Status
 
-Initial edition: **JPS Tanakh 1917**, English, from [eBible.org](https://ebible.org/Bible/details.php?id=engjps) (public domain). BSB and further languages are planned, not advertised as available. No Mechon Mamre content is used. The full-source import and Bible-RAG alignment passed; the production release is gated on direct app verification and Pages activation.
+Initial edition: **JPS Tanakh 1917**, English, from [eBible.org](https://ebible.org/Bible/details.php?id=engjps) (public domain). BSB Old Testament has been imported and independently audited; it is not yet advertised as available. Further languages are planned. No Mechon Mamre content is used. The full-source import, Bible-RAG alignment and direct app verification have passed. JPS is approved for publication; BSB approval follows the first successful publication.
 
 ## Build locally (Python 3.11+, standard library only)
 
@@ -21,9 +21,9 @@ See [docs/FORMAT.md](docs/FORMAT.md). Use USFM book IDs and Hebrew chapter/verse
 
 ## Publication
 
-CI runs unit tests and attempts a real-data build, retaining a candidate artifact. Review the report and compare with the app's Hebrew corpus before approving a release. Source, WLC reference, Bible-RAG reference and generated package hashes are recorded in config/release.json. The first candidate passed structural checks against all 23,202 Bible-RAG references. Run the direct app inventory check below before enabling release approval. Pages deployment is manual via Actions after enabling GitHub Pages with GitHub Actions as its source. No candidate is published automatically.
+CI runs unit tests and attempts a real-data build, retaining a candidate artifact. Review the report and compare with the app's Hebrew corpus before approving a release. Source, WLC reference, Bible-RAG reference and generated package hashes are recorded in config/release.json. The first candidate passed structural checks against all 23,202 Bible-RAG references and against every actual app chapter. Pages deployment is triggered by explicit approved-config changes merged to main, or manual dispatch. Unapproved candidates cannot publish.
 
-Expected production endpoint (not yet verified): https://elfifo4.github.io/bible-translations/manifest.json
+Production endpoint (deployment verification pending): https://elfifo4.github.io/bible-translations/manifest.json
 
 ## Licensing
 
@@ -41,9 +41,9 @@ See [HANDOVER.md](HANDOVER.md) for operational status and blockers.
 
 17 unit tests passed, all 11 targeted anchors passed, 23,145 source verses, 23,202 aligned Hebrew references, zero missing/extra/collisions. Three source-only textual variants retained. Compressed package: 1,243,599 bytes. [CI run and artifact](https://github.com/elfifo4/bible-translations/actions/runs/49781848135). Artifacts expire; regenerate with the pinned inputs.
 
-The full Bible-RAG reference inventory is checked. All 929 chapter filenames and 12 exceptional chapters in the current app corpus were independently spot-checked read-only. For the remaining direct full inventory check, run:
+The full Bible-RAG reference and actual app inventory (all 929 original chapter assets, matching pinned Git blob hashes) were independently checked read-only for both candidates. See [app inventory review](docs/app-inventory-review.json). To repeat the direct local check, run:
 
     python scripts/build.py
     python scripts/verify_app_inventory.py --assets /path/to/allChapters --package build/jps1917/v1/tanakh.json.gz
 
-Do not set appReferenceReviewed until the full app check succeeds. Pages deployment is a separate owner setting.
+The full direct app check succeeded. JPS approval is recorded; BSB remains gated until the first publication succeeds. To build BSB candidate after building JPS, run `python scripts/build_bsb.py`. Both editions use the same schema and target references; source identifiers are edition-specific.
