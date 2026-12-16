@@ -1,5 +1,9 @@
 # Handover — 2026-12-16
 
+## CURRENT STATUS — 2026-12-16: all three requested steps COMPLETE
+
+Both approved English editions are publicly available in [the production catalog](https://elfifo4.github.io/bible-translations/manifest.json). The shared deployment [run 49882905211](https://github.com/elfifo4/bible-translations/actions/runs/49882905211) completed successfully; live HTTPS downloads, SHA-256, compressed sizes, decompression and 23,202 unique target verse IDs per edition were verified. No outstanding blocker for this release. The historical checkpoints below are retained for auditability and superseded by this status.
+
 ## Scope and decisions
 Only elfifo4/bible-translations. Start with JPS 1917 from eBible, on-demand whole-edition downloads; BSB later. MIT for original code; separate source notices. Source verse identifiers remain traceable. Hebrew WLC inventory is an independent check; the app's existing Hebrew corpus remains authoritative.
 
@@ -64,3 +68,11 @@ PR #5 merged as 9e43a3e4f9ebade6ad807599fc0b978492294eb1. Main publish run 49882
 - Step 1 COMPLETE: JPS v1 publicly deployed and verified by [run 49882557768](https://github.com/elfifo4/bible-translations/actions/runs/49882557768). Live catalog and gzip payload matched the reviewed SHA-256, 1,243,599 bytes, and 23,202 target verses. Unique artifact naming plus API visibility polling fixed the Pages deployment race.
 - Step 2 COMPLETE: BSB v1 import, direct app inventory verification, mapping review and all release checks completed. Reviewed source SHA-256 `6afa872ce853160e8ef3b7c8f7a18fcaf37ee1de97ec1dd1fab272275e860564`; payload `4cbb02838a53b6e77a7b9fb1551f419bf9240f3b6cee12feba3286815601cc2b`.
 - Step 3 IN PROGRESS: BSB release configuration approved only after successful live JPS verification. Merge this branch to main; then inspect the triggered Publish reviewed editions run. Do not mark complete until the public verifier confirms both editions and their hashes. No changes to the application or Bible-RAG.
+
+## Final release checkpoint — 2026-12-16 19:20 UTC
+
+- Step 1 COMPLETE: JPS v1 published first and verified (run 49882557768).
+- Step 2 COMPLETE: BSB OT v1 imported, mapping reviewed, full app inventory checked and hashes approved.
+- Step 3 COMPLETE: PR #7 merged as `adb7e9b2e792af4020f714276dac989f3c01f47c`; [shared production deployment](https://github.com/elfifo4/bible-translations/actions/runs/49882905211) passed all 23 unit tests, both release gates, deployment and public verification. JPS: 1,243,599 bytes, SHA-256 `a120f6f2d17af9eef9356f13c59ee2737b3e88782f47a1f50cb4b5a7d00a4f29`. BSB: 1,241,350 bytes, SHA-256 `4cbb02838a53b6e77a7b9fb1551f419bf9240f3b6cee12feba3286815601cc2b`. Both 23,202 verses. All 929 app files independently verified. Structural coverage is not a semantic review of every verse.
+- Public paths: `manifest.json`, `jps1917/v1/tanakh.json.gz`, `bsb/v1/tanakh.json.gz` relative to https://elfifo4.github.io/bible-translations/.
+- Next separate task: integrate catalog/download/cache in the app and implement bilingual reading. No app or Bible-RAG code changed. Preserve immutable edition-version payloads; future text or mapping changes require new version numbers.
