@@ -67,10 +67,16 @@
       ]
     },
     "partitionConfidence": {
-      "const": "high"
+      "enum": [
+        "high",
+        "medium"
+      ]
     },
     "partitionMethod": {
-      "const": "manual_review"
+      "enum": [
+        "manual_review",
+        "model_review"
+      ]
     }
   },
   "allOf": [
@@ -133,6 +139,44 @@
         "properties": {
           "hebrewPartCount": {
             "const": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "partitionConfidence"
+        ],
+        "properties": {
+          "partitionConfidence": {
+            "const": "high"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "partitionMethod": {
+            "const": "manual_review"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "partitionConfidence"
+        ],
+        "properties": {
+          "partitionConfidence": {
+            "const": "medium"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "partitionMethod": {
+            "const": "model_review"
           }
         }
       }

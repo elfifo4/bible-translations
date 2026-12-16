@@ -44,3 +44,6 @@ The publisher enforces stronger grapheme/boundary validation; client must reject
 
 ## Catalog compatibility plan
 Keep root schemaVersion=1 and existing editions entries pointing at immutable v1 until v2 is approved; optional root versions[] lists additional full edition descriptors (including schemaVersion, supportsPartitioning, partitionAlgorithmVersion, partitionCoverage). New clients group by id and choose highest supported version; v1 fallback remains. Check existing clients tolerate additive root fields before publishing. No production catalog change in this task checkpoint.
+
+## Real reviewed candidate examples (not live, medium/model_review)
+GEN 1:1 JPS and BSB [28]; GEN 1:4 JPS [40], BSB [36]; PSA 101:3 JPS [42,78], BSB [45,85]. Psalm 101:7 BSB remains unresolved because negation scope cannot be faithfully represented by the same continuous parts. Do not use these examples in games. A candidate manifest is generated only within the separate artifact; it is not the production endpoint.

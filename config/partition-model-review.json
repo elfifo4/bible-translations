@@ -1,0 +1,316 @@
+{
+  "reviewer": "GPT-6.2, individual model-assisted diagnostic review, not independent human approval",
+  "algorithm": "accent-parity-2",
+  "referenceSha256": "b43d23e1bb43ac1a59cf5f6c2daa2707489872bf6573aa2c217ddc924dd344e0",
+  "licensedReferenceSha256": "c61f116948ce3eca9103560e39459231686fbc8f450403b3f729d7918491829f",
+  "packageSha256": {
+    "jps1917": "a120f6f2d17af9eef9356f13c59ee2737b3e88782f47a1f50cb4b5a7d00a4f29",
+    "bsb": "4cbb02838a53b6e77a7b9fb1551f419bf9240f3b6cee12feba3286815601cc2b"
+  },
+  "selection": "18 targeted anchors; 11 diagnostic strata selected by SHA256 rank partition-review-20261216:<stratum>:<ref>; not representative or independent",
+  "rows": {
+    "GEN.1.1": {
+      "jps1917": [
+        28
+      ],
+      "bsb": [
+        28
+      ],
+      "reason": "Creation verb / objects",
+      "stratum": "targeted anchor"
+    },
+    "GEN.1.2": {
+      "jps1917": [
+        80
+      ],
+      "bsb": [
+        83
+      ],
+      "reason": "Chaos and darkness / hovering spirit",
+      "stratum": "targeted anchor"
+    },
+    "GEN.1.3": {
+      "jps1917": [
+        35
+      ],
+      "bsb": [
+        35
+      ],
+      "reason": "Speech / fulfillment",
+      "stratum": "targeted anchor"
+    },
+    "GEN.1.4": {
+      "jps1917": [
+        40
+      ],
+      "bsb": [
+        36
+      ],
+      "reason": "Assessment / separation",
+      "stratum": "targeted anchor"
+    },
+    "GEN.1.5": {
+      "jps1917": [
+        63
+      ],
+      "bsb": [
+        63
+      ],
+      "reason": "Naming / evening and morning",
+      "stratum": "targeted anchor"
+    },
+    "GEN.1.6": {
+      "jps1917": [
+        67
+      ],
+      "bsb": [
+        58
+      ],
+      "reason": "Expanse / separation",
+      "stratum": "targeted anchor"
+    },
+    "PRO.1.1": {
+      "jps1917": [
+        41
+      ],
+      "bsb": [
+        47
+      ],
+      "reason": "Solomon son of David / royal title",
+      "stratum": "targeted anchor"
+    },
+    "JOB.1.1": {
+      "jps1917": [
+        54
+      ],
+      "bsb": [
+        53
+      ],
+      "reason": "Job identity / character",
+      "stratum": "targeted anchor"
+    },
+    "PSA.101.3": {
+      "jps1917": [
+        42,
+        78
+      ],
+      "bsb": [
+        45,
+        85
+      ],
+      "reason": "Eyes / hatred of evil work / not clinging",
+      "stratum": "targeted anchor"
+    },
+    "PSA.101.7": {
+      "jps1917": [
+        55,
+        82
+      ],
+      "bsb": null,
+      "reason": "BSB shifts negation scope",
+      "stratum": "targeted anchor"
+    },
+    "PSA.104.25": {
+      "jps1917": [
+        27,
+        68
+      ],
+      "bsb": [
+        31,
+        69
+      ],
+      "reason": "Sea / creatures / size contrast",
+      "stratum": "targeted anchor"
+    },
+    "PRO.10.1": {
+      "jps1917": [
+        24,
+        57
+      ],
+      "bsb": [
+        24,
+        61
+      ],
+      "reason": "Title / wise son / foolish son",
+      "stratum": "targeted anchor"
+    },
+    "PRO.30.16": {
+      "jps1917": [
+        31,
+        75
+      ],
+      "bsb": [
+        23,
+        56
+      ],
+      "reason": "Grave and womb / land / fire",
+      "stratum": "targeted anchor"
+    },
+    "JOB.14.12": {
+      "jps1917": [
+        33,
+        84
+      ],
+      "bsb": null,
+      "reason": "BSB shared negation",
+      "stratum": "targeted anchor"
+    },
+    "JOB.3.6": {
+      "jps1917": [
+        52,
+        99
+      ],
+      "bsb": [
+        43,
+        89
+      ],
+      "reason": "Darkness / days / months",
+      "stratum": "targeted anchor"
+    },
+    "JOB.30.12": {
+      "jps1917": [
+        34,
+        57
+      ],
+      "bsb": [
+        30,
+        58
+      ],
+      "reason": "Rabble / feet / destruction paths",
+      "stratum": "targeted anchor"
+    },
+    "JOB.36.11": {
+      "jps1917": [
+        30,
+        73
+      ],
+      "bsb": [
+        27,
+        66
+      ],
+      "reason": "Obedience / days / years",
+      "stratum": "targeted anchor"
+    },
+    "PSA.51.1": {
+      "jps1917": [
+        15
+      ],
+      "bsb": [
+        20
+      ],
+      "reason": "Choirmaster / Psalm attribution",
+      "stratum": "targeted anchor"
+    },
+    "EXO.32.26": {
+      "jps1917": [
+        104
+      ],
+      "bsb": [
+        91
+      ],
+      "reason": "Moses calls / Levites gather",
+      "stratum": "Torah"
+    },
+    "EZK.26.19": {
+      "jps1917": [
+        108
+      ],
+      "bsb": [
+        96
+      ],
+      "reason": "Desolation / raising deep",
+      "stratum": "Prophets"
+    },
+    "PRO.23.12": {
+      "jps1917": [
+        33
+      ],
+      "bsb": [
+        31
+      ],
+      "reason": "Heart to instruction / ears to knowledge",
+      "stratum": "Writings"
+    },
+    "PSA.35.4": {
+      "jps1917": [
+        69,
+        108
+      ],
+      "bsb": null,
+      "reason": "BSB reordered",
+      "stratum": "three parts"
+    },
+    "PRO.19.10": {
+      "jps1917": [
+        32
+      ],
+      "bsb": [
+        30
+      ],
+      "reason": "Luxury for fool / slave ruling princes",
+      "stratum": "dash"
+    },
+    "EXO.7.25": {
+      "jps1917": [
+        30
+      ],
+      "bsb": [
+        26
+      ],
+      "reason": "Seven days / striking Nile",
+      "stratum": "no internal punctuation BSB"
+    },
+    "ZEC.1.1": {
+      "jps1917": [
+        50
+      ],
+      "bsb": [
+        49
+      ],
+      "reason": "Date / message",
+      "stratum": "multiple punctuation"
+    },
+    "NEH.7.9": {
+      "jps1917": [
+        27
+      ],
+      "bsb": [
+        30
+      ],
+      "reason": "Family / count",
+      "stratum": "short numeric"
+    },
+    "1SA.29.3": {
+      "jps1917": [
+        71
+      ],
+      "bsb": [
+        73
+      ],
+      "reason": "Philistine question / reply",
+      "stratum": "long"
+    },
+    "PSA.7.1": {
+      "jps1917": [
+        19,
+        48
+      ],
+      "bsb": [
+        21,
+        47
+      ],
+      "reason": "Title / sung to Lord / Cush",
+      "stratum": "complex mapping"
+    },
+    "JOB.9.17": {
+      "jps1917": [
+        38
+      ],
+      "bsb": [
+        36
+      ],
+      "reason": "Tempest / wounds",
+      "stratum": "no proposal"
+    }
+  }
+}
