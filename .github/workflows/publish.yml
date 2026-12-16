@@ -1,6 +1,12 @@
 name: Publish reviewed editions
 on:
   workflow_dispatch:
+    inputs:
+      include_bsb:
+        description: 'Include independently approved BSB edition'
+        type: boolean
+        default: false
+        required: true
 permissions:
   contents: read
   pages: write
@@ -22,7 +28,9 @@ jobs:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -v
       - run: python scripts/build.py --release
-      - run: rm -f build/candidate-manifest.json build/audit.json build/source-hashes.json build/source-rows.json.gz build/engjps_usfm.zip
+      - if: inputs.include_bsb
+        run: python scripts/build_bsb.py --release
+      - run: rm -f build/candidate-manifest.json build/audit.json build/source-hashes.json build/source-rows.json.gz build/engjps_usfm.zip build/bsb-candidate-manifest.json build/bsb-audit.json build/bsb-source-rows.json.gz
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
