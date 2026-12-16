@@ -53,3 +53,6 @@ The full direct app check succeeded. Both approvals are recorded and the [shared
 See [design](docs/VERSE_PARTITIONING.md), [reference behavior](docs/PARTITION_ALGORITHM.md), [validation](docs/PARTITION_VALIDATION.md), [app integration](docs/APP_INTEGRATION.md) and [Claude prompt](docs/CLAUDE_APP_IMPLEMENTATION_PROMPT.md). Production remains v1.
 
 Candidate-only build: run approved v1 builders, then `python scripts/build_partitions.py`. Output is partition-candidate/, never the Pages build directory. Open viewer/index.html locally, load partition-candidate/review.json (or download the CI artifact), filter and review. Serve via `python -m http.server 8000` from repo root for secure-context digest support. Export overrides, merge with existing config/partition-overrides.json (do not discard earlier approvals), independently review and rerun. No generated corpus committed.
+
+## Partition research checkpoint
+Unpublished candidates and local review viewer: [successful full build 49892598319](https://github.com/elfifo4/bible-translations/actions/runs/49892598319), artifact `partition-candidates-and-review`. Extract, open viewer.html and select review.json. See HANDOVER for quality blockers. Do not use candidate URLs or game metadata in production. Phase 1 app integration can use live v1 now.
