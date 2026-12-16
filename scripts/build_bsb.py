@@ -43,7 +43,7 @@ def read_bsb(path):
         raise ValueError("Incomplete or duplicate BSB Old Testament source")
     return rows, titles
 
-def candidate(rows, titles, jps, overrides):
+def candidate(rows, titles, jps, overrides, combined_titles=()):
     # JPS source numbers are only a provisional English-versification bridge.
     # Every non-trivial mapping needs edition-specific review; never copy JPS text.
     source_to_targets = defaultdict(list)
@@ -56,6 +56,7 @@ def candidate(rows, titles, jps, overrides):
     original_only = {r["sourceRef"] for r in jps["sourceOnly"]}
     mapped, issues, source_only = {}, [], []
     seen, used_titles, reviewed = set(), set(), set()
+    combined_titles = set(combined_titles)
     def add(target, text, source, method):
         if target not in expected or not text.strip():
             issues.append({"sourceRef":source,"target":target,"reason":"invalid target or empty text"})
@@ -82,6 +83,13 @@ def candidate(rows, titles, jps, overrides):
                 raise ValueError(f"Missing review reason for {source}")
             if override.get("sourceText") != text:
                 raise ValueError(f"Stale source text review for {source}")
+            title_segments = override.get("titleSegments", [])
+            if title_segments:
+                if " ".join(x["text"] for x in title_segments) != titles.get(source):
+                    raise ValueError(f"Stale or incomplete superscription review for {source}")
+                for segment in title_segments:
+                    add(segment["target"],segment["text"],source,"reviewedSuperscription")
+                used_titles.add(source)
             segments = override.get("segments", [])
             if not segments:
                 source_only.append({"sourceRef":source,"text":text,"reason":override["reason"]})
@@ -98,12 +106,19 @@ def candidate(rows, titles, jps, overrides):
             add(title,titles[title],source,"superscription")
             add(targets[1],text,source,"provisionalEnglishBridge")
         elif len(targets) == 1 and targets[0] not in mapped:
-            add(targets[0],text,source,"identity" if targets[0]==source else "provisionalEnglishBridge")
+            if source in combined_titles:
+                if source not in titles or targets[0]!=source:
+                    raise ValueError(f"Reviewed combined superscription no longer matches {source}")
+                used_titles.add(source)
+                text = titles[source] + " " + text
+            add(targets[0],text,source,"reviewedSuperscriptionJoin" if source in combined_titles else "identity" if targets[0]==source else "provisionalEnglishBridge")
             if r["mappingMethod"] == "alternate" and r["target"] != targets[0]:
                 issues.append({"sourceRef":source,"target":targets[0],"reason":"explicit BSB alternate disagrees with bridge","bsbAlternate":r["target"]})
         else:
             issues.append({"sourceRef":source,"targets":targets,
                 "reason":"source-only variant requires review" if source in original_only else "unresolved split/join or source numbering"})
+    if combined_titles-used_titles:
+        raise ValueError(f"Unused reviewed combined titles: {sorted(combined_titles-used_titles)}")
     unknown = set(overrides)-reviewed
     if unknown:
         raise ValueError(f"Unknown source overrides: {sorted(unknown)}")
@@ -122,13 +137,14 @@ def main():
     p.add_argument("--release",action="store_true")
     args=p.parse_args()
     cfg=json.loads((ROOT/"config/bsb-release.json").read_text())
-    overrides=json.loads((ROOT/"config/bsb-overrides.json").read_text())
+    review=json.loads((ROOT/"config/bsb-overrides.json").read_text())
+    overrides=review.get("overrides",{})
     jps_path=args.out/"jps1917/v1/tanakh.json.gz"
     jps=json.loads(gzip.decompress(jps_path.read_bytes()))
     archive=args.bsb_zip or get_archive(ARCHIVE,ROOT/".cache/engbsb_usfm.zip")
     source_hash=digest(archive.read_bytes())
     rows,titles=read_bsb(archive)
-    mapped,audit,source_only=candidate(rows,titles,jps,overrides)
+    mapped,audit,source_only=candidate(rows,titles,jps,overrides,review.get("combinedSuperscriptions",[]))
     audit["sourceSha256"]=source_hash
     audit["jpsReferencePackageSha256"]=digest(jps_path.read_bytes())
     # Preserve all source text and headings for review, including unresolved rows.
