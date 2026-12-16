@@ -22,7 +22,9 @@ def collect_assets(assets):
         if chapter_key in chapters:
             raise ValueError(f"Duplicate chapter: {path.name}")
         chapters.add(chapter_key)
-        count = path.read_text(encoding="utf-8-sig").count("׃")
+        raw = path.read_bytes()
+        encoding = "utf-16" if raw.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
+        count = raw.decode(encoding).count("׃")
         if not count:
             raise ValueError(f"No verse endings: {path.name}")
         expected.update(ref(book,c,v) for v in range(1,count+1))
