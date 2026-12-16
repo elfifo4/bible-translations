@@ -35,6 +35,8 @@ def read_bsb(path):
                         # Reuse strict inline USFM cleaning, including footnotes.
                         cleaned = parse_usfm("\\id GEN\n\\c 1\n\\v 1 "+m[1])[0]["text"]
                         titles[key] = " ".join(filter(None,(titles.get(key),cleaned)))
+            # qa is a Psalm acrostic section heading, not a verse.
+            text = re.sub(r"(?m)^\s*\\qa(?:\s+[^\r\n]*)?\r?$", "", text)
             rows.extend(parse_usfm(text))
     ids = [r["sourceRef"] for r in rows]
     if len(ids) != len(set(ids)) or {s.split(".")[0] for s in ids} != set(USFM):
