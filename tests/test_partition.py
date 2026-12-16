@@ -57,3 +57,15 @@ class OffsetTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+class BoundaryParityTests(unittest.TestCase):
+    def test_ignore_vocalization_only_for_boundary_parity(self):
+        result=compare_sources({"GEN.1.1":"א֑ בָ׃"},{"GEN.1.1":"א֑ בַ׃"})["GEN.1.1"]
+        self.assertTrue(result["referenceParity"])
+        self.assertFalse(result["exactTextParity"])
+    def test_reject_shifted_accent(self):
+        result=compare_sources({"GEN.1.1":"א֑ ב ג׃"},{"GEN.1.1":"א ב֑ ג׃"})["GEN.1.1"]
+        self.assertFalse(result["referenceParity"])
+    def test_reject_changed_consonants(self):
+        result=compare_sources({"GEN.1.1":"א֑ ב׃"},{"GEN.1.1":"א֑ ג׃"})["GEN.1.1"]
+        self.assertFalse(result["referenceParity"])

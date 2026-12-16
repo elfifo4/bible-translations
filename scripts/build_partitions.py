@@ -132,6 +132,9 @@ def main():
     args.out.mkdir(parents=True,exist_ok=True)
     report={"hebrew":{"partCounts":dict(Counter(str(v["partCount"]) for v in hebrew.values())),
                       "referenceParity":sum(v["referenceParity"] for v in hebrew.values()),
+                      "exactTextParity":sum(v["exactTextParity"] for v in hebrew.values()),
+                      "parityReasons":dict(Counter(v["parityReason"] for v in hebrew.values())),
+                      "byBook":dict(Counter(k.split(".")[0] for k,v in hebrew.items() if v["referenceParity"])),
                       "anomalies":dict(Counter(v["anomaly"] or "none" for v in hebrew.values())),
                       "byAccent":dict(Counter(a for v in hebrew.values() for a in v["accents"])),
                       "directAppAccentParityVerified":False},
@@ -149,7 +152,7 @@ def main():
         review["editions"][edition]={"verses":candidate["verses"],"proposals":proposals}
     (args.out/"report.json").write_bytes(json_bytes(report))
     (args.out/"review.json").write_bytes(json_bytes(review))
-    print(json.dumps({"hebrew":report["hebrew"],"editions":{k:{a:b for a,b in v.items() if a not in ("byBook","byAccent")} for k,v in report["editions"].items()},"releaseReady":False},ensure_ascii=False,indent=2))
+    print(json.dumps({"hebrew":{k:v for k,v in report["hebrew"].items() if k!="byBook"},"editions":{k:{a:b for a,b in v.items() if a not in ("byBook","byAccent")} for k,v in report["editions"].items()},"releaseReady":False},ensure_ascii=False,indent=2))
 
 if __name__=="__main__":
     main()

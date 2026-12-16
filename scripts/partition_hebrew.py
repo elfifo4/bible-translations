@@ -7,7 +7,7 @@ from collections import defaultdict
 from build import BOOK_MAP, APP_BOOKS, ref
 
 EMET = {"JOB", "PSA", "PRO"}
-ALGORITHM = "accent-parity-1"
+ALGORITHM = "accent-parity-2"
 ASCII_WS = r"[ \t\n\r\f\v]"
 MARKS = {"ole_yored": "֫.*?" + ASCII_WS + "?.*?֥", "atnachta": "֑",
          "zaqef_qaton": "֔", "tarcha": "֖", "ravia": "֗", "paseq": "׀"}
@@ -54,6 +54,13 @@ def signature(text):
     # Canonical normalization permits combining-mark order differences, not changes
     # of letters, vowels, accents or boundaries. Collapse display whitespace only.
     return unicodedata.normalize("NFD", " ".join(prepare(text).split()))
+
+def boundary_signature(text):
+    # Consonants and separators retain word/maqaf/paseq identity; selected
+    # accents are compared independently by running both partition algorithms.
+    # Ignore vocalization and meteg only for the equivalence of word boundaries,
+    # not when selecting the actual accents.
+    return " ".join(re.sub(r"[^א-ת־׀\s]", "", prepare(text)).split())
 
 def tag(node):
     return node.tag.rsplit("}", 1)[-1]
@@ -120,26 +127,28 @@ def reference_rows(path):
 def compare_sources(target, licensed):
     by_signature = defaultdict(list)
     for key, body in licensed.items():
-        by_signature[(key.split(".")[0], signature(body))].append(key)
+        by_signature[(key.split(".")[0], boundary_signature(body))].append(key)
     result = {}
     for key, body in target.items():
         book = key.split(".")[0]
         raw = partition(body, book)
-        if key in licensed and signature(body) == signature(licensed[key]):
+        if key in licensed and boundary_signature(body) == boundary_signature(licensed[key]):
             match = key
         else:
-            candidates = by_signature[(book, signature(body))]
+            candidates = by_signature[(book, boundary_signature(body))]
             match = candidates[0] if len(candidates) == 1 else None
         # Only licensed Hebrew text is included in any review output.
         licensed_partition = partition(licensed[match], book) if match else None
         parity = bool(match and raw["partCount"] == licensed_partition["partCount"]
                       and raw["accents"] == licensed_partition["accents"]
-                      and [signature(p) for p in raw["parts"]] ==
-                          [signature(p) for p in licensed_partition["parts"]])
+                      and [boundary_signature(p) for p in raw["parts"]] ==
+                          [boundary_signature(p) for p in licensed_partition["parts"]])
         result[key] = {"partCount": raw["partCount"], "accents": raw["accents"],
                        "isEmet": raw["isEmet"], "anomaly": raw["anomaly"],
-                       "referenceParity": parity, "wlcRef": match,
+                       "referenceParity": parity, "exactTextParity": bool(match and signature(body)==signature(licensed[match])),
+                       "parityReason": "matched_boundary" if parity else ("different_boundary" if match else "no_unique_consonantal_match"),
+                       "wlcRef": match,
                        "parts": licensed_partition["parts"] if parity else [],
                        "offsets": licensed_partition["offsets"] if parity else [],
-                       "referenceOffsets": raw["offsets"] if parity else []}
+                       "referenceOffsets": raw["offsets"]}
     return result
