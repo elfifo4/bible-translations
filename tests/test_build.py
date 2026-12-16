@@ -14,7 +14,7 @@ class ImportTests(unittest.TestCase):
         rows = parse_usfm("\\id MAL\n\\c 4\n\\v 1 \\va 3-19\\va* Text")
         self.assertEqual(rows[0]["target"], "MAL.3.19")
     def test_notes_and_continuation(self):
-        rows = parse_usfm("\\id GEN\n\\c 1\n\\v 1 In the \\nd LORD\\nd* \\f + \\ft note\\f* \n\\q1 beginning.\n\\s1 Heading\n\\v 2 Text")
+        rows = parse_usfm("\\id GEN\n\\c 1\n\\v 1 In the \nd LORD\nd* \\f + \\ft note\\f* \n\\q1 beginning.\n\\s1 Heading\n\\v 2 Text")
         self.assertEqual(rows[0]["text"], "In the LORD beginning.")
     def test_unknown_marker_rejected(self):
         with self.assertRaises(ValueError):
@@ -66,19 +66,19 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(mapped["PSA.42.2"]["text"],"Verse.")
         self.assertEqual(audit["collisions"],[])
     def test_psalm_70_reviewed_split(self):
-        rows = parse_usfm("\\id PSA\n\\c 70\n\\v 1 For the Leader. A Psalm of David; to make memorial. O God, to deliver me, O LORD, to help me, make haste.\\n\\v 2 Second.")
+        rows = parse_usfm("\\id PSA\n\\c 70\n\\v 1 For the Leader. A Psalm of David; to make memorial. O God, to deliver me, O LORD, to help me, make haste.\n\\v 2 Second.")
         mapped, audit, _ = map_app_rows(rows, {"PSA.70.1","PSA.70.2","PSA.70.3"}, {})
         self.assertEqual(mapped["PSA.70.1"]["text"],"For the Leader. A Psalm of David; to make memorial.")
         self.assertTrue(mapped["PSA.70.2"]["text"].startswith("O God"))
         self.assertEqual(audit["missing"],[])
     def test_joshua_textual_variants(self):
-        rows = parse_usfm("\\id JOS\n\\c 21\n\\v 36 Reuben.\\n\\v 37 Other cities.\\n\\v 38 Gad.")
+        rows = parse_usfm("\\id JOS\n\\c 21\n\\v 36 Reuben.\n\\v 37 Other cities.\n\\v 38 Gad.")
         mapped, audit, only = map_app_rows(rows, {"JOS.21.36"}, {})
         self.assertEqual(len(only),2)
         self.assertEqual(mapped["JOS.21.36"]["text"],"Gad.")
         self.assertEqual(audit["missing"],[])
     def test_app_boundary_shifts(self):
-        rows = parse_usfm("\\id JER\n\\c 31\n\\v 1 First.\\n\\v 2 Second.")
+        rows = parse_usfm("\\id JER\n\\c 31\n\\v 1 First.\n\\v 2 Second.")
         mapped, audit, _ = map_app_rows(rows, {"JER.30.25","JER.31.1"}, {})
         self.assertEqual(mapped["JER.30.25"]["text"],"First.")
         self.assertEqual(audit["missing"],[])
