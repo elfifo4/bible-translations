@@ -192,18 +192,26 @@ def app_reference_ids(path):
 
 def split_inline(row):
     """Explicit Hebrew reference labels embedded within a single English verse."""
+    raw_text = row["text"]
+    if row["sourceRef"] in {"PSA.1.1","PSA.42.1","PSA.73.1","PSA.90.1","PSA.107.1"}:
+        raw_text = re.sub(r"^BOOK [IVX]+\s+", "", raw_text)
+    first = INLINE_ALT.match(raw_text)
+    if first:
+        # A published section title can precede the first alternate marker.
+        row = dict(row, target=ref(row["sourceRef"].split(".")[0],int(first[1]),int(first[2])))
+        raw_text = raw_text[first.end():].lstrip()
     book = row["sourceRef"].split(".")[0]
     parts = []
     target = row["target"]
     start = 0
-    for m in INLINE_ALT.finditer(row["text"]):
-        text = row["text"][start:m.start()].strip()
+    for m in INLINE_ALT.finditer(raw_text):
+        text = raw_text[start:m.start()].strip()
         if not text:
             raise ValueError(f"Empty segment at {row['sourceRef']}")
         parts.append((target, text))
         target = ref(book, int(m[1]), int(m[2]))
         start = m.end()
-    tail = row["text"][start:].strip()
+    tail = raw_text[start:].strip()
     if not tail:
         raise ValueError(f"Empty final segment at {row['sourceRef']}")
     parts.append((target, tail))
@@ -221,6 +229,23 @@ def app_adjust(row, parts):
         return [(ref(book,chapter,target),row["text"])], "reviewedAppAdjustment"
     if row["sourceRef"] == "NUM.26.1":
         return [(ref(book,26,1), " ".join(t for _,t in parts))], "reviewedAppAdjustment"
+    if book == "JOS" and chapter == 21:
+        if v in (36, 37):
+            return [], "sourceOnlyTextualVariant"
+        if v >= 38:
+            return [(ref(book,chapter,v-2),row["text"])], "reviewedAppAdjustment"
+    if book == "1SA" and ((chapter == 23 and v == 29) or chapter == 24):
+        return [(row["sourceRef"],row["text"])], "reviewedAppAdjustment"
+    if book == "JER" and chapter == 31:
+        target = "JER.30.25" if v == 1 else ref(book,31,v-1)
+        return [(target,row["text"])], "reviewedAppAdjustment"
+    if book == "PSA" and chapter == 70:
+        if v == 1:
+            heading, sep, text = row["text"].partition("O God, to deliver me,")
+            if not sep or not heading.strip():
+                raise ValueError("Psalm 70:1 reviewed split no longer matches source")
+            return [(ref(book,70,1),heading.strip()),(ref(book,70,2),sep+text)], "reviewedAppAdjustment"
+        return [(ref(book,70,v+1),row["text"])], "reviewedAppAdjustment"
     if book == "NEH" and chapter == 7:
         if v == 68:
             # Horses and mules: JPS contains a textual variant absent in this Hebrew corpus.
@@ -327,6 +352,7 @@ def main():
     audit["appVsWlcOnlyWlc"] = sorted(wlc-expected,key=sort_ref)
     # Preserve every upstream source verse in the private-to-run candidate artifact, even if mapping has an issue.
     (args.out/"source-rows.json.gz").write_bytes(gzip.compress(json_bytes(rows),compresslevel=9,mtime=0))
+    (args.out/"engjps_usfm.zip").write_bytes(jps.read_bytes())
     audit["sourceSha256"] = jps_hash
     audit["referenceSha256"] = reference_hash
     audit["anchorChecks"] = {
@@ -335,7 +361,12 @@ def main():
         "MAL.3.19": mapped.get("MAL.3.19", {}).get("sourceRef") == "MAL.4.1",
         "PSA.3.1": "A Psalm of David" in mapped.get("PSA.3.1", {}).get("text", ""),
         "PSA.3.2": "how many are mine adversaries" in mapped.get("PSA.3.2", {}).get("text", ""),
-        "EXO.20.12": "Thou shalt not murder" in mapped.get("EXO.20.12", {}).get("text", "") and "Thou shalt not steal" in mapped.get("EXO.20.12", {}).get("text", "")
+        "EXO.20.12": "Thou shalt not murder" in mapped.get("EXO.20.12", {}).get("text", "") and "Thou shalt not steal" in mapped.get("EXO.20.12", {}).get("text", ""),
+        "JOS.21.36": "Gad" in mapped.get("JOS.21.36", {}).get("text", ""),
+        "1SA.23.29": "En-gedi" in mapped.get("1SA.23.29", {}).get("text", ""),
+        "JER.30.25": "families of Israel" in mapped.get("JER.30.25", {}).get("text", ""),
+        "PSA.42.1": "sons of Korah" in mapped.get("PSA.42.1", {}).get("text", "") and "BOOK II" not in mapped.get("PSA.42.1", {}).get("text", ""),
+        "PSA.70.6": "poor and needy" in mapped.get("PSA.70.6", {}).get("text", "")
     }
     (args.out/"audit.json").write_bytes(json_bytes(audit))
     print(json.dumps({k: len(v) if isinstance(v, list) else v for k, v in audit.items()}, indent=2))
