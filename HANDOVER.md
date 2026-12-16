@@ -56,3 +56,5 @@ Manual publish workflow now accepts include_bsb (default false). JPS-only releas
 
 ### Publication checkpoint
 PR #5 merged as 9e43a3e4f9ebade6ad807599fc0b978492294eb1. Main publish run 49882128920 passed unit tests, JPS release gate, configure-pages and artifact upload (17039875197, 1,246,401 bytes); deploy-pages failed to discover freshly uploaded artifact. Artifact is visible via REST; requested rerun of failed job. No live JPS verified yet. Branch work/approve-bsb-v1 created for later BSB approval; do not approve BSB until JPS public verification succeeds.
+
+- Rerun of 49882128920 failed because two artifacts share the name github-pages, consistent with actions/deploy-pages issue #451. Fix: unique run/attempt artifact names, actions:read and wait for artifact metadata to appear before deploy. Explicit publicationAttempt=3 config change triggers fresh run on main. BSB remains unapproved until JPS live verification.
