@@ -8,6 +8,7 @@ on:
       - 'config/bsb-release.json'
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -37,7 +38,23 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wait for uniquely named artifact to appear in API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          for attempt in $(seq 1 12); do
+            if count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" | jq --arg name "$ARTIFACT_NAME" '[.artifacts[] | select(.name == $name and .expired == false)] | length'); then
+              if [ "$count" = 1 ]; then sleep 5; exit 0; fi
+            fi
+            sleep 5
+          done
+          echo 'Pages artifact did not become visible in REST API' >&2
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify public catalog and every payload
         run: python scripts/verify_public.py

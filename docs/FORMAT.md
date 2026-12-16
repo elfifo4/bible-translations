@@ -11,3 +11,7 @@ Catalog paths are immutable per edition/version; changing source, text or mappin
 Source-only textual variants are JPS Joshua 21:36–37 and Nehemiah 7:68 in the source numbering; these are preserved separately, not assigned to an unrelated Hebrew verse. Section labels BOOK I–V in Psalms are excluded from the verse text, retained in source rows. See HANDOVER.md for reviewed differences.
 
 The manifest's referenceSha256 identifies the pinned Bible-RAG inventory input, not the app's private repository. A matching chapter/verse inventory is necessary but not a proof of perfect translation equivalence. Never overwrite an existing production version with different bytes.
+
+## Multiple editions
+
+JPS and BSB use the same Hebrew target reference inventory. BSB sourceRef uses the source English numbering; the title of a Psalm may share the same sourceRef as its first numbered English verse. `mappingMethod` describes explicit reviewed splits, joins, superscriptions or the English-numbered bridge; `sourceRefs` retains all contributing source IDs. The BSB source is independent and no JPS text is copied into the BSB payload. Always choose editions from the catalog and verify each package hash separately. `sourceOnly` is not part of the ordinary Hebrew-aligned verse table. An approved BSB edition is included automatically in the next published catalog, including on manual dispatch; a failed BSB gate prevents replacing the live catalog.
