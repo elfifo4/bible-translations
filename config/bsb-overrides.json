@@ -1,1 +1,307 @@
-{}
+{
+  "reviewBasis": "Actual BSB source rows from run 49880580516, JPS aligned target and reviewed Hebrew versification. Combined titles correspond to a single Hebrew opening verse.",
+  "combinedSuperscriptions": [
+    "PSA.11.1",
+    "PSA.14.1",
+    "PSA.15.1",
+    "PSA.16.1",
+    "PSA.17.1",
+    "PSA.23.1",
+    "PSA.24.1",
+    "PSA.25.1",
+    "PSA.26.1",
+    "PSA.27.1",
+    "PSA.28.1",
+    "PSA.29.1",
+    "PSA.32.1",
+    "PSA.35.1",
+    "PSA.37.1",
+    "PSA.50.1",
+    "PSA.66.1",
+    "PSA.72.1",
+    "PSA.73.1",
+    "PSA.74.1",
+    "PSA.78.1",
+    "PSA.79.1",
+    "PSA.82.1",
+    "PSA.86.1",
+    "PSA.87.1",
+    "PSA.90.1",
+    "PSA.98.1",
+    "PSA.100.1",
+    "PSA.101.1",
+    "PSA.103.1",
+    "PSA.109.1",
+    "PSA.110.1",
+    "PSA.120.1",
+    "PSA.121.1",
+    "PSA.122.1",
+    "PSA.123.1",
+    "PSA.124.1",
+    "PSA.125.1",
+    "PSA.126.1",
+    "PSA.127.1",
+    "PSA.128.1",
+    "PSA.129.1",
+    "PSA.130.1",
+    "PSA.131.1",
+    "PSA.132.1",
+    "PSA.133.1",
+    "PSA.134.1",
+    "PSA.138.1",
+    "PSA.139.1",
+    "PSA.141.1",
+    "PSA.143.1",
+    "PSA.144.1",
+    "PSA.145.1"
+  ],
+  "overrides": {
+    "EXO.20.3": {
+      "reason": "Hebrew app groups commandments into one verse; reviewed against JPS aligned verse.",
+      "sourceText": "You shall have no other gods before Me.",
+      "segments": [
+        {
+          "target": "EXO.20.2",
+          "text": "You shall have no other gods before Me.",
+          "join": true
+        }
+      ]
+    },
+    "EXO.20.14": {
+      "reason": "Hebrew app groups commandments into one verse; reviewed against JPS aligned verse.",
+      "sourceText": "You shall not commit adultery.",
+      "segments": [
+        {
+          "target": "EXO.20.12",
+          "text": "You shall not commit adultery.",
+          "join": true
+        }
+      ]
+    },
+    "EXO.20.15": {
+      "reason": "Hebrew app groups commandments into one verse; reviewed against JPS aligned verse.",
+      "sourceText": "You shall not steal.",
+      "segments": [
+        {
+          "target": "EXO.20.12",
+          "text": "You shall not steal.",
+          "join": true
+        }
+      ]
+    },
+    "EXO.20.16": {
+      "reason": "Hebrew app groups commandments into one verse; reviewed against JPS aligned verse.",
+      "sourceText": "You shall not bear false witness against your neighbor.",
+      "segments": [
+        {
+          "target": "EXO.20.12",
+          "text": "You shall not bear false witness against your neighbor.",
+          "join": true
+        }
+      ]
+    },
+    "DEU.5.7": {
+      "reason": "Hebrew app groups commandments into one verse; reviewed against JPS aligned verse.",
+      "sourceText": "You shall have no other gods before Me.",
+      "segments": [
+        {
+          "target": "DEU.5.6",
+          "text": "You shall have no other gods before Me.",
+          "join": true
+        }
+      ]
+    },
+    "DEU.5.18": {
+      "reason": "Hebrew app groups commandments into one verse; reviewed against JPS aligned verse.",
+      "sourceText": "You shall not commit adultery.",
+      "segments": [
+        {
+          "target": "DEU.5.16",
+          "text": "You shall not commit adultery.",
+          "join": true
+        }
+      ]
+    },
+    "DEU.5.19": {
+      "reason": "Hebrew app groups commandments into one verse; reviewed against JPS aligned verse.",
+      "sourceText": "You shall not steal.",
+      "segments": [
+        {
+          "target": "DEU.5.16",
+          "text": "You shall not steal.",
+          "join": true
+        }
+      ]
+    },
+    "DEU.5.20": {
+      "reason": "Hebrew app groups commandments into one verse; reviewed against JPS aligned verse.",
+      "sourceText": "You shall not bear false witness against your neighbor.",
+      "segments": [
+        {
+          "target": "DEU.5.16",
+          "text": "You shall not bear false witness against your neighbor.",
+          "join": true
+        }
+      ]
+    },
+    "JOS.21.36": {
+      "reason": "Additional Reuben city list not present in the app Hebrew Joshua 21; preserve separately.",
+      "sourceText": "From the tribe of Reuben they were given Bezer, Jahaz,",
+      "segments": []
+    },
+    "JOS.21.37": {
+      "reason": "Additional Reuben city list not present in the app Hebrew Joshua 21; preserve separately.",
+      "sourceText": "Kedemoth, and Mephaath—four cities, together with their pasturelands.",
+      "segments": []
+    },
+    "NEH.7.68": {
+      "reason": "Horses and mules textual variant absent in the app Hebrew Nehemiah 7; preserve separately.",
+      "sourceText": "They had 736 horses, 245 mules,",
+      "segments": []
+    },
+    "1SA.20.42": {
+      "reason": "Hebrew 21:1 starts David's departure and Jonathan entering the city.",
+      "sourceText": "And Jonathan said to David, “Go in peace, for the two of us have sworn in the name of the LORD, saying, ‘May the LORD be a witness between you and me, and between your descendants and mine forever.’” Then David got up and departed, and Jonathan went back into the city.",
+      "segments": [
+        {
+          "target": "1SA.20.42",
+          "text": "And Jonathan said to David, “Go in peace, for the two of us have sworn in the name of the LORD, saying, ‘May the LORD be a witness between you and me, and between your descendants and mine forever.’”"
+        },
+        {
+          "target": "1SA.21.1",
+          "text": "Then David got up and departed, and Jonathan went back into the city."
+        }
+      ]
+    },
+    "1KI.22.43": {
+      "reason": "Hebrew 22:44 starts the statement about high places.",
+      "sourceText": "And Jehoshaphat walked in all the ways of his father Asa; he did not turn away from them, but did what was right in the eyes of the LORD. The high places, however, were not removed; the people still sacrificed and burned incense on the high places.",
+      "segments": [
+        {
+          "target": "1KI.22.43",
+          "text": "And Jehoshaphat walked in all the ways of his father Asa; he did not turn away from them, but did what was right in the eyes of the LORD."
+        },
+        {
+          "target": "1KI.22.44",
+          "text": "The high places, however, were not removed; the people still sacrificed and burned incense on the high places."
+        }
+      ]
+    },
+    "1CH.12.4": {
+      "reason": "Hebrew 12:5 starts Jeremiah and the subsequent names.",
+      "sourceText": "Ishmaiah the Gibeonite, a mighty man among the Thirty and a leader over the Thirty; Jeremiah, Jahaziel, Johanan, and Jozabad the Gederathite;",
+      "segments": [
+        {
+          "target": "1CH.12.4",
+          "text": "Ishmaiah the Gibeonite, a mighty man among the Thirty and a leader over the Thirty;"
+        },
+        {
+          "target": "1CH.12.5",
+          "text": "Jeremiah, Jahaziel, Johanan, and Jozabad the Gederathite;"
+        }
+      ]
+    },
+    "PSA.13.6": {
+      "reason": "Hebrew Psalm 13:6 includes the trust and song portions.",
+      "sourceText": "I will sing to the LORD, for He has been good to me.",
+      "segments": [
+        {
+          "target": "PSA.13.6",
+          "text": "I will sing to the LORD, for He has been good to me.",
+          "join": true
+        }
+      ]
+    },
+    "ISA.64.1": {
+      "reason": "Hebrew Isaiah 63:19 includes the start of English Isaiah 64:1.",
+      "sourceText": "If only You would rend the heavens and come down, so that mountains would quake at Your presence,",
+      "segments": [
+        {
+          "target": "ISA.63.19",
+          "text": "If only You would rend the heavens and come down, so that mountains would quake at Your presence,",
+          "join": true
+        }
+      ]
+    },
+    "PSA.51.1": {
+      "reason": "Hebrew superscription occupies two verses, followed by prayer at verse 3; reviewed against JPS target text.",
+      "sourceText": "Have mercy on me, O God, according to Your loving devotion; according to Your great compassion, blot out my transgressions.",
+      "titleSegments": [
+        {
+          "target": "PSA.51.1",
+          "text": "For the choirmaster. A Psalm of David."
+        },
+        {
+          "target": "PSA.51.2",
+          "text": "When Nathan the prophet came to him after his adultery with Bathsheba."
+        }
+      ],
+      "segments": [
+        {
+          "target": "PSA.51.3",
+          "text": "Have mercy on me, O God, according to Your loving devotion; according to Your great compassion, blot out my transgressions."
+        }
+      ]
+    },
+    "PSA.52.1": {
+      "reason": "Hebrew superscription occupies two verses, followed by prayer at verse 3; reviewed against JPS target text.",
+      "sourceText": "Why do you boast of evil, O mighty man? The loving devotion of God endures all day long.",
+      "titleSegments": [
+        {
+          "target": "PSA.52.1",
+          "text": "For the choirmaster. A Maskil of David."
+        },
+        {
+          "target": "PSA.52.2",
+          "text": "After Doeg the Edomite went to Saul and told him, “David has gone to the house of Ahimelech.”"
+        }
+      ],
+      "segments": [
+        {
+          "target": "PSA.52.3",
+          "text": "Why do you boast of evil, O mighty man? The loving devotion of God endures all day long."
+        }
+      ]
+    },
+    "PSA.54.1": {
+      "reason": "Hebrew superscription occupies two verses, followed by prayer at verse 3; reviewed against JPS target text.",
+      "sourceText": "Save me, O God, by Your name, and vindicate me by Your might!",
+      "titleSegments": [
+        {
+          "target": "PSA.54.1",
+          "text": "For the choirmaster. With stringed instruments. A Maskil of David."
+        },
+        {
+          "target": "PSA.54.2",
+          "text": "When the Ziphites went to Saul and said, “Is David not hiding among us?”"
+        }
+      ],
+      "segments": [
+        {
+          "target": "PSA.54.3",
+          "text": "Save me, O God, by Your name, and vindicate me by Your might!"
+        }
+      ]
+    },
+    "PSA.60.1": {
+      "reason": "Hebrew superscription occupies two verses, followed by prayer at verse 3; reviewed against JPS target text.",
+      "sourceText": "You have rejected us, O God; You have broken us; You have been angry; restore us!",
+      "titleSegments": [
+        {
+          "target": "PSA.60.1",
+          "text": "For the choirmaster. To the tune of “The Lily of the Covenant.” A Miktam of David for instruction."
+        },
+        {
+          "target": "PSA.60.2",
+          "text": "When he fought Aram-naharaim and Aram-zobah, and Joab returned and struck down 12,000 Edomites in the Valley of Salt."
+        }
+      ],
+      "segments": [
+        {
+          "target": "PSA.60.3",
+          "text": "You have rejected us, O God; You have broken us; You have been angry; restore us!"
+        }
+      ]
+    }
+  }
+}
