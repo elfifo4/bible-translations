@@ -32,9 +32,9 @@ def read_bsb(path):
                     m = re.match(r"\s*\\d\s+(.+)", line)
                     if m and chapter is not None:
                         key = ref("PSA", chapter, 1)
-                        if key in titles or "\\" in m[1]:
-                            raise ValueError(f"Unsupported or repeated Psalm superscription: {key}")
-                        titles[key] = " ".join(m[1].split())
+                        # Reuse strict inline USFM cleaning, including footnotes.
+                        cleaned = parse_usfm("\\id GEN\n\\c 1\n\\v 1 "+m[1])[0]["text"]
+                        titles[key] = " ".join(filter(None,(titles.get(key),cleaned)))
             rows.extend(parse_usfm(text))
     ids = [r["sourceRef"] for r in rows]
     if len(ids) != len(set(ids)) or {s.split(".")[0] for s in ids} != set(USFM):
