@@ -153,3 +153,6 @@ PR #11 merged (squash b92094efbea6ee40d93011d3c10db3043a7fd11a) after successful
 
 ### Next edition prompt — Brazilian Portuguese
 Prepared [ADD_BRAZILIAN_PORTUGUESE_TRANSLATION.md](docs/prompts/ADD_BRAZILIAN_PORTUGUESE_TRANSLATION.md) for owner invocation in a new session. Reuse the canonical add-bible-translation Skill and prior porbr2018 dry run, verify CC BY 3.0 BR attribution and consumer compatibility, complete Hebrew mapping and semantic partitions, preserve all three published v1 packages. Documentation only; no Portuguese import, approval or publication started by this change.
+
+## 2026-12-17 — French translation task prompt
+Prepared [docs/prompts/ADD_FRENCH_TRANSLATION.md](docs/prompts/ADD_FRENCH_TRANSLATION.md) for explicit execution in a separate session with the existing add-bible-translation skill. Preferred candidate Louis Segond 1910 (fr, source fraLSG); eBible source and Public Domain notice checked on 2026-12-17, exact source archive/hash and full rights review remain execution gates. Prompt-only change; no translation import, catalog, app or release changes. Local tests unavailable: git ls-remote failed to resolve github.com in the execution container. Keep PR draft pending required checks. Next: execute the prompt only when explicitly requested.
