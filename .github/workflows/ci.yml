@@ -1,12 +1,24 @@
 name: Validate translation candidates
+# CI runs on main, on PRs that are ready for review and on manual dispatch.
+# A branch push and a draft PR run nothing, so work-in-progress commits send no
+# failure emails. A PR is opened as a draft (`gh pr create --draft`) and marked
+# ready (`gh pr ready`) once the local checks pass; `ready_for_review` then runs
+# CI once. To get CI artifacts while the PR is still a draft, dispatch it once:
+# `gh workflow run ci.yml --ref <branch>`.
 on:
   push:
+    branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   validate:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
