@@ -1,3 +1,190 @@
 {
-  "overrides": {}
+  "reviewType": "model-assisted direct Hebrew chapter review; not independent human review",
+  "sourceSha256": "806c23cea78938186e131c3b6b42e94fedc7c75c86f211dfcff4f5f58ff4f1c4",
+  "rules": {
+    "EXO.20.3": {
+      "sha256": "d38e7c3ec1643ee5be5bc6acee939004746c0479a120c0e60301e93e4a5142f4",
+      "targets": [
+        "EXO.20.2"
+      ],
+      "reason": "Hebrew lower-accent verse groups multiple commandments; exact ordered join",
+      "join": true
+    },
+    "EXO.20.14": {
+      "sha256": "c03f0a32ba7b28962602b5d666faa978eb5f54eb535fb686243638fab98a68bf",
+      "targets": [
+        "EXO.20.12"
+      ],
+      "reason": "Hebrew lower-accent verse groups multiple commandments; exact ordered join",
+      "join": true
+    },
+    "EXO.20.15": {
+      "sha256": "2e65bcd189a0a49fe6828067b3066c9e65acf3445233af2763df698cb2e47a15",
+      "targets": [
+        "EXO.20.12"
+      ],
+      "reason": "Hebrew lower-accent verse groups multiple commandments; exact ordered join",
+      "join": true
+    },
+    "EXO.20.16": {
+      "sha256": "1b309f97accb52c1224b5243566ed8e22ac72854136444f87106d03e7afb04a9",
+      "targets": [
+        "EXO.20.12"
+      ],
+      "reason": "Hebrew lower-accent verse groups multiple commandments; exact ordered join",
+      "join": true
+    },
+    "DEU.5.7": {
+      "sha256": "ee0845258c92e2ac214b7f9ff6e2082ee737e1cdd768d3ef74d2e7e17b7223d1",
+      "targets": [
+        "DEU.5.6"
+      ],
+      "reason": "Hebrew lower-accent verse groups multiple commandments; exact ordered join",
+      "join": true
+    },
+    "DEU.5.18": {
+      "sha256": "bb46060fdfb75fd7c496f000b247c4c00b4eb27637b6da2c7ec0db9bf0ac278d",
+      "targets": [
+        "DEU.5.16"
+      ],
+      "reason": "Hebrew lower-accent verse groups multiple commandments; exact ordered join",
+      "join": true
+    },
+    "DEU.5.19": {
+      "sha256": "2e65bcd189a0a49fe6828067b3066c9e65acf3445233af2763df698cb2e47a15",
+      "targets": [
+        "DEU.5.16"
+      ],
+      "reason": "Hebrew lower-accent verse groups multiple commandments; exact ordered join",
+      "join": true
+    },
+    "DEU.5.20": {
+      "sha256": "73c87123777b9c1e2af4f56f3d89213d4d88f025bc3ee0131564b7a029d47940",
+      "targets": [
+        "DEU.5.16"
+      ],
+      "reason": "Hebrew lower-accent verse groups multiple commandments; exact ordered join",
+      "join": true
+    },
+    "JOS.21.36": {
+      "sha256": "e366f6509ab3f5b14e191cb76d59119d4b978394dcf3ca84f43c8045b2a5749d",
+      "targets": [],
+      "reason": "Source textual variant absent in actual Hebrew inventory; retain separately"
+    },
+    "JOS.21.37": {
+      "sha256": "b0005fd1148f13d47b5ef7ef47a201e4a6fdb86ebfbd3be91d9d0004d6658ded",
+      "targets": [],
+      "reason": "Source textual variant absent in actual Hebrew inventory; retain separately"
+    },
+    "NEH.7.68": {
+      "sha256": "77d06c53d7ba81b852734db230b4f096d7554a72f73980f6a18749f339255ab2",
+      "targets": [],
+      "reason": "Source textual variant absent in actual Hebrew inventory; retain separately"
+    },
+    "1SA.20.42": {
+      "sha256": "a23854e49690abd60cfb5f44fcbb3d8991d36c579af69753dd95ec666373db90",
+      "targets": [
+        "1SA.20.42"
+      ],
+      "reason": "Source ends with oath; Hebrew 21:1 departure absent; no synthetic verse"
+    },
+    "1KI.22.43": {
+      "sha256": "1f2b0d59fe9a66d2782fcbade43661452c2ae6f1968fe8f8f1640b0f0b3c92b6",
+      "targets": [
+        "1KI.22.43",
+        "1KI.22.44"
+      ],
+      "reason": "Hebrew next verse starts high places clause",
+      "splitAt": [
+        95
+      ]
+    },
+    "1CH.12.4": {
+      "sha256": "47383d9b1d93aacb9cf6985c2b458149300aa17c8af85a4d73435ca9bcadebe7",
+      "targets": [
+        "1CH.12.4",
+        "1CH.12.5"
+      ],
+      "reason": "Hebrew next verse begins Jeremiah and companions",
+      "splitAt": [
+        70
+      ]
+    },
+    "PSA.13.6": {
+      "sha256": "a754ae8e9f7ccdac526025960dde62683128d842752af77bad4f3b78f82c2f96",
+      "targets": [
+        "PSA.13.6"
+      ],
+      "reason": "Hebrew final verse includes trust and song",
+      "join": true
+    },
+    "PSA.51.1": {
+      "sha256": "7dae427606392b4b91c39af08a48dea8a856077cc2ac4d04c25c97d6a1dec4b7",
+      "targets": [
+        "PSA.51.3"
+      ],
+      "reason": "Actual Hebrew has two title verses before prayer; split licensed source heading at historical clause",
+      "titleSha256": "a3482c541e17a2005857c081614ab7e0655fa2883315c9259e6836a856900a7b",
+      "titleSplitAt": [
+        30
+      ],
+      "titleTargets": [
+        "PSA.51.1",
+        "PSA.51.2"
+      ]
+    },
+    "PSA.52.1": {
+      "sha256": "5cfd9a031fb59c336741c7147b3e49f1a6ef80a0099c482b989c5498d5d8c364",
+      "targets": [
+        "PSA.52.3"
+      ],
+      "reason": "Actual Hebrew has two title verses before prayer; split licensed source heading at historical clause",
+      "titleSha256": "10a21f311578844f4f0815d690be43da2354e6b12844a856eb7e6ae7b1da0743",
+      "titleSplitAt": [
+        32
+      ],
+      "titleTargets": [
+        "PSA.52.1",
+        "PSA.52.2"
+      ]
+    },
+    "PSA.54.1": {
+      "sha256": "2d24cce1586472be027c60166419a19b940f98c2d9e100c601d24266095f3a8c",
+      "targets": [
+        "PSA.54.3"
+      ],
+      "reason": "Actual Hebrew has two title verses before prayer; split licensed source heading at historical clause",
+      "titleSha256": "4a08ae15b1e3801cd40edc6b30c2da26432b35a820d7a02972438dfab764bc82",
+      "titleSplitAt": [
+        61
+      ],
+      "titleTargets": [
+        "PSA.54.1",
+        "PSA.54.2"
+      ]
+    },
+    "PSA.60.1": {
+      "sha256": "0c38d79a32482d5766e9200ca95a2c99c3eb10dd31a7ddd1871ed18230d4cb1f",
+      "targets": [
+        "PSA.60.3"
+      ],
+      "reason": "Actual Hebrew has two title verses before prayer; split licensed source heading at historical clause",
+      "titleSha256": "61e4f9fba181fbcd453191a4aa927b3e1bdfd742d0110523015cc23e3fb7e22d",
+      "titleSplitAt": [
+        79
+      ],
+      "titleTargets": [
+        "PSA.60.1",
+        "PSA.60.2"
+      ]
+    },
+    "ISA.64.1": {
+      "sha256": "9e538ece946e0a95812b42fc6b30f954a56323be31185e4ae29a9c7ad047748b",
+      "targets": [
+        "ISA.63.19"
+      ],
+      "reason": "Hebrew previous verse includes heavens tearing and mountains quaking",
+      "join": true
+    }
+  }
 }

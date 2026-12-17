@@ -29,8 +29,8 @@ def main():
             "englishReference":[v for v in jps["verses"] if key(v).rsplit(".",1)[0] in chapters]}
     (base/"mapping-exceptions.json").write_bytes(json_bytes(packet))
     print("PT_EXCEPTION_SUMMARY",json.dumps({k:packet[k] for k in ("issues","missing","unusedSuperscriptions")},ensure_ascii=False))
-    if not audit["structurallyComplete"]:
-        print("Portuguese full-corpus partition build blocked: incomplete Hebrew mapping. Candidate retained; never stage.")
+    if audit["issues"] or audit["unusedSuperscriptions"]:
+        print("Mapping exceptions still need review; no reconstruction or partition diagnostic.")
         return
     # Superscriptions precede the source verse; reconstruction must include both.
     combined={k:dict(v,text=(titles[k]+" "+v["text"]) if k in titles else v["text"]) for k,v in rows.items()}
@@ -41,6 +41,42 @@ def main():
     if digest(target.read_bytes())!=cfg["approvedAppReferenceSha256"] or digest(wlc.read_bytes())!=cfg["approvedReferenceSha256"]:
         raise ValueError("reference hash mismatch")
     hebrew=compare_sources(reference_rows(target),licensed_rows(wlc))
+    if not audit["structurallyComplete"]:
+        # No schema-v2 payload is emitted: full inventory is a hard requirement.
+        # Run diagnostic proposals for all available, source-matched verses.
+        from partition_alignment import LexicalModel, propose, parts_for
+        from collections import Counter
+        available={key(v):v for v in original["verses"]}
+        missing=set(hebrew)-set(available)
+        if missing!=set(audit["missing"]) or set(available)-set(hebrew):
+            raise ValueError("unexpected missing/extra inventory")
+        model=LexicalModel(((" ".join(hebrew[k]["parts"]),v["text"]) for k,v in available.items() if hebrew[k]["referenceParity"]),language="pt-BR")
+        proposals={}; counts=Counter(); books={}
+        for k,v in available.items():
+            h=hebrew[k]
+            b=books.setdefault(v["book"],Counter())
+            if h["referenceParity"] and not h["anomaly"] and h["partCount"] in (2,3):
+                p=propose(v["text"],h["parts"],model)
+                if p:
+                    parts_for(v["text"],p["offsets"])
+                    proposals[k]=p
+                    counts["proposed"]+=1; b["proposed"]+=1
+                    continue
+            counts["abstained"]+=1; b["abstained"]+=1
+        ids=sorted(proposals)
+        sample=random.Random(20181217).sample(ids,min(100,len(ids)))
+        per_book={}
+        for k in ids: per_book.setdefault(k.split(".")[0],k)
+        targeted=set(per_book.values())|{k for k in ids if hebrew[k]["partCount"]==3}
+        report={"mapped":len(available),"missing":sorted(missing),"exactSourceReconstruction":True,
+                "counts":dict(counts),"byBook":books,"approved":0,"releaseReady":False,
+                "knownSourceDefects":["1SA.21.1 absent from source","DEU.5.14 source ends in como, missing comparison word"],
+                "independentReview":0}
+        (base/"partial-partition-report.json").write_bytes(json_bytes(report))
+        (base/"partial-partition-proposals.json").write_bytes(json_bytes(proposals))
+        (base/"semantic-sample.json").write_bytes(json_bytes({"random":sample,"targeted":sorted(targeted),"rows":{k:{"hebrew":hebrew[k]["parts"],"text":available[k]["text"],"proposal":proposals[k]} for k in sorted(set(sample)|targeted)}}))
+        print("PT_PARTIAL_REPORT",json.dumps({k:v for k,v in report.items() if k!="byBook"},ensure_ascii=False))
+        return
     candidate,proposals,stats=enrich(original,hebrew,{},{"targetSha256":cfg["approvedAppReferenceSha256"],"wlcSha256":cfg["approvedReferenceSha256"],"referenceParity":"licensed WLC; Portuguese mapping review pending"},{})
     out=ROOT/"partition-candidate"
     dest=out/"porbr2018/v2/tanakh.json.gz"

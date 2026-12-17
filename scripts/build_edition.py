@@ -127,6 +127,9 @@ def main():
         rows,titles=read_bsb(archive)
     (a.out/"source-rows.json.gz").write_bytes(gzip.compress(json_bytes({"verses":rows,"superscriptions":titles}),mtime=0))
     review=json.loads((ROOT/cfg["review"]).read_text())
+    if cfg["id"]=="porbr2018":
+        from porbr2018_mapping import expand_rules
+        review={"overrides":expand_rules(rows,titles,review,sha)}
     if cfg["id"]=="rv1909":
         generated=provisional_overrides(rows,reference)
         generated.update(review.get("overrides",{}))
@@ -141,6 +144,12 @@ def main():
         # Distinguish source mapping procedure from independent approval.
         for v in mapped.values():
             v["mappingMethod"]={"reviewedOverride":"sourceOverride","reviewedJoin":"sourceJoin","provisionalBridge":"sourceNumberBridge"}.get(v["mappingMethod"],v["mappingMethod"])
+        audit["byMappingMethod"]=dict(Counter(v["mappingMethod"] for v in mapped.values()))
+    if cfg["id"]=="porbr2018":
+        audit["modelReviewedOverrides"]=len(review["overrides"])
+        audit["reviewedOverrides"]=0
+        for v in mapped.values():
+            v["mappingMethod"]={"reviewedOverride":"sourceOverride","reviewedJoin":"sourceJoin","reviewedSuperscription":"sourceSuperscription"}.get(v["mappingMethod"],v["mappingMethod"])
         audit["byMappingMethod"]=dict(Counter(v["mappingMethod"] for v in mapped.values()))
     edition=cfg["id"]
     path=f"{edition}/v1/tanakh.json.gz"
