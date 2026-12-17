@@ -153,3 +153,9 @@ PR #11 merged (squash b92094efbea6ee40d93011d3c10db3043a7fd11a) after successful
 
 ### Next edition prompt — Brazilian Portuguese
 Prepared [ADD_BRAZILIAN_PORTUGUESE_TRANSLATION.md](docs/prompts/ADD_BRAZILIAN_PORTUGUESE_TRANSLATION.md) for owner invocation in a new session. Reuse the canonical add-bible-translation Skill and prior porbr2018 dry run, verify CC BY 3.0 BR attribution and consumer compatibility, complete Hebrew mapping and semantic partitions, preserve all three published v1 packages. Documentation only; no Portuguese import, approval or publication started by this change.
+
+
+## 2026-12-17 — Bíblia Livre pt-BR implementation
+- Branch work/porbr2018 from main; owner invoked Portuguese prompt. Canonical skill and repository rules read. Work restricted to this repository.
+- Verified upstream https://ebible.org/porbr2018/copyright.htm: copyright 2018 Diego Santos, Mario Sérgio, Marco Teles; CC BY 3.0 BR, source files 2026-11-28, HTML 2026-12-08. License permits commercial redistribution with credits, link and change notice. Exact archive hash pending; no release approval.
+- Local clone/archive downloads blocked by DNS; GitHub connector available. Use candidate-only build and CI artifacts; do not claim local corpus tests. Existing dry run is historical only. Plan: capture source digest and exact exceptions, audit actual Hebrew mapping and source reconstruction, add Portuguese lexical profile and candidate viewer, verify client attribution and gated release. Keep old versions immutable. Do not publish v2 or incomplete v1.
