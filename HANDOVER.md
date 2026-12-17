@@ -153,3 +153,7 @@ PR #11 merged (squash b92094efbea6ee40d93011d3c10db3043a7fd11a) after successful
 
 ### Next edition prompt — Brazilian Portuguese
 Prepared [ADD_BRAZILIAN_PORTUGUESE_TRANSLATION.md](docs/prompts/ADD_BRAZILIAN_PORTUGUESE_TRANSLATION.md) for owner invocation in a new session. Reuse the canonical add-bible-translation Skill and prior porbr2018 dry run, verify CC BY 3.0 BR attribution and consumer compatibility, complete Hebrew mapping and semantic partitions, preserve all three published v1 packages. Documentation only; no Portuguese import, approval or publication started by this change.
+
+
+## BPM replacement evaluation — 2026-12-17 (step 1)
+User authorized evaluating Bíblia Portuguesa Mundial after upstream omissions in Bíblia Livre. New branch `work/porbrbsl` based on current main; previous draft PR #14 remains separate. See [preflight](docs/PORBRBSL_PREFLIGHT.md) and [audit](docs/PORBRBSL_PREFLIGHT.json). Complete older mirror read: 39 books, 929 chapters, 23,213 reference slots, 23,011 text rows, 202 blank slots (not established source omissions). Both known problematic clauses present. Publisher public domain, still draft. Official USFM archive not downloaded (DNS); pin source bytes before importer work. Documentation-only checkpoint, no tests executed or publication. Next: obtain official archive, inspect and build candidate; do not mark ready or publish until gates pass.
