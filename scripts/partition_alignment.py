@@ -32,7 +32,15 @@ ES_ANCHORS = {"אלהים":{"dios"},"יהוה":{"jehová","señor"},"משה":{"m
               "אחד":{"uno","una"},"שנים":{"dos"},"שלש":{"tres"}}
 ES_STOP = set("el la los las un una unos unas de del y e a á al en con por para que se su sus él ella ello ellos ellas os me te le les lo como es era".split())
 ES_LINKS = set("y e mas pero porque pues cuando entonces si aunque sino empero así por tanto".split())
-PROFILES = {"en": (ANCHORS, STOP, LINKS), "es": (ES_ANCHORS, ES_STOP, ES_LINKS)}
+PT_ANCHORS = {"אלהים":{"deus"},"יהוה":{"senhor","jeová","javé"},"משה":{"moisés"},
+              "אברהם":{"abraão"},"ישראל":{"israel"},"ירושלם":{"jerusalém"},"דוד":{"davi"},"מצרים":{"egito"},
+              "אור":{"luz"},"חשך":{"trevas","escuridão"},"מים":{"água","águas"},"ארץ":{"terra"},
+              "שמים":{"céu","céus"},"ברא":{"criou","criar"},"בראשית":{"princípio"},
+              "אחד":{"um","uma"},"שנים":{"dois","duas"},"שלש":{"três"}}
+PT_STOP = set("o a os as um uma uns umas de do da dos das em no na nos nas ao aos à às pelo pela pelos pelas e ou que se seu sua seus suas ele ela eles elas me te lhe lhes eu tu nós vós com por para é era são".split())
+PT_LINKS = set("e mas porém porque pois quando então se embora contudo portanto assim todavia enquanto".split())
+PT_BOUND = set("de do da dos das em no na nos nas ao aos à às pelo pela pelos pelas com por para sem sob entre até desde".split())
+PROFILES = {"en": (ANCHORS, STOP, LINKS), "es": (ES_ANCHORS, ES_STOP, ES_LINKS), "pt-BR": (PT_ANCHORS, PT_STOP, PT_LINKS)}
 class LexicalModel:
     def __init__(self, pairs, language="en"):
         anchors, stop, self.links = PROFILES[language]
@@ -135,6 +143,8 @@ def propose(text, hebrew_parts, model):
             parts_for(text,[offset])
         except ValueError:
             continue
+        if getattr(model,"language","en")=="pt-BR" and tokens[j-1] in PT_BOUND:
+            continue  # avoid stranding a contracted preposition or article-like preposition
         punct=text[i-1] in ",;:.!?—"
         hint=(0.5 if punct else 0)+(0.2 if tokens[j] in getattr(model,"links",LINKS) else 0)
         candidates.append((j,offset,hint))

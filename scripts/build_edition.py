@@ -112,6 +112,8 @@ def main():
     archive=a.source_zip or get_archive(cfg["archive"],ROOT/".cache"/(cfg["sourceId"]+"_usfm.zip"))
     source_bytes=archive.read_bytes()
     sha=digest(source_bytes)
+    if cfg.get("sourceSha256") and sha!=cfg["sourceSha256"]:
+        raise ValueError("edition source hash changed; re-review required")
     a.out.mkdir(parents=True,exist_ok=True)
     # Preserve public source bytes, never commit them.
     (a.out/"source.zip").write_bytes(source_bytes)
@@ -125,6 +127,9 @@ def main():
         rows,titles=read_bsb(archive)
     (a.out/"source-rows.json.gz").write_bytes(gzip.compress(json_bytes({"verses":rows,"superscriptions":titles}),mtime=0))
     review=json.loads((ROOT/cfg["review"]).read_text())
+    if cfg["id"]=="porbr2018":
+        from porbr2018_mapping import expand_rules
+        review={"overrides":expand_rules(rows,titles,review,sha)}
     if cfg["id"]=="rv1909":
         generated=provisional_overrides(rows,reference)
         generated.update(review.get("overrides",{}))
@@ -140,10 +145,19 @@ def main():
         for v in mapped.values():
             v["mappingMethod"]={"reviewedOverride":"sourceOverride","reviewedJoin":"sourceJoin","provisionalBridge":"sourceNumberBridge"}.get(v["mappingMethod"],v["mappingMethod"])
         audit["byMappingMethod"]=dict(Counter(v["mappingMethod"] for v in mapped.values()))
+    if cfg["id"]=="porbr2018":
+        audit["modelReviewedOverrides"]=len(review["overrides"])
+        audit["reviewedOverrides"]=0
+        for v in mapped.values():
+            v["mappingMethod"]={"reviewedOverride":"sourceOverride","reviewedJoin":"sourceJoin","reviewedSuperscription":"sourceSuperscription"}.get(v["mappingMethod"],v["mappingMethod"])
+        audit["byMappingMethod"]=dict(Counter(v["mappingMethod"] for v in mapped.values()))
     edition=cfg["id"]
     path=f"{edition}/v1/tanakh.json.gz"
     payload={"schemaVersion":1,"editionId":edition,"version":1,"source":cfg["source"],"sourceSha256":sha,
              "versification":"bible-rag-hebrew","sourceOnly":source_only,"verses":[mapped[k] for k in sorted(mapped,key=sort_ref)]}
+    for field in ("license","licenseUrl","attribution","attributionUrl","modifications"):
+        if cfg.get("attribution") and field in cfg:
+            payload[field]=cfg[field]
     raw=json_bytes(payload); compressed=gzip.compress(raw,compresslevel=9,mtime=0)
     dest=a.out/path; dest.parent.mkdir(parents=True,exist_ok=True); dest.write_bytes(compressed)
     descriptor={"id":edition,"name":cfg["name"],"nativeName":cfg["name"],"language":cfg["language"],"direction":cfg["direction"],
@@ -151,6 +165,9 @@ def main():
         "referenceSha256":approved["approvedAppReferenceSha256"],"downloadPath":path,"format":"json.gz",
         "sizeBytes":len(compressed),"uncompressedSizeBytes":len(raw),"sha256":digest(compressed),"verseCount":len(mapped),
         "chapterCount":audit["chapterCount"],"versification":"bible-rag-hebrew","supportsPartitioning":False}
+    if cfg.get("attribution"):
+        for field in ("licenseUrl","attribution","attributionUrl","modifications"):
+            descriptor[field]=cfg[field]
     audit.update(sourceSha256=sha,packageSha256=descriptor["sha256"],sizeBytes=len(compressed),uncompressedSizeBytes=len(raw),
                  structurallyComplete=not (audit["missing"] or audit["issues"] or audit["unusedSuperscriptions"]) and len(mapped)==23202 and audit["chapterCount"]==929)
     (a.out/"audit.json").write_bytes(json_bytes(audit))
