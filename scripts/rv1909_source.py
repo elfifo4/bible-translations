@@ -130,7 +130,7 @@ def provisional_overrides(rows, reference):
         elif b=="1KI" and c==22 and n>=43:
             targets=[s] if n<53 else ["1KI.22.53","1KI.22.54"]
             if n==53:parts=split_at(t,["Porque sirvió"])
-        if parts is not None or targets!=[s] or any(len(v["sourceRefs"])>1 for v in []):
+        if parts is not None or targets!=sorted(bridge[s],key=sort_ref):
             setrow(s,t,targets,parts)
     # A source sequence may join into one Hebrew verse, but never duplicate text.
     target_sources=defaultdict(list)
