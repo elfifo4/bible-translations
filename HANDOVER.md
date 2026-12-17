@@ -153,3 +153,6 @@ PR #11 merged (squash b92094efbea6ee40d93011d3c10db3043a7fd11a) after successful
 
 ### Next edition prompt — Brazilian Portuguese
 Prepared [ADD_BRAZILIAN_PORTUGUESE_TRANSLATION.md](docs/prompts/ADD_BRAZILIAN_PORTUGUESE_TRANSLATION.md) for owner invocation in a new session. Reuse the canonical add-bible-translation Skill and prior porbr2018 dry run, verify CC BY 3.0 BR attribution and consumer compatibility, complete Hebrew mapping and semantic partitions, preserve all three published v1 packages. Documentation only; no Portuguese import, approval or publication started by this change.
+
+## BSB display-name-only correction (2026-12-17)
+Remove the Christian-canon suffix from the catalog and current docs; preserve v1, all approval configs and package bytes. Add a multilingual naming rule and tests; CI accepts only the exact historical BSB name before deployment, and validates every staged descriptor against the live catalog. Local full builds are blocked by unavailable network access; owner explicitly authorized a task-branch push and remote CI instead. Draft PR first; merge only after successful current-head CI. Manual publish on main authorized by owner after green CI; verify exact live catalog and package hashes. No app or other repo changes.

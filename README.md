@@ -4,7 +4,7 @@ Versioned, downloadable Tanakh editions for bilingual reading, offline use and B
 
 ## Status
 
-**Production v1:** JPS Tanakh 1917, Berean Standard Bible (Old Testament), and Spanish Reina-Valera 1909 are published and verified. All three are public domain per eBible.org. Each maps to the same 23,202 Hebrew verse IDs across 929 chapters. No Mechon Mamre content is used. Further languages are planned.
+**Production v1:** JPS Tanakh 1917, Berean Standard Bible, and Spanish Reina-Valera 1909 are published and verified. All three are public domain per eBible.org. Each maps to the same 23,202 Hebrew verse IDs across 929 chapters. No Mechon Mamre content is used. Further languages are planned.
 
 ## Build locally (Python 3.11+, standard library only)
 

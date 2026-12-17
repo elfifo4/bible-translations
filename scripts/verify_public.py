@@ -17,6 +17,15 @@ def fetch(path):
     req=urllib.request.Request(url,headers={"User-Agent":"BibleTranslations/1.0","Cache-Control":"no-cache"})
     with urllib.request.urlopen(req,timeout=30) as response:
         return response.read(20_000_001)
+def matches_existing_descriptor(live, expected):
+    # Allow only the exact historical BSB name before deployment.
+    # Post-deploy verification still requires complete manifest equality.
+    if (live is not None and expected.get("id") == "bsb"
+            and expected.get("name") == "Berean Standard Bible"
+            and live.get("name") == "Berean Standard Bible (Old Testament)"):
+        live = dict(live, name=expected["name"])
+    return live == expected
+
 def verify(existing_only=False):
     expected=json.loads((ROOT/"build/manifest.json").read_bytes())
     live=json.loads(fetch("manifest.json"))
@@ -24,7 +33,7 @@ def verify(existing_only=False):
         if live.get("schemaVersion")!=expected["schemaVersion"]:
             raise ValueError("Live manifest schema mismatch")
         entries={e["id"]:e for e in live["editions"]}
-        if len(entries)!=len(live["editions"]) or any(entries.get(e["id"])!=e for e in expected["editions"]):
+        if len(entries)!=len(live["editions"]) or any(not matches_existing_descriptor(entries.get(e["id"]), e) for e in expected["editions"]):
             raise ValueError("Existing immutable public descriptors changed")
         extra=set(entries)-{e["id"] for e in expected["editions"]}
         if extra:
