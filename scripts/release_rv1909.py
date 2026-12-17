@@ -75,7 +75,8 @@ def main():
     mapping_bytes=json_bytes(mapping)
     (base/"strong-mapping-audit.json").write_bytes(mapping_bytes)
     flags=sorted(x["ref"] for x in mapping["flags"])
-    result.update(sourceSha256=SOURCE_SHA,packageSha256=digest(data),mappingAuditSha256=digest(mapping_bytes),referenceSha256=cfg["approvedAppReferenceSha256"],mappingCounts=mapping["counts"],flagRefs=flags,sizeBytes=len(data),uncompressedSizeBytes=len(raw))
+    boundaries=sorted(f'{x["ref"]}|{x["neighbor"]}|{x["direction"]}' for x in mapping["boundaryFlags"])
+    result.update(boundaryFlagKeys=boundaries,sourceSha256=SOURCE_SHA,packageSha256=digest(data),mappingAuditSha256=digest(mapping_bytes),referenceSha256=cfg["approvedAppReferenceSha256"],mappingCounts=mapping["counts"],flagRefs=flags,sizeBytes=len(data),uncompressedSizeBytes=len(raw))
     (base/"v1-validation.json").write_bytes(json_bytes(result))
     print("RV1909 v1 validation:",json.dumps(result,ensure_ascii=False))
     if not a.stage:return
@@ -83,6 +84,7 @@ def main():
     for field in ("sourceSha256","packageSha256","mappingAuditSha256","referenceSha256"):
         require(release["approved"+field[0].upper()+field[1:]]==result[field],"release digest mismatch "+field)
     require(sorted(release["reviewedFlags"])==flags and all(release["reviewedFlags"].values()),"unreviewed mapping flags")
+    require(sorted(release.get("reviewedBoundaryFlags",{}))==boundaries and all(release.get("reviewedBoundaryFlags",{}).values()),"unreviewed boundary flags")
     require((ROOT/release["reviewDocument"]).is_file(),"missing review document")
     catalog_path=a.out/"manifest.json";catalog=read(catalog_path)
     require(catalog["schemaVersion"]==1 and [e["id"] for e in catalog["editions"]]==["jps1917","bsb"],"expected immutable English manifest")

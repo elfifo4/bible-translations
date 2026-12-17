@@ -140,3 +140,6 @@ Added independent exact source reconstruction check, app field/size bounds, pinn
 
 ### Further semantic sampling and reusable workflow
 Review of seeded 100 proposed boundaries identified a Spanish source boundary transfer at 1CH.21.4/5; move only original final clause of source 4 to target 5. Added exact ordered source reconstruction for mixed split/join, independent adjacent-lexeme diagnostic and Spanish stranded-preposition penalty. All output remains candidate until review. Skill dry run on Bíblia Livre pt-BR (CC BY 3.0 BR; credit required), strict parser and provisional mapping only, no new catalog edition. Local Kotlin/JVM parity check passed all 23,202. Pending next CI and final audit.
+
+### Boundary audit and Portuguese skill exercise
+CI 50000667944 passed 49 tests. Portuguese dry run imported 23,145 rows in 39 books, mapped 23,184, left 18 missing/20 issues/4 unused superscriptions; correctly blocked release. Reviewed nine boundary flags directly against actual Hebrew; eight genuine clause transfers (EXO 1:8–9, 1SA 10:25–26 and 17:55–56, 2SA 2:31–32, 2KI 4:30–31, 1CH 29:9–10, 2CH 18:13–14 and 30:18–19) corrected preserving source; 2CH 20:11 is a lexeme-overlap false positive. Added exact boundary flag release gate and CI staging exercise. No v2 approval.

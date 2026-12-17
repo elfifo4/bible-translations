@@ -113,6 +113,18 @@ def provisional_overrides(rows, reference):
         elif s in {"1CH.1.31","1CH.1.32"}:
             setrow(s,t,["1CH.1.32"],join=True)
             continue
+        elif s in {"EXO.1.8","2SA.2.31","2CH.18.13","2CH.30.18"}:
+            marker={"EXO.1.8":"el cual dijo","2SA.2.31":"Tomaron luego","2CH.18.13":"Y vino al rey","2CH.30.18":"todo aquel"}[s]
+            targets=[s,f"{b}.{c}.{n+1}"];parts=split_at(t,[marker])
+        elif s in {"EXO.1.9","2SA.2.32","2CH.18.14","2CH.30.19"}:
+            setrow(s,t,[s],join=True)
+            continue
+        elif s in {"1SA.10.26","1SA.17.56","2KI.4.31","1CH.29.10"}:
+            marker={"1SA.10.26":"Y Saúl también","1SA.17.56":"Y el rey dijo","2KI.4.31":"Y Giezi había","1CH.29.10":"y bendijo"}[s]
+            targets=[f"{b}.{c}.{n-1}",s];parts=split_at(t,[marker])
+            setrow(s,t,targets,parts)
+            result[s]["segments"][0]["join"]=True
+            continue
         elif s=="1CH.21.4":
             targets=["1CH.21.4","1CH.21.5"];parts=split_at(t,["y dió la cuenta"])
             # The source comma stays with its source clause (no punctuation rewriting).
