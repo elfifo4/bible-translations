@@ -33,7 +33,16 @@ def read_rv1909(archive, expected_books):
                     text=re.sub(r"\\add\s+", "", text)
                     if "\\" in text: raise ValueError("unsupported verse markup: "+line[:100])
                     key=ref(book,chapter,int(m[1]))
-                    rows.append({"sourceRef":key,"target":key,"mappingMethod":"identity","text":" ".join(text.split()),"strongs":codes})
+                    clean=" ".join(text.split())
+                    spans=[]; pos=0
+                    for word in WORD.finditer(raw):
+                        phrase=" ".join(word[1].split())
+                        start=clean.find(phrase,pos)
+                        if start<0: raise ValueError("cannot recover source span "+key)
+                        pos=start+len(phrase)
+                        ids=[int(x[1:]) for x in re.findall(r"\bH\d{4,5}\b",word[2] or "")]
+                        if ids:spans.append({"start":start,"end":pos,"ids":ids})
+                    rows.append({"sourceRef":key,"target":key,"mappingMethod":"identity","text":clean,"strongs":codes,"strongSpans":spans})
                 elif line and not re.match(r"\\(?:id|h|toc1|toc2|mt1|p)(?:\s|$)",line):
                     raise ValueError("unsupported source line: "+line[:100])
     if len(rows)!=23145 or {r["sourceRef"] for r in rows if not r["text"]}!=EMPTY:

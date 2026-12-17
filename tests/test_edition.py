@@ -30,3 +30,18 @@ class EditionTests(unittest.TestCase):
         self.assertIsNotNone(p)
         self.assertEqual(parts_for(text,p["offsets"]),["Dios crió;"," ¿luz?"])
 
+
+class StrongEvidenceTests(unittest.TestCase):
+    def test_strong_part_proposal(self):
+        from collections import Counter
+        from rv1909_strong import strong_proposal
+        p=strong_proposal("luz, tierra",[{"start":0,"end":3,"ids":[216]},{"start":5,"end":11,"ids":[776]}],[Counter({216:1}),Counter({776:1})])
+        self.assertEqual(p["offsets"],[4])
+    def test_no_cut_inside_annotated_phrase(self):
+        from collections import Counter
+        from rv1909_strong import strong_proposal
+        self.assertIsNone(strong_proposal("la gran luz",[{"start":0,"end":11,"ids":[216,776]}],[Counter({216:1}),Counter({776:1})]))
+    def test_strong_split_provenance(self):
+        from rv1909_strong import source_spans
+        s={"GEN.1.1":{"text":"luz tierra","strongSpans":[{"start":0,"end":3,"ids":[216]},{"start":4,"end":10,"ids":[776]}]}}
+        self.assertEqual(source_spans({"text":"tierra","sourceRefs":["GEN.1.1"]},s),[{"start":0,"end":6,"ids":[776]}])
