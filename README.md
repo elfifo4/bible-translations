@@ -34,7 +34,7 @@ Original repository code: MIT. JPS 1917 and BSB: public domain per source. See [
 
 - Completed: JPS v1, BSB OT v1 and RV1909 v1 import, audit and publication.
 - Next: integrate catalog and edition downloads into the app.
-- Add more languages as needed without changing the consumer schema.
+- Add more languages in the agreed priority order: see [translation language roadmap](docs/TRANSLATION_ROADMAP.md).
 
 See [HANDOVER.md](HANDOVER.md) for operational status and blockers.
 
