@@ -56,3 +56,6 @@ Candidate-only build: run approved v1 builders, then `python scripts/build_parti
 
 ## Partition research checkpoint
 Unpublished candidates and local review viewer: [successful full build 49892598319](https://github.com/elfifo4/bible-translations/actions/runs/49892598319), artifact `partition-candidates-and-review`. Extract, open viewer.html and select review.json. See HANDOVER for quality blockers. Do not use candidate URLs or game metadata in production. Phase 1 app integration can use live v1 now.
+
+## Spanish RV1909 v1
+[Release review](docs/RV1909_V1_REVIEW.md) and hash-bound approval in config/rv1909-release.json. Build with `python scripts/build_edition.py` after the English v1 builders; validate with `python scripts/release_rv1909.py`. Stage only after approval using `--stage`. Check live catalog/deployment status; Spanish v2 stays unpublished. Reusable [add-bible-translation skill](.agents/skills/add-bible-translation/SKILL.md).

@@ -33,6 +33,10 @@ def verify(existing_only=False):
                 raise ValueError("Unexpected extra public edition")
     elif live!=expected:
         raise ValueError("Live manifest differs from reviewed build")
+    reference=json.loads(gzip.decompress((ROOT/"build/jps1917/v1/tanakh.json.gz").read_bytes()))
+    expected_ids={(v["book"],v["chapter"],v["verse"]) for v in reference["verses"]}
+    if len(expected_ids)!=23202:
+        raise ValueError("Invalid local Hebrew inventory")
     for edition in live["editions"]:
         data=fetch(edition["downloadPath"])
         if len(data)!=edition["sizeBytes"] or hashlib.sha256(data).hexdigest()!=edition["sha256"]:
@@ -42,7 +46,7 @@ def verify(existing_only=False):
         ids={(v["book"],v["chapter"],v["verse"]) for v in p["verses"]}
         if (len(raw)!=edition["uncompressedSizeBytes"] or p["editionId"]!=edition["id"]
             or p["version"]!=edition["version"] or len(ids)!=edition["verseCount"]
-            or len(ids)!=len(p["verses"]) or any(not v["text"].strip() for v in p["verses"])):
+            or ids!=expected_ids or len(ids)!=len(p["verses"]) or any(not v["text"].strip() for v in p["verses"])):
             raise ValueError(f"Public package content mismatch: {edition['id']}")
         print("Verified live:",edition["id"],edition["version"],len(data),len(ids),edition["sha256"])
 if __name__=="__main__":
