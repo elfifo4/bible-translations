@@ -1,0 +1,64 @@
+{
+  "status": "rejected_as_is",
+  "source": "seven1m/open-bibles",
+  "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
+  "method": "full XML marker scan, not production parser or semantic validation",
+  "editions": [
+    {
+      "id": "porbrbsl",
+      "path": "por-bpm.usfx.xml",
+      "blob": "4b3f6b3385e9ae39a49c53c6530d24b5fd8b5e10",
+      "books": 39,
+      "chapters": 929,
+      "rows": 23145,
+      "duplicateIds": 0,
+      "empty": 0,
+      "confirmedForeignText": [
+        "NUM.13.33",
+        "JER.1.19",
+        "LAM.2.22"
+      ],
+      "outOfScope": [
+        "LUK.7.50"
+      ],
+      "bothAnchorsPresent": true
+    },
+    {
+      "id": "arc1911",
+      "path": "por-arc1911.usfx.xml",
+      "blob": "f2834fc8a578bcab0aa0789fff38d45ec907f675",
+      "books": 39,
+      "chapters": 929,
+      "rows": 23145,
+      "duplicateIds": 0,
+      "empty": 0,
+      "narrowContaminationHits": [],
+      "bothAnchorsPresent": true
+    },
+    {
+      "id": "bdl",
+      "path": "por-bdl.usfx.xml",
+      "blob": "5eadda9be4d58b2245816f1aaa2597cc9b9458f1",
+      "books": 39,
+      "chapters": 929,
+      "rows": 23145,
+      "duplicateIds": 0,
+      "empty": 0,
+      "narrowContaminationHits": [],
+      "bothAnchorsPresent": true
+    },
+    {
+      "id": "onbv",
+      "path": "por-onbv.usfx.xml",
+      "blob": "49f47705b52d7115fc95400c5f8a2a607e88ba4d",
+      "books": 39,
+      "chapters": 929,
+      "rows": 23147,
+      "duplicateIds": 0,
+      "empty": 0,
+      "narrowContaminationHits": [],
+      "samuelAnchorAbsentAtSampledBoundary": true
+    }
+  ],
+  "releaseReady": false
+}
