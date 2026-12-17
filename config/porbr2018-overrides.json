@@ -164,7 +164,7 @@
       ]
     },
     "PSA.60.1": {
-      "sha256": "0c38d79a32482d5766e9200ca95a2c99c3eb10dd31a7ddd1871ed18230d4cb1f",
+      "sha256": "0c38d79a32482d5766e9200ca95a2c99c3eb10dd31a7ddd7871ed18230d4cb1f",
       "targets": [
         "PSA.60.3"
       ],

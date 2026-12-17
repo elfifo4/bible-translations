@@ -75,6 +75,12 @@ def main():
         (base/"partial-partition-report.json").write_bytes(json_bytes(report))
         (base/"partial-partition-proposals.json").write_bytes(json_bytes(proposals))
         (base/"semantic-sample.json").write_bytes(json_bytes({"random":sample,"targeted":sorted(targeted),"rows":{k:{"hebrew":hebrew[k]["parts"],"text":available[k]["text"],"proposal":proposals[k]} for k in sorted(set(sample)|targeted)}}))
+        # Diagnostic-only rows: missing IDs stay absent, never fabricated as scripture.
+        out=ROOT/"partition-candidate"
+        review=read_json(out/"review.json")
+        review["editions"]["porbr2018"]={"diagnosticOnly":True,"missingIds":sorted(missing),
+            "verses":[dict(v,partitionStatus="unresolved",splitOffsets=[],hebrewPartCount=hebrew[key(v)]["partCount"]) for v in original["verses"]],"proposals":proposals}
+        (out/"review.json").write_bytes(json_bytes(review))
         print("PT_PARTIAL_REPORT",json.dumps({k:v for k,v in report.items() if k!="byBook"},ensure_ascii=False))
         return
     candidate,proposals,stats=enrich(original,hebrew,{},{"targetSha256":cfg["approvedAppReferenceSha256"],"wlcSha256":cfg["approvedReferenceSha256"],"referenceParity":"licensed WLC; Portuguese mapping review pending"},{})
