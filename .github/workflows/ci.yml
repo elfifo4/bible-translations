@@ -18,9 +18,29 @@ jobs:
       - run: python scripts/build.py --release
       - run: python scripts/build_bsb.py --release
       - name: Verify existing public v1 (no deploy)
-        run: python scripts/verify_public.py
+        run: python scripts/verify_public.py --existing-only
       - name: Build partition candidates (never publish)
         run: python scripts/build_partitions.py
+      - name: Build Spanish candidate (never publish)
+        run: python scripts/build_edition.py
+      - name: Exercise skill procedure on a Portuguese source (dry run)
+        run: python scripts/skill_dry_run.py
+      - name: Independently validate Spanish v1 source reconstruction
+        run: python scripts/release_rv1909.py
+      - name: Build Spanish partition proposals if mapping complete
+        run: python scripts/build_rv1909_partitions.py
+      - name: Exercise approved Spanish v1 staging (no deploy)
+        run: |
+          if python -c 'import json,sys; sys.exit(not json.load(open("config/rv1909-release.json"))["mappingReviewed"])'; then
+            python scripts/release_rv1909.py --stage
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rv1909-candidate-and-audit
+          path: edition-candidate/
+          if-no-files-found: warn
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
         with:

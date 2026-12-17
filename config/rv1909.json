@@ -1,0 +1,13 @@
+{
+  "id": "rv1909",
+  "name": "Reina-Valera 1909",
+  "language": "es",
+  "direction": "ltr",
+  "sourceId": "spaRV1909",
+  "source": "https://ebible.org/spaRV1909/copyright.htm",
+  "archive": "https://ebible.org/Scriptures/spaRV1909_usfm.zip",
+  "license": "Public Domain",
+  "sourceDetailsDate": "2013-12-13",
+  "review": "config/rv1909-overrides.json",
+  "sourceFilesDate": "2015-08-10"
+}

@@ -1,4 +1,5 @@
 """Verify deployed HTTPS catalog, immutable byte sizes/digests and all target IDs."""
+import argparse
 import gzip
 import hashlib
 import json
@@ -16,11 +17,26 @@ def fetch(path):
     req=urllib.request.Request(url,headers={"User-Agent":"BibleTranslations/1.0","Cache-Control":"no-cache"})
     with urllib.request.urlopen(req,timeout=30) as response:
         return response.read(20_000_001)
-def verify():
+def verify(existing_only=False):
     expected=json.loads((ROOT/"build/manifest.json").read_bytes())
     live=json.loads(fetch("manifest.json"))
-    if live!=expected:
+    if existing_only:
+        if live.get("schemaVersion")!=expected["schemaVersion"]:
+            raise ValueError("Live manifest schema mismatch")
+        entries={e["id"]:e for e in live["editions"]}
+        if len(entries)!=len(live["editions"]) or any(entries.get(e["id"])!=e for e in expected["editions"]):
+            raise ValueError("Existing immutable public descriptors changed")
+        extra=set(entries)-{e["id"] for e in expected["editions"]}
+        if extra:
+            release=json.loads((ROOT/"config/rv1909-release.json").read_bytes())
+            if extra!={"rv1909"} or not release["mappingReviewed"] or entries["rv1909"]["sha256"]!=release["approvedPackageSha256"]:
+                raise ValueError("Unexpected extra public edition")
+    elif live!=expected:
         raise ValueError("Live manifest differs from reviewed build")
+    reference=json.loads(gzip.decompress((ROOT/"build/jps1917/v1/tanakh.json.gz").read_bytes()))
+    expected_ids={(v["book"],v["chapter"],v["verse"]) for v in reference["verses"]}
+    if len(expected_ids)!=23202:
+        raise ValueError("Invalid local Hebrew inventory")
     for edition in live["editions"]:
         data=fetch(edition["downloadPath"])
         if len(data)!=edition["sizeBytes"] or hashlib.sha256(data).hexdigest()!=edition["sha256"]:
@@ -30,13 +46,14 @@ def verify():
         ids={(v["book"],v["chapter"],v["verse"]) for v in p["verses"]}
         if (len(raw)!=edition["uncompressedSizeBytes"] or p["editionId"]!=edition["id"]
             or p["version"]!=edition["version"] or len(ids)!=edition["verseCount"]
-            or len(ids)!=len(p["verses"]) or any(not v["text"].strip() for v in p["verses"])):
+            or ids!=expected_ids or len(ids)!=len(p["verses"]) or any(not v["text"].strip() for v in p["verses"])):
             raise ValueError(f"Public package content mismatch: {edition['id']}")
         print("Verified live:",edition["id"],edition["version"],len(data),len(ids),edition["sha256"])
 if __name__=="__main__":
+    parser=argparse.ArgumentParser();parser.add_argument("--existing-only",action="store_true");args=parser.parse_args()
     for attempt in range(6):
         try:
-            verify()
+            verify(args.existing_only)
             break
         except Exception as exc:
             if attempt==5:

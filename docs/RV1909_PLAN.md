@@ -1,0 +1,11 @@
+# RV1909 work plan — 2026-12-17
+Scope: only bible-translations; app PR #762 and Bible-RAG read-only. Base main 139f43e2991cf088eadda283e4391692631a39f4.
+1. Source: eBible spaRV1909 USFM, Public Domain per https://ebible.org/spaRV1909/copyright.htm; details dated 2013-12-13. Record actual archive SHA-256, timestamp and inventory in CI. No claim about every territory without further legal review.
+2. Reuse strict USFM parser and target ID inventory from reviewed immutable JPS. Treat English numbering bridge only as a hypothesis: enumerate nonidentity, splits, joins, explicit alternate discrepancies, source-only and titles. Review Spanish source wording against Hebrew separately; do not approve based on count. Keep raw public source rows as artifacts, not Git.
+3. Candidate v1 in separate directory. Fail closed on missing/extra/duplicates, unused overrides, unreviewed mappings or hash mismatch. Do not alter English builds. Release only after full independent review and explicit hashes, app inventory and public verification.
+4. Parameterize lexical proposal model without changing English defaults. Spanish anchors, function words, punctuation including inverted marks; preserve UTF-16 and exact text. Train on full aligned corpus where reference parity exists. Use RAG/WLC parity and only licensed WLC in review outputs. No automatic promotion. Run diagnostic review separately; independent review is a release prerequisite.
+5. Extend viewer to dynamic edition selection and filters; export hash-bound overrides. Keep all v2 candidates outside Pages.
+6. Run full CI and inspect audits, revise mapping from real evidence, test schema and app caps. Inspect app PR #762, language acceptance, storage, flags, reader, refresh; no app modifications.
+7. Add discoverable skill entry points for Codex and Claude with shared procedure; static checks and a dry run for another edition. Document actual tests and limitations.
+8. PR, review, CI checks; only merge/release when gates pass. Update HANDOVER at each checkpoint.
+Self-review: English verse numbering is not Spanish proof; reject unverified titles/joins and preserve source text. Structural match is not semantic correctness. No local network; use CI for corpus download, do not fabricate result. Do not transmit private assets. Existing English v2 is unpublished and must remain so.
