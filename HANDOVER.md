@@ -102,3 +102,7 @@ Run 49891103387 succeeded, artifact 17043366095. Hebrew: 18,822 matched WLC segm
 
 ### Feature flag requirement (2026-12-16)
 User requested the complete translation feature behind a flag. Updated app prompt and integration contract: master `feature_flag_bible_translations`, default false; proposed subordinate `feature_flag_bible_translation_partitions`, default false, effective only when master and approved edition capability are true. No app or Remote Config changes. Phase 1 remains independently implementable. Gate UI, navigation, network and background work; preserve verified local data when disabled. Tests required in app PR.
+
+
+### Spanish edition and reusable skill — task prompt (2026-12-17)
+PR #9 is merged into main (9ac817d8bc7b579ed0d7b5c8712b3a521b283b82); #3 and #4 were closed as superseded. The v2 partition candidate remains unpublished; v1 English production configs are unchanged. The owner reports app phase 1 implemented by Claude; verify current app code read-only in the next task. Combined future implementation prompt: [ADD_SPANISH_TRANSLATION_AND_SKILL.md](docs/prompts/ADD_SPANISH_TRANSLATION_AND_SKILL.md), including all 18 sections, RV1909 import, semantic partitions, guarded release and reusable add-bible-translation Skill. This checkpoint only stores the prompt; no Spanish import, Skill implementation or release has begun. Next: execute the prompt when the owner invokes it in a new session, using a fresh task branch off current main.
