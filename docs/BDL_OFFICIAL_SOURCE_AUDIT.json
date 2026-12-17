@@ -719,6 +719,13 @@
         "equal": true,
         "nonempty": true
       }
-    }
+    },
+    "plainDifferenceReview": [
+      {
+        "id": "EZR.9.7",
+        "observation": "Extracted official text and mirror differ only by two U+200B zero-width spaces before até in the mirror. Original official bytes unavailable; retain source and record any normalization explicitly.",
+        "lexicalDifference": false
+      }
+    ]
   }
 }
