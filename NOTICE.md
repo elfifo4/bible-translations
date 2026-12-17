@@ -10,3 +10,6 @@
 
 ## Reina-Valera 1909 (RV1909)
 Source: eBible.org, spaRV1909, https://ebible.org/spaRV1909/copyright.htm. Spanish Castellano 1909, Reina y Valera. Public Domain as declared by eBible. Source files dated 2015-08-10; archive SHA-256 25da82e20aafba5a1c4e7bc3ab4805e098a72fcbe2ded4c05dc17539c9e7dfc1. Original USFM markup stripped for reading; source references and documented source-only variants retained. No New Testament or extra-canonical books are published. Strong tags from the source are used for diagnostics, not distributed in production payload.
+
+## Bíblia Livre (candidate only)
+Bíblia Livre © 2018 Diego Santos, Mario Sérgio e Marco Teles. Source: https://ebible.org/porbr2018/copyright.htm; original project http://sites.google.com/site/biblialivre/; license https://creativecommons.org/licenses/by/3.0/br/ (CC BY 3.0 BR). Source files dated 2026-11-28; pinned archive SHA-256 806c23cea78938186e131c3b6b42e94fedc7c75c86f211dfcff4f5f58ff4f1c4 (historical CI digest, to be reverified). Tanakh only; USFM presentation markup removed, whitespace normalized, Hebrew verse numbering mapped; candidate v2 adds partition metadata without rewriting verse text. No endorsement implied. No additional legal or technological restrictions on licensed text. Not approved for distribution via the production catalog.

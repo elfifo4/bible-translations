@@ -1,0 +1,17 @@
+{
+  "id": "porbr2018",
+  "name": "Bíblia Livre",
+  "language": "pt-BR",
+  "direction": "ltr",
+  "sourceId": "porbr2018",
+  "source": "https://ebible.org/porbr2018/copyright.htm",
+  "archive": "https://ebible.org/Scriptures/porbr2018_usfm.zip",
+  "license": "CC BY 3.0 BR",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/br/",
+  "attribution": "Bíblia Livre © 2018 Diego Santos, Mario Sérgio e Marco Teles",
+  "attributionUrl": "http://sites.google.com/site/biblialivre/",
+  "modifications": "Tanakh only; USFM presentation markup removed, whitespace normalized, Hebrew verse numbering mapped; candidate v2 adds partition metadata without rewriting verse text.",
+  "sourceFilesDate": "2026-11-28",
+  "sourceSha256": "806c23cea78938186e131c3b6b42e94fedc7c75c86f211dfcff4f5f58ff4f1c4",
+  "review": "config/porbr2018-overrides.json"
+}

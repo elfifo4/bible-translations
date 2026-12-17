@@ -40,4 +40,9 @@ def main():
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_bytes(json_bytes(report))
     print("Skill dry run:",json.dumps(report,ensure_ascii=False))
-if __name__=="__main__":main()
+if __name__=="__main__":
+    main()
+    # Full candidate import is opt-in by edition config; production staging is never invoked.
+    if (ROOT/"config/porbr2018.json").exists():
+        from build_porbr2018 import main as build_portuguese
+        build_portuguese()

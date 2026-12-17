@@ -64,7 +64,7 @@ def enrich(original,hebrew,overrides,source,model_review):
     rows=original["verses"]
     model=LexicalModel(((" ".join(hebrew[key(v)]["parts"]),v["text"])
                        for v in rows if hebrew[key(v)]["referenceParity"]),
-                       language="es" if original["editionId"]=="rv1909" else "en")
+                       language={"rv1909":"es","porbr2018":"pt-BR"}.get(original["editionId"],"en"))
     result=[]; proposals={}; stats=Counter(); by_book=defaultdict(Counter)
     by_accent=defaultdict(Counter); by_method=Counter(); confidence=Counter(); seen=set(); reviewed=Counter(); strata=defaultdict(Counter)
     for old in rows:
