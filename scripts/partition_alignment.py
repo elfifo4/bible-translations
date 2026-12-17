@@ -25,14 +25,24 @@ def he_tokens(text):
 def en_tokens(text):
     return [m.group().lower() for m in EN.finditer(text)]
 
+ES_ANCHORS = {"אלהים":{"dios"},"יהוה":{"jehová","señor"},"משה":{"moisés"},"אברהם":{"abraham"},
+              "ישראל":{"israel"},"ירושלם":{"jerusalem","jerusalén"},"דוד":{"david"},"מצרים":{"egipto"},
+              "אור":{"luz"},"חשך":{"tinieblas","oscuridad"},"מים":{"agua","aguas"},"ארץ":{"tierra"},
+              "שמים":{"cielos","cielo"},"ברא":{"crió","creó"},"בראשית":{"principio"},
+              "אחד":{"uno","una"},"שנים":{"dos"},"שלש":{"tres"}}
+ES_STOP = set("el la los las un una unos unas de del y e a á al en con por para que se su sus él ella ello ellos ellas os me te le les lo como es era".split())
+ES_LINKS = set("y e mas pero porque pues cuando entonces si aunque sino empero así por tanto".split())
+PROFILES = {"en": (ANCHORS, STOP, LINKS), "es": (ES_ANCHORS, ES_STOP, ES_LINKS)}
 class LexicalModel:
-    def __init__(self, pairs):
+    def __init__(self, pairs, language="en"):
+        anchors, stop, self.links = PROFILES[language]
+        self.language = language
         self.h, self.e = Counter(), Counter()
         self.co = defaultdict(Counter)
         self.n = 0
         for hebrew, english in pairs:
             h = set(he_tokens(hebrew))
-            e = set(en_tokens(english)) - STOP
+            e = set(en_tokens(english)) - stop
             if not h or not e:
                 continue
             self.n += 1
@@ -49,9 +59,9 @@ class LexicalModel:
                     pmi = math.log(n * self.n / (self.h[h] * self.e[e]))
                     if pmi > 1:
                         weights[e] = min(4.0,pmi) * n/(n+5)
-            weights.update({e: 4.0 for e in ANCHORS.get(h,())})
+            weights.update({e: 4.0 for e in anchors.get(h,())})
             self.lex[h] = dict(sorted(weights.items(),key=lambda x:(-x[1],x[0]))[:16])
-        for h, es in ANCHORS.items():
+        for h, es in anchors.items():
             self.lex.setdefault(h,{}).update({e:4.0 for e in es})
         self.co.clear()
 
@@ -116,6 +126,8 @@ def propose(text, hebrew_parts, model):
     candidates=[]
     for j in range(1,len(matches)):
         i=matches[j].start()-1
+        if getattr(model,"language","en")=="es" and i>=1 and text[i] in "¿¡":
+            i-=1
         if i<1 or text[i]!=" ":
             continue
         offset=utf16(text[:i])
@@ -124,7 +136,7 @@ def propose(text, hebrew_parts, model):
         except ValueError:
             continue
         punct=text[i-1] in ",;:.!?—"
-        hint=(0.5 if punct else 0)+(0.2 if tokens[j] in LINKS else 0)
+        hint=(0.5 if punct else 0)+(0.2 if tokens[j] in getattr(model,"links",LINKS) else 0)
         candidates.append((j,offset,hint))
     if len(candidates)<k-1:
         return None

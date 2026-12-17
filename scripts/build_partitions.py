@@ -62,8 +62,9 @@ def validate(original,candidate,hebrew):
 
 def enrich(original,hebrew,overrides,source,model_review):
     rows=original["verses"]
-    model=LexicalModel((" ".join(hebrew[key(v)]["parts"]),v["text"])
-                       for v in rows if hebrew[key(v)]["referenceParity"])
+    model=LexicalModel(((" ".join(hebrew[key(v)]["parts"]),v["text"])
+                       for v in rows if hebrew[key(v)]["referenceParity"]),
+                       language="es" if original["editionId"]=="rv1909" else "en")
     result=[]; proposals={}; stats=Counter(); by_book=defaultdict(Counter)
     by_accent=defaultdict(Counter); by_method=Counter(); confidence=Counter(); seen=set(); reviewed=Counter(); strata=defaultdict(Counter)
     for old in rows:

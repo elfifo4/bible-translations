@@ -112,3 +112,7 @@ PR #9 is merged into main (9ac817d8bc7b579ed0d7b5c8712b3a521b283b82); #3 and #4 
 - Task branch `work/rv1909-and-skill` created from main; all 18 prompt sections read. Plan and self-review: docs/RV1909_PLAN.md.
 - eBible source identifies RV1909 as Public Domain, Castellano 1909, last updated 2013-12-13. Archive SHA not yet measured. Local clone failed DNS; use existing CI candidate workflow.
 - App phase 1 PR #762 open, head 0b32dc0e7fe1144448d4d06dd2c7069516f08f95. English v1 immutable, v2 research only. No changes outside repo. Next: implement candidate importer, language profile, viewer and skill; run real CI and review mapping.
+
+### Implementation checkpoint
+- Added generic candidate USFM importer, RV1909 config, source-bound overrides (empty pending evidence), Spanish lexical profile, full-corpus partition candidate runner (requires complete mapping), dynamic viewer, synthetic tests, shared skill and CI integration. No production publication code or approval changed. See docs/RV1909_SOURCE_AND_APP.md.
+- Next: inspect CI run, actual source inventory and audit; fix parser and mappings with Spanish/Hebrew evidence, independently validate; only then approve v1 and consider gated publication. If mappings incomplete, partition runner explicitly abstains. No tests claimed before CI.
