@@ -102,6 +102,24 @@ def provisional_overrides(rows, reference):
                 i=a.index("cuando")
                 parts=[a[:i].rstrip(),a[i:],d]
                 if s!="PSA.54.1": parts[1]+="."
+        elif s=="JDG.14.19":
+            setrow(s,t,["JDG.14.18"],join=True)
+            continue
+        elif s=="JDG.14.20":
+            targets=["JDG.14.19","JDG.14.20"];parts=split_at(t,["Y la mujer de Samsón"])
+        elif s=="1CH.1.30":
+            targets=["1CH.1.30","1CH.1.31"];parts=split_at(t,["Jetur"])
+            # A comma separates the source's verse segments; keep it with the preceding text.
+        elif s in {"1CH.1.31","1CH.1.32"}:
+            setrow(s,t,["1CH.1.32"],join=True)
+            continue
+        elif s=="1CH.21.16":
+            setrow(s,t,["1CH.21.15"],join=True)
+            continue
+        elif b=="1CH" and c==21 and 17<=n<30:
+            targets=[f"1CH.21.{n-1}"]
+        elif s=="1CH.21.30":
+            targets=["1CH.21.29","1CH.21.30"];parts=split_at(t,["Mas David"])
         elif s=="1SA.20.42":
             parts=split_at(t,["Y él se levantó"])
         elif s=="1CH.12.4":
@@ -154,7 +172,7 @@ def provisional_overrides(rows, reference):
     row_by={r["sourceRef"]:r for r in rows}
     for k,ss in target_sources.items():
         if len(ss)>1:
-            if not all(bridge[s]==[k] for s in ss):
+            if not all(bridge[s]==[k] or (s in result and len(result[s]["segments"])==1 and result[s]["segments"][0]["target"]==k and result[s]["segments"][0].get("join")) for s in ss):
                 raise ValueError("unexpected collision "+k)
             for s in ss:
                 setrow(s,row_by[s]["text"],[k],join=True)
