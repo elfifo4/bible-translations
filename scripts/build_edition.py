@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 from build import ROOT, digest, get_archive, json_bytes, ref, sort_ref
 from build_bsb import read_bsb
+from rv1909_source import SOURCE_SHA, read_rv1909, provisional_overrides, EMPTY
 
 def map_edition(rows, titles, reference, review):
     expected = {ref(v["book"], v["chapter"], v["verse"]) for v in reference["verses"]}
@@ -117,10 +118,24 @@ def main():
     (a.out/"provenance.json").write_bytes(json_bytes({"sourceSha256":sha,"source":cfg["source"],"archive":cfg["archive"],
        "observedAt":datetime.now(timezone.utc).isoformat(),"referenceSha256":approved["approvedAppReferenceSha256"],
        "sourceDetailsDate":cfg.get("sourceDetailsDate"),"license":cfg["license"]}))
-    rows,titles=read_bsb(archive)
+    if cfg["id"]=="rv1909":
+        if sha!=SOURCE_SHA: raise ValueError("RV1909 source hash changed; re-review required")
+        rows,titles=read_rv1909(archive,{v["book"] for v in reference["verses"]})
+    else:
+        rows,titles=read_bsb(archive)
     (a.out/"source-rows.json.gz").write_bytes(gzip.compress(json_bytes({"verses":rows,"superscriptions":titles}),mtime=0))
     review=json.loads((ROOT/cfg["review"]).read_text())
+    if cfg["id"]=="rv1909":
+        generated=provisional_overrides(rows,reference)
+        generated.update(review.get("overrides",{}))
+        review["overrides"]=generated
     mapped,audit,source_only=map_edition(rows,titles,reference,review)
+    if cfg["id"]=="rv1909":
+        audit["emptySourceMarkers"]=sorted(EMPTY,key=sort_ref)
+        source_only=[r for r in source_only if r["text"]]
+        audit["sourceOnlyCount"]=len(source_only)
+        audit["provisionalOverrides"]=len(generated)
+        audit["reviewedOverrides"]=0
     edition=cfg["id"]
     path=f"{edition}/v1/tanakh.json.gz"
     payload={"schemaVersion":1,"editionId":edition,"version":1,"source":cfg["source"],"sourceSha256":sha,
