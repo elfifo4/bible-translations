@@ -81,7 +81,9 @@ def provisional_overrides(rows, reference):
         targets=sorted(bridge[s],key=sort_ref)
         parts=None
         if b=="PSA" and len(targets)>1:
-            if s=="PSA.54.1":
+            if s=="PSA.56.1":
+                parts=split_at(t,["TEN misericordia"])
+            elif s=="PSA.54.1":
                 starts=["cuando vinieron","OH Dios"]
             elif len(targets)==3:
                 starts=["cuando",t.split(". ",1)[1].split(" ",1)[0]]

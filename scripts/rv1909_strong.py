@@ -105,7 +105,7 @@ def strong_proposal(text, spans, groups):
         for j,(a,b) in enumerate(zip(cuts,cuts[1:])):
             actual=Counter(code for s in spans if a<=s["start"]<b for code in s["ids"])
             good=sum((actual & groups[j]).values())
-            wrong=sum((actual & other).values() for k,other in enumerate(groups) if k!=j)
+            wrong=sum(sum((actual & other).values()) for k,other in enumerate(groups) if k!=j)
             matches.append(good);score+=good-0.4*wrong
         if min(matches)>0:
             # Tie-break at punctuation; not the primary evidence.
