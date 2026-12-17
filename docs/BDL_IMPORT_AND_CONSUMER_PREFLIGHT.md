@@ -1,0 +1,36 @@
+# BDL step 6 — strict source structure and consumer attribution preflight (2026-12-17)
+
+Candidate only. No importer, release flags, application changes or publication. This checkpoint adds new evidence beyond step 5, not another license/source selection.
+
+## Full-source structural scan
+
+Read the pinned mirror [por-bdl.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/por-bdl.usfx.xml), blob 5eadda9be4d58b2245816f1aaa2597cc9b9458f1. In the connector JS runtime, scanned every tag and text span, checking stack nesting, contiguous token consumption, chapter/verse attributes, verse start/end pairing, distinct IDs, nonempty verse body, footnote and interlude association. Independently generated the 23,202 target IDs from the actual app-generated [Hebrew counts](https://github.com/elfifo4/BibleContestMultiPlatformApp/blob/86cd276d327a3eb85ec42a9fbf1435400632684d/shared/src/commonMain/kotlin/com/eladfinish/bible/contest/features/translations/inventory/GeneratedHebrewVerseCounts.kt), rather than reusing the earlier Bible-RAG counts.
+
+- 39 OT books, 929 source chapters, 23,145 distinct and closed nonempty source verse spans; zero nesting/marker/ID errors, no unconsumed trailing text.
+- 23,001 direct target/source matches; 201 target IDs absent under identity, 144 source-only under identity. These are not proven omissions. Hebrew mapping is still unimplemented.
+- 77 nonempty footnotes, 114 d superscriptions (all precede verse 1 of their respective chapter, no orphans), 70 inline qs interludes (all inside verse spans). Preserve footnotes separately and retain interlude text in the verse.
+- Confirmed two U+200B in EZR.9.7 and no other U+200B/U+200C/U+200D/U+FEFF/U+2060 in OT verse body scan. Keep original bytes and disclose any normalization.
+- **New: 26 non-verse heading text spans** in Psalms, separate from the 114 superscriptions. Four p sfm=ms book headings before PSA 42:1, 73:1, 90:1, 107:1; 22 p sfm=qa acrostic headings before PSA 119:1,9,...169 (step 8). Preserve independently as source metadata (source reference anchor, sfm, literal text), not as extra Hebrew verses or inserted into scripture. Exact source labels include “Livro 2”, “Livro Três”, “Livro Quatro.”, “Livro Cinco”; preserve spelling/punctuation.
+- Scan is a source-specific diagnostic tokenizer, not an XML-library parser, full source reconstruction, or semantic review. No Python unit/CI tests executed.
+
+## Concrete implementation requirements
+
+Use an XML library (e.g. Python ElementTree) with pinned bytes and strict supported-marker whitelist; distinguish text/tail, verse start v, verse end ve, d, p/@sfm ms/qa, f/ft/fqa, qs. Keep book/chapter metadata out of verse bodies. Add fixtures for GEN 1:26 (nested footnote and following verse), PSA 42 (book heading plus superscription), PSA 119 (22 heading anchors), Selah, EZR 9:7 invisible characters, restored 2SA 17:5–7, and failures for invalid/missing/duplicate verse starts or ends, orphan notes/headings, unexpected tags, stale overrides. Audit exact normalized source reconstruction of all source bodies and metadata, with normalization policy explicitly stated. Raw source remains immutable and candidate output stays outside Pages. Use existing map_edition with JPS bridge only as a provisional mapping, review all boundary transfers and splits/joins against Hebrew; require target ID equality and no lost source material before approval.
+
+## Application compatibility — new read-only findings
+
+[App PR #762](https://github.com/elfifo4/BibleContestMultiPlatformApp/pull/762) merged on 2026-12-17 into feature/bible-translations, merge commit 86cd276d327a3eb85ec42a9fbf1435400632684d. This is not evidence of store rollout or merge to master. Inspected catalog/CatalogParser.kt, catalog/TranslationModels.kt, storage/EditionStore.kt, reader/LoadBilingualChapterUseCase.kt, reader/BilingualChapterView.kt, manage/BibleTranslationsScreen.kt at that commit. Dynamic schema-1 catalog accepts pt-BR (BCP47 regex); no English-only filter in parser. The catalog truncates license/source at 300 UTF-16 units; unknown fields ignored. Installed metadata stores these two strings; reader and management UI display them, so concise attribution can survive offline. It does not implement a dedicated full license/contributor notice field. Do not claim that the current app meets all CC BY-SA requirements. The existing audit contains 371 contributor entries and 51 checking-entity entries; preserve all supplied attribution information in accompanying notice. Verify actual official wording and any requested attribution format.
+
+Proposed concise descriptor text (241 UTF-16 units; license 62):
+- source: Door43 World Missions Community / Wycliffe Associates, Bíblia Desbloqueada Literal 6.10 (2022-03-30). Original: https://door43.org/. Adapted: restored 2SA 17:5–7, USFX conversion and Hebrew versification. Full credits in accompanying notice.
+- license: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+
+This text is a proposed display summary, not final legal sign-off or replacement for the full notice. No app code modified. Keep downloadable data and adaptations CC BY-SA 4.0, no additional restrictions. Include exact upstream notice and contributor information in the package, and verify offline access to it. Do not use source field as an implicit URL-only notice or rely on ignored fields. If necessary use a backward-compatible metadata extension and an app-side task.
+
+## App-side task for Claude Code (separate authorization, not executed)
+
+Implement generic optional attribution metadata for editions requiring it, not a hardcoded BDL special case. Retain license identifier/URL, source URL, creator/publisher, version, changes, full supplied notice and contributors in verified installed metadata; define bounded lengths/counts and backward-compatible parsing/storage with old packages. Provide offline-readable notice in management and bilingual reader, accessible links when online and clear distinction of original vs adaptation; verify notices survive cache refresh/restart/offline, upgrade/delete, language switch, all supported platforms. No remote flag changes or publication. Coordinate contract with bible-translations before enabling a CC BY-SA edition. Test existing JPS/BSB/RV1909 and all current editions without regressions; no assumption that v1 needs partition support. Follow app AGENTS and CLAUDE.
+
+## Blocker / next execution
+
+Local git ls-remote failed DNS again (Could not resolve host: github.com); no checkout exists in local runtime. GitHub connector supports text read/write but not workflow dispatch; existing ci.yml skips branch pushes and draft PRs, and AGENTS requires local tests before code push. Do not mark an untested PR ready or relax those rules. Use a network-enabled checkout (Claude Code, or user-supplied checkout + pinned source and approved reference inputs) to implement parser and run existing unit/full build checks, then deliberately dispatch CI as required. The USFX source is already pinned; another round of generic license research is not the next step. No generated archive, code changes, app modifications, PR merge or publication in this step.
