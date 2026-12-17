@@ -1,0 +1,11 @@
+{
+  "mappingReviewed": false,
+  "licenseReviewed": false,
+  "appInventoryReviewed": false,
+  "approvedSourceSha256": null,
+  "approvedPackageSha256": null,
+  "approvedMappingAuditSha256": null,
+  "approvedReferenceSha256": null,
+  "reviewedFlags": {},
+  "reviewDocument": "docs/RV1909_V1_REVIEW.md"
+}

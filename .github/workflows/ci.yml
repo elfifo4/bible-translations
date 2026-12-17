@@ -18,11 +18,13 @@ jobs:
       - run: python scripts/build.py --release
       - run: python scripts/build_bsb.py --release
       - name: Verify existing public v1 (no deploy)
-        run: python scripts/verify_public.py
+        run: python scripts/verify_public.py --existing-only
       - name: Build partition candidates (never publish)
         run: python scripts/build_partitions.py
       - name: Build Spanish candidate (never publish)
         run: python scripts/build_edition.py
+      - name: Independently validate Spanish v1 source reconstruction
+        run: python scripts/release_rv1909.py
       - name: Build Spanish partition proposals if mapping complete
         run: python scripts/build_rv1909_partitions.py
       - uses: actions/upload-artifact@v4

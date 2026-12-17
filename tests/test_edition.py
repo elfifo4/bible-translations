@@ -45,3 +45,10 @@ class StrongEvidenceTests(unittest.TestCase):
         from rv1909_strong import source_spans
         s={"GEN.1.1":{"text":"luz tierra","strongSpans":[{"start":0,"end":3,"ids":[216]},{"start":4,"end":10,"ids":[776]}]}}
         self.assertEqual(source_spans({"text":"tierra","sourceRefs":["GEN.1.1"]},s),[{"start":0,"end":6,"ids":[776]}])
+
+class ReleaseGateTests(unittest.TestCase):
+    def test_no_partial_edition(self):
+        from release_rv1909 import validate_candidate
+        from rv1909_source import SOURCE_SHA
+        with self.assertRaisesRegex(ValueError,"exact Hebrew ID set"):
+            validate_candidate({"schemaVersion":1,"editionId":"rv1909","version":1,"versification":"bible-rag-hebrew","sourceSha256":SOURCE_SHA,"verses":[]},[],set())

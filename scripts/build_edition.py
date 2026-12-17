@@ -117,7 +117,7 @@ def main():
     (a.out/"source.zip").write_bytes(source_bytes)
     (a.out/"provenance.json").write_bytes(json_bytes({"sourceSha256":sha,"source":cfg["source"],"archive":cfg["archive"],
        "observedAt":datetime.now(timezone.utc).isoformat(),"referenceSha256":approved["approvedAppReferenceSha256"],
-       "sourceDetailsDate":cfg.get("sourceDetailsDate"),"license":cfg["license"]}))
+       "sourceDetailsDate":cfg.get("sourceDetailsDate"),"sourceFilesDate":cfg.get("sourceFilesDate"),"license":cfg["license"]}))
     if cfg["id"]=="rv1909":
         if sha!=SOURCE_SHA: raise ValueError("RV1909 source hash changed; re-review required")
         rows,titles=read_rv1909(archive,{v["book"] for v in reference["verses"]})
@@ -136,6 +136,10 @@ def main():
         audit["sourceOnlyCount"]=len(source_only)
         audit["provisionalOverrides"]=len(generated)
         audit["reviewedOverrides"]=0
+        # Distinguish source mapping procedure from independent approval.
+        for v in mapped.values():
+            v["mappingMethod"]={"reviewedOverride":"sourceOverride","reviewedJoin":"sourceJoin","provisionalBridge":"sourceNumberBridge"}.get(v["mappingMethod"],v["mappingMethod"])
+        audit["byMappingMethod"]=dict(Counter(v["mappingMethod"] for v in mapped.values()))
     edition=cfg["id"]
     path=f"{edition}/v1/tanakh.json.gz"
     payload={"schemaVersion":1,"editionId":edition,"version":1,"source":cfg["source"],"sourceSha256":sha,
