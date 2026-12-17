@@ -727,5 +727,30 @@
         "lexicalDifference": false
       }
     ]
+  },
+  "mirrorBytePin": {
+    "bytes": 5431187,
+    "sha256": "edf86d305e0ff637c142cad9bc26cf9259bea849b375213b1ba59f78bb464310",
+    "scope": "whole Bible, decoded GitHub base64 bytes; not official ZIP",
+    "hashSelfTest": "SHA-256 abc standard vector passed"
+  },
+  "remainingMarkupComparison": {
+    "officialBooksFetched": 19,
+    "markedVerseBodiesCompared": 143,
+    "markedVerseBodiesEqual": 143,
+    "footnotesCompared": 77,
+    "footnotesEqual": 77,
+    "interludesCompared": 70,
+    "interludesEqual": 70,
+    "psalmTitlesCompared": 114,
+    "psalmTitlesEqual": 114,
+    "missing": 0,
+    "retrievalErrors": 0,
+    "normalization": "NFC, XML entity decoding, whitespace and punctuation spacing; notes separated; note style not compared",
+    "officialNumericRowsAccounted": 23142,
+    "normalizedEqual": 23141,
+    "invisibleCharacterDifference": "EZR.9.7; two U+200B in mirror",
+    "restoredRows": 3,
+    "releaseReady": false
   }
 }
