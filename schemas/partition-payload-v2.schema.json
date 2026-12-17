@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "version",
+    "editionId",
+    "source",
+    "sourceSha256",
+    "versification",
+    "sourceOnly",
+    "verses",
+    "partitionAlgorithmVersion",
+    "partitionSource"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "version": {
+      "const": 2
+    },
+    "editionId": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "sourceSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "versification": {
+      "const": "bible-rag-hebrew"
+    },
+    "sourceOnly": {
+      "type": "array"
+    },
+    "verses": {
+      "type": "array",
+      "minItems": 23202,
+      "maxItems": 23202,
+      "items": {
+        "$ref": "partition-verse-v2.schema.json"
+      }
+    },
+    "partitionAlgorithmVersion": {
+      "type": "string"
+    },
+    "partitionSource": {
+      "type": "object"
+    }
+  }
+}
