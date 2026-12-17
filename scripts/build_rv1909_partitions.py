@@ -28,10 +28,10 @@ def main():
     candidate,proposals,stats=enrich(original,hebrew,{},source,{})
     sources={r["sourceRef"]:r for r in json.loads(gzip.decompress((base/"source-rows.json.gz").read_bytes()))["verses"]}
     lexemes=read_lexemes(wlc)
-    mapping=audit_mapping(original["verses"],hebrew,lexemes,sources)
+    mapping=audit_mapping(original["verses"],hebrew,lexemes,sources,original["sourceOnly"])
     (base/"strong-mapping-audit.json").write_bytes(json_bytes(mapping))
-    print("Mapping lexeme evidence:",json.dumps(mapping["counts"]))
-    stats["strongEvidence"]=add_strong_evidence(original["verses"],hebrew,lexemes,sources,proposals)
+    print("Mapping lexeme evidence:",json.dumps(mapping["counts"]), "boundary flags:",len(mapping["boundaryFlags"]))
+    stats["strongEvidence"]=add_strong_evidence(original["verses"],hebrew,lexemes,sources,proposals,original["sourceOnly"])
     stats["proposals"]=len(proposals)
     # Deterministic diagnostic samples, separate strata. No generated approval.
     eligible=sorted(proposals)

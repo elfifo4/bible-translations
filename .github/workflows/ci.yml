@@ -23,6 +23,8 @@ jobs:
         run: python scripts/build_partitions.py
       - name: Build Spanish candidate (never publish)
         run: python scripts/build_edition.py
+      - name: Exercise skill procedure on a Portuguese source (dry run)
+        run: python scripts/skill_dry_run.py
       - name: Independently validate Spanish v1 source reconstruction
         run: python scripts/release_rv1909.py
       - name: Build Spanish partition proposals if mapping complete

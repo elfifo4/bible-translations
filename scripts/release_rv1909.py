@@ -14,6 +14,7 @@ from build import ROOT,digest,json_bytes,ref,sort_ref,get_archive,APP_REF_URL,RE
 from partition_hebrew import reference_rows,licensed_rows,compare_sources
 from rv1909_strong import read_lexemes,audit_mapping
 from rv1909_source import EMPTY,EXTRA,SOURCE_SHA
+from source_reconstruction import reconstruct
 
 def read(path):
     return json.loads(path.read_bytes())
@@ -33,27 +34,19 @@ def validate_candidate(payload,source_rows,expected):
     src={r["sourceRef"]:r["text"] for r in source_rows}
     require(len(src)==len(source_rows)==23145,"source inventory")
     require({k for k,v in src.items() if not v}==EMPTY,"empty marker inventory")
-    reconstructed=defaultdict(list)
     for v in sorted(rows,key=lambda r:sort_ref(key(r))):
         text=v["text"]; ss=v["sourceRefs"]
         require(isinstance(text,str) and text.strip() and utf16(text)<=4000,"text length "+key(v))
         require(0<len(ss)<=16 and ss[0]==v["sourceRef"] and len(set(ss))==len(ss),"source refs "+key(v))
         require(all(s in src and src[s] and utf16(s)<=32 for s in ss),"unknown source "+key(v))
         require(utf16(v["mappingMethod"])<=64,"method length")
-        if len(ss)==1:reconstructed[ss[0]].append(text)
-        else:
-            require(" ".join(src[s] for s in ss)==text,"join changed text "+key(v))
-            for s in ss:reconstructed[s].append(src[s])
     only=payload["sourceOnly"]
     require(len(only)==3 and {r["sourceRef"] for r in only}==EXTRA,"source-only inventory")
     for r in only:
         s=r["sourceRef"]
         require(r["text"]==src[s] and utf16(r["text"])<=4000 and r["reason"] and utf16(r["reason"])<=256,"source-only text")
-        reconstructed[s].append(r["text"])
-    require(set(reconstructed)==set(src)-EMPTY,"lost or extra source refs")
-    for s,parts in reconstructed.items():
-        require(" ".join(parts)==src[s],"source reconstruction failed "+s)
-    return {"targetVerses":len(rows),"chapters":929,"books":39,"sourceMarkers":len(src),"nonemptySourceMarkers":len(reconstructed),"emptySourceMarkers":len(EMPTY),"sourceOnly":len(only),"exactSourceReconstruction":True,"appFieldCapsPassed":True}
+    reconstruct(rows,{r["sourceRef"]:r for r in source_rows},only)
+    return {"targetVerses":len(rows),"chapters":929,"books":39,"sourceMarkers":len(src),"nonemptySourceMarkers":len(src)-len(EMPTY),"emptySourceMarkers":len(EMPTY),"sourceOnly":len(only),"exactSourceReconstruction":True,"appFieldCapsPassed":True}
 
 def main():
     p=argparse.ArgumentParser()
@@ -78,7 +71,7 @@ def main():
     wlc=get_archive(REF_URL,ROOT/".cache/oshb-v2.2.zip")
     require(digest(target.read_bytes())==cfg["approvedAppReferenceSha256"] and digest(wlc.read_bytes())==cfg["approvedReferenceSha256"],"reference hashes")
     hebrew=compare_sources(reference_rows(target),licensed_rows(wlc))
-    mapping=audit_mapping(payload["verses"],hebrew,read_lexemes(wlc),{r["sourceRef"]:r for r in source})
+    mapping=audit_mapping(payload["verses"],hebrew,read_lexemes(wlc),{r["sourceRef"]:r for r in source},payload["sourceOnly"])
     mapping_bytes=json_bytes(mapping)
     (base/"strong-mapping-audit.json").write_bytes(mapping_bytes)
     flags=sorted(x["ref"] for x in mapping["flags"])

@@ -137,3 +137,6 @@ CI 49998719929 success, 47 unit tests; RV1909 had 23,201/23,202 rows compared ag
 
 ### v1 release staging implementation
 Added independent exact source reconstruction check, app field/size bounds, pinned lexeme audit digest and reviewed-flag release gate. Publish workflow stages only reviewed RV1909 v1 gzip; English descriptors and hashes must be unchanged; v2 remains outside Pages. Config deliberately false until final candidate and flagged rows are reviewed. Local Kotlin/JVM equivalent partition implementation run over all 929 app chapters: 23,202 compared, zero consonantal part-boundary differences versus local reconstruction (native app UI / Android/iOS still not exercised). Next verify new CI and flag set, approve pinned v1 only if clean.
+
+### Further semantic sampling and reusable workflow
+Review of seeded 100 proposed boundaries identified a Spanish source boundary transfer at 1CH.21.4/5; move only original final clause of source 4 to target 5. Added exact ordered source reconstruction for mixed split/join, independent adjacent-lexeme diagnostic and Spanish stranded-preposition penalty. All output remains candidate until review. Skill dry run on Bíblia Livre pt-BR (CC BY 3.0 BR; credit required), strict parser and provisional mapping only, no new catalog edition. Local Kotlin/JVM parity check passed all 23,202. Pending next CI and final audit.

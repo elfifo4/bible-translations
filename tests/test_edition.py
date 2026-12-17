@@ -52,3 +52,12 @@ class ReleaseGateTests(unittest.TestCase):
         from rv1909_source import SOURCE_SHA
         with self.assertRaisesRegex(ValueError,"exact Hebrew ID set"):
             validate_candidate({"schemaVersion":1,"editionId":"rv1909","version":1,"versification":"bible-rag-hebrew","sourceSha256":SOURCE_SHA,"verses":[]},[],set())
+
+class ReconstructionTests(unittest.TestCase):
+    def test_split_then_join(self):
+        from source_reconstruction import reconstruct
+        sources={"GEN.1.1":{"text":"uno dos tres","strongSpans":[]},"GEN.1.2":{"text":"cuatro","strongSpans":[]}}
+        rows=[{"book":"GEN","chapter":1,"verse":1,"text":"uno dos","sourceRefs":["GEN.1.1"]},{"book":"GEN","chapter":1,"verse":2,"text":"tres cuatro","sourceRefs":["GEN.1.1","GEN.1.2"]}]
+        self.assertEqual(len(reconstruct(rows,sources)),2)
+        rows[1]["text"]="dos tres cuatro"
+        with self.assertRaises(ValueError):reconstruct(rows,sources)

@@ -113,6 +113,12 @@ def provisional_overrides(rows, reference):
         elif s in {"1CH.1.31","1CH.1.32"}:
             setrow(s,t,["1CH.1.32"],join=True)
             continue
+        elif s=="1CH.21.4":
+            targets=["1CH.21.4","1CH.21.5"];parts=split_at(t,["y dió la cuenta"])
+            # The source comma stays with its source clause (no punctuation rewriting).
+        elif s=="1CH.21.5":
+            setrow(s,t,["1CH.21.5"],join=True)
+            continue
         elif s=="1CH.21.16":
             setrow(s,t,["1CH.21.15"],join=True)
             continue
@@ -172,8 +178,12 @@ def provisional_overrides(rows, reference):
     row_by={r["sourceRef"]:r for r in rows}
     for k,ss in target_sources.items():
         if len(ss)>1:
-            if not all(bridge[s]==[k] or (s in result and len(result[s]["segments"])==1 and result[s]["segments"][0]["target"]==k and result[s]["segments"][0].get("join")) for s in ss):
-                raise ValueError("unexpected collision "+k)
-            for s in ss:
+            # All later contributors must be explicitly joined or part of a reviewed
+            # single-target numbering bridge. Preserve the first source's split.
+            ss=sorted(ss,key=sort_ref)
+            for s in ss[1:]:
+                existing=next((p for p in result.get(s,{}).get("segments",[]) if p["target"]==k),None)
+                if existing and existing.get("join"):continue
+                if bridge[s]!=[k]:raise ValueError("unexpected collision "+k)
                 setrow(s,row_by[s]["text"],[k],join=True)
     return result
