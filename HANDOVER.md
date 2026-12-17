@@ -106,3 +106,9 @@ User requested the complete translation feature behind a flag. Updated app promp
 
 ### Spanish edition and reusable skill — task prompt (2026-12-17)
 PR #9 is merged into main (9ac817d8bc7b579ed0d7b5c8712b3a521b283b82); #3 and #4 were closed as superseded. The v2 partition candidate remains unpublished; v1 English production configs are unchanged. The owner reports app phase 1 implemented by Claude; verify current app code read-only in the next task. Combined future implementation prompt: [ADD_SPANISH_TRANSLATION_AND_SKILL.md](docs/prompts/ADD_SPANISH_TRANSLATION_AND_SKILL.md), including all 18 sections, RV1909 import, semantic partitions, guarded release and reusable add-bible-translation Skill. This checkpoint only stores the prompt; no Spanish import, Skill implementation or release has begun. Next: execute the prompt when the owner invokes it in a new session, using a fresh task branch off current main.
+
+
+## 2026-12-17 — RV1909 + reusable skill (in progress)
+- Task branch `work/rv1909-and-skill` created from main; all 18 prompt sections read. Plan and self-review: docs/RV1909_PLAN.md.
+- eBible source identifies RV1909 as Public Domain, Castellano 1909, last updated 2013-12-13. Archive SHA not yet measured. Local clone failed DNS; use existing CI candidate workflow.
+- App phase 1 PR #762 open, head 0b32dc0e7fe1144448d4d06dd2c7069516f08f95. English v1 immutable, v2 research only. No changes outside repo. Next: implement candidate importer, language profile, viewer and skill; run real CI and review mapping.
