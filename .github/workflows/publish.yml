@@ -41,6 +41,10 @@ jobs:
             python scripts/release_rv1909.py --stage
           fi
       - run: rm -f build/candidate-manifest.json build/audit.json build/source-hashes.json build/source-rows.json.gz build/engjps_usfm.zip build/bsb-candidate-manifest.json build/bsb-audit.json build/bsb-source-rows.json.gz
+      - name: Validate staged edition display names
+        env:
+          REQUIRE_BUILT_MANIFEST: '1'
+        run: python -m unittest discover -s tests -p test_edition_names.py -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

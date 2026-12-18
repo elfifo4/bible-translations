@@ -46,6 +46,12 @@ jobs:
           if python -c 'import json,sys; sys.exit(not json.load(open("config/rv1909-release.json"))["mappingReviewed"])'; then
             python scripts/release_rv1909.py --stage
           fi
+      - name: Validate staged edition display names
+        env:
+          REQUIRE_BUILT_MANIFEST: '1'
+        run: python -m unittest discover -s tests -p test_edition_names.py -v
+      - name: Verify all staged descriptors and public bytes before deployment
+        run: python scripts/verify_public.py --existing-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:

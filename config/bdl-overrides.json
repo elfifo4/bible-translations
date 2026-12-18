@@ -1,0 +1,287 @@
+{
+  "sourceSha256": "edf86d305e0ff637c142cad9bc26cf9259bea849b375213b1ba59f78bb464310",
+  "overrides": {
+    "EXO.20.3": {
+      "sourceText": "Vós não deveis ter nenhum outro deus além de Mim.",
+      "reason": "Provisional JPS bridge joins adjacent source verses; original text preserved",
+      "segments": [
+        {
+          "target": "EXO.20.2",
+          "text": "Vós não deveis ter nenhum outro deus além de Mim.",
+          "join": true
+        }
+      ]
+    },
+    "EXO.20.14": {
+      "sourceText": "Não cometas adultério.",
+      "reason": "Provisional JPS bridge joins adjacent source verses; original text preserved",
+      "segments": [
+        {
+          "target": "EXO.20.12",
+          "text": "Não cometas adultério.",
+          "join": true
+        }
+      ]
+    },
+    "EXO.20.15": {
+      "sourceText": "Não roubes.",
+      "reason": "Provisional JPS bridge joins adjacent source verses; original text preserved",
+      "segments": [
+        {
+          "target": "EXO.20.12",
+          "text": "Não roubes.",
+          "join": true
+        }
+      ]
+    },
+    "EXO.20.16": {
+      "sourceText": "Não dês falso testemunho contra o teu vizinho.",
+      "reason": "Provisional JPS bridge joins adjacent source verses; original text preserved",
+      "segments": [
+        {
+          "target": "EXO.20.12",
+          "text": "Não dês falso testemunho contra o teu vizinho.",
+          "join": true
+        }
+      ]
+    },
+    "DEU.5.7": {
+      "sourceText": "Não terás outros deuses diante de Mim.",
+      "reason": "Provisional JPS bridge joins adjacent source verses; original text preserved",
+      "segments": [
+        {
+          "target": "DEU.5.6",
+          "text": "Não terás outros deuses diante de Mim.",
+          "join": true
+        }
+      ]
+    },
+    "DEU.5.18": {
+      "sourceText": "Não adulterarás.",
+      "reason": "Provisional JPS bridge joins adjacent source verses; original text preserved",
+      "segments": [
+        {
+          "target": "DEU.5.16",
+          "text": "Não adulterarás.",
+          "join": true
+        }
+      ]
+    },
+    "DEU.5.19": {
+      "sourceText": "Não roubarás.",
+      "reason": "Provisional JPS bridge joins adjacent source verses; original text preserved",
+      "segments": [
+        {
+          "target": "DEU.5.16",
+          "text": "Não roubarás.",
+          "join": true
+        }
+      ]
+    },
+    "DEU.5.20": {
+      "sourceText": "Não darás falso testemunho contra o teu próximo.",
+      "reason": "Provisional JPS bridge joins adjacent source verses; original text preserved",
+      "segments": [
+        {
+          "target": "DEU.5.16",
+          "text": "Não darás falso testemunho contra o teu próximo.",
+          "join": true
+        }
+      ]
+    },
+    "JOS.21.36": {
+      "sourceText": "Para os clãs de Merari, quatro cidades foram dadas da tribo de Rúben: Bezer com suas pastagens, Jaza com suas pastagens,",
+      "reason": "Source-only variant documented in JPS release; BDL content retained separately",
+      "segments": []
+    },
+    "JOS.21.37": {
+      "sourceText": "Quedemote com suas pastagens, Mefaate com suas pastagens.",
+      "reason": "Source-only variant documented in JPS release; BDL content retained separately",
+      "segments": []
+    },
+    "NEH.7.68": {
+      "sourceText": "Eles tinham setecentos e trinta e sete cavalos; duzentos e quarenta e cinco mulas;",
+      "reason": "Source-only variant documented in JPS release; BDL content retained separately",
+      "segments": []
+    },
+    "PSA.13.6": {
+      "sourceText": "Eu cantarei a Yahweh porque Ele tem me tratado com muita generosidade.",
+      "reason": "Provisional JPS bridge joins adjacent source verses; original text preserved",
+      "segments": [
+        {
+          "target": "PSA.13.6",
+          "text": "Eu cantarei a Yahweh porque Ele tem me tratado com muita generosidade.",
+          "join": true
+        }
+      ]
+    },
+    "ISA.64.1": {
+      "sourceText": "Oh, se tivesses aberto os céus e descido! As montanhas se abalariam com Tua presença,",
+      "reason": "Provisional JPS bridge joins adjacent source verses; original text preserved",
+      "segments": [
+        {
+          "target": "ISA.63.19",
+          "text": "Oh, se tivesses aberto os céus e descido! As montanhas se abalariam com Tua presença,",
+          "join": true
+        }
+      ]
+    },
+    "1SA.20.42": {
+      "sourceText": "Jônatas disse a Davi: \"Vai em paz, porque juramos em nome de Yahweh, dizendo: 'Que Yahweh esteja entre mim e ti, e entre os meus e os teus descendentes para sempre\". Então, Davi levantou-se e partiu, e Jônatas retornou para a cidade.",
+      "reason": "Provisional clause split consistent with JPS numbering and meaning",
+      "segments": [
+        {
+          "target": "1SA.20.42",
+          "text": "Jônatas disse a Davi: \"Vai em paz, porque juramos em nome de Yahweh, dizendo: 'Que Yahweh esteja entre mim e ti, e entre os meus e os teus descendentes para sempre\"."
+        },
+        {
+          "target": "1SA.21.1",
+          "text": "Então, Davi levantou-se e partiu, e Jônatas retornou para a cidade."
+        }
+      ]
+    },
+    "1KI.22.43": {
+      "sourceText": "Ele andou nos caminhos de Asa, seu pai; e não se desviou deles; ele fez o que era certo aos olhos de Yahweh. Contudo, os lugares altos ainda não haviam sido tirados. O povo ainda estava sacrificando e queimando incenso nos lugares altos.",
+      "reason": "Provisional clause split consistent with JPS numbering and meaning",
+      "segments": [
+        {
+          "target": "1KI.22.43",
+          "text": "Ele andou nos caminhos de Asa, seu pai; e não se desviou deles; ele fez o que era certo aos olhos de Yahweh."
+        },
+        {
+          "target": "1KI.22.44",
+          "text": "Contudo, os lugares altos ainda não haviam sido tirados. O povo ainda estava sacrificando e queimando incenso nos lugares altos."
+        }
+      ]
+    },
+    "1CH.12.4": {
+      "sourceText": "Ismaías, o gibeonita, soldado entre os trinta e, no comando dos trinta, Jeremias, Jaaziel, Joanã, Jozabade, o gederatita;",
+      "reason": "Provisional clause split consistent with JPS numbering and meaning",
+      "segments": [
+        {
+          "target": "1CH.12.4",
+          "text": "Ismaías, o gibeonita, soldado entre os trinta e, no comando dos trinta,"
+        },
+        {
+          "target": "1CH.12.5",
+          "text": "Jeremias, Jaaziel, Joanã, Jozabade, o gederatita;"
+        }
+      ]
+    },
+    "PSA.51.1": {
+      "sourceText": "Tem misericórdia de mim, ó Deus, por causa do Teu amor leal; por amor das Tuas muitas misericórdias, apaga as minhas transgressões.",
+      "reason": "Provisional Psalm title division consistent with Hebrew heading and JPS bridge",
+      "segments": [
+        {
+          "target": "PSA.51.3",
+          "text": "Tem misericórdia de mim, ó Deus, por causa do Teu amor leal; por amor das Tuas muitas misericórdias, apaga as minhas transgressões."
+        }
+      ],
+      "titleSegments": [
+        {
+          "target": "PSA.51.1",
+          "text": "Para o regente musical. Salmo de Davi,"
+        },
+        {
+          "target": "PSA.51.2",
+          "text": "quando o profeta Natã veio até Davi, depois que este se deitou com Bate-Seba."
+        }
+      ]
+    },
+    "PSA.52.1": {
+      "sourceText": "Por que te orgulhas em criar problemas, ó homem poderoso? Pois a fidelidade de Deus à aliança nunca tem fim.",
+      "reason": "Provisional Psalm title division consistent with Hebrew heading and JPS bridge",
+      "segments": [
+        {
+          "target": "PSA.52.3",
+          "text": "Por que te orgulhas em criar problemas, ó homem poderoso? Pois a fidelidade de Deus à aliança nunca tem fim."
+        }
+      ],
+      "titleSegments": [
+        {
+          "target": "PSA.52.1",
+          "text": "Para o regente musical. Masquil de Davi,"
+        },
+        {
+          "target": "PSA.52.2",
+          "text": "quando Doegue, o edomita, veio e contou a Saul, dizendo-lhe: \"Davi foi à casa de Abimeleque.\""
+        }
+      ]
+    },
+    "PSA.54.1": {
+      "sourceText": "Salva-me, ó Deus, pelo Teu nome, e julga-me pelo Teu poder.",
+      "reason": "Provisional Psalm title division consistent with Hebrew heading and JPS bridge",
+      "segments": [
+        {
+          "target": "PSA.54.3",
+          "text": "Salva-me, ó Deus, pelo Teu nome, e julga-me pelo Teu poder."
+        }
+      ],
+      "titleSegments": [
+        {
+          "target": "PSA.54.1",
+          "text": "Para o regente musical, com instrumentos de cordas. Masquil de Davi,"
+        },
+        {
+          "target": "PSA.54.2",
+          "text": "quando os zifeus vieram e disseram a Saul: \"Por acaso, não está Davi escondido entre nós?\""
+        }
+      ]
+    },
+    "PSA.60.1": {
+      "sourceText": "Ó Deus, Tu nos rejeitaste e rompeste nossas defesas; tens estado irado. Restaura-nos novamente!",
+      "reason": "Provisional Psalm title division consistent with Hebrew heading and JPS bridge",
+      "segments": [
+        {
+          "target": "PSA.60.3",
+          "text": "Ó Deus, Tu nos rejeitaste e rompeste nossas defesas; tens estado irado. Restaura-nos novamente!"
+        }
+      ],
+      "titleSegments": [
+        {
+          "target": "PSA.60.1",
+          "text": "Para o regente musical; adaptado para Susã Edute. Mictam de Davi, para o ensino."
+        },
+        {
+          "target": "PSA.60.2",
+          "text": "Quando ele lutou contra Arã Naaraim e com Arã Zobá, e quando Joabe voltou e matou doze mil edomitas no vale do Sal."
+        }
+      ]
+    },
+    "PSA.49.1": {
+      "sourceText": "Ouvi isto, vós, todos os povos; dai ouvidos, vós, todos os habitantes do mundo,",
+      "reason": "Source lacks Hebrew PSA.49.1 superscription; do not synthesize it",
+      "segments": [
+        {
+          "target": "PSA.49.2",
+          "text": "Ouvi isto, vós, todos os povos; dai ouvidos, vós, todos os habitantes do mundo,"
+        }
+      ]
+    },
+    "GEN.1.1": {
+      "sourceText": "No princípio, Deus criou os céus e a terra. A terra era sem forma e vazia.",
+      "reason": "Opening clause transferred to corresponding Hebrew verse",
+      "segments": [
+        {
+          "target": "GEN.1.1",
+          "text": "No princípio, Deus criou os céus e a terra."
+        },
+        {
+          "target": "GEN.1.2",
+          "text": "A terra era sem forma e vazia."
+        }
+      ]
+    },
+    "GEN.1.2": {
+      "sourceText": "Havia escuridão sobre a face do abismo, e o Espírito de Deus Se movia sobre a superfície das águas.",
+      "reason": "Join source GEN.1.2 after opening clause from GEN.1.1",
+      "segments": [
+        {
+          "target": "GEN.1.2",
+          "text": "Havia escuridão sobre a face do abismo, e o Espírito de Deus Se movia sobre a superfície das águas.",
+          "join": true
+        }
+      ]
+    }
+  }
+}

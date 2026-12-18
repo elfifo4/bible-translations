@@ -164,7 +164,7 @@ def main():
     target.parent.mkdir(parents=True,exist_ok=True)
     target.write_bytes(compressed)
     jps_manifest=json.loads((args.out/"candidate-manifest.json").read_text())
-    entry={"id":"bsb","name":"Berean Standard Bible (Old Testament)","language":"en",
+    entry={"id":"bsb","name":"Berean Standard Bible","language":"en",
            "version":version,"canon":"tanakh","license":"Public Domain","source":SOURCE,
            "sourceSha256":source_hash,"downloadPath":path,"format":"json.gz",
            "sizeBytes":len(compressed),"uncompressedSizeBytes":len(raw),"sha256":digest(compressed),
