@@ -1,0 +1,1113 @@
+{
+  "status": "candidate_preflight_only",
+  "releaseReady": false,
+  "editionId": "bdl",
+  "language": "pt-BR",
+  "source": {
+    "repository": "seven1m/open-bibles",
+    "commit": "3c3298f0e12b14f279c3080851e07745d8403d0a",
+    "blob": "5eadda9be4d58b2245816f1aaa2597cc9b9458f1",
+    "upstreamCommit": "f63e8b13f2cba842ce5acd6cfc4398c3ad250c40",
+    "upstreamVersion": "6.10",
+    "restored2Samuel17_5_7From": "539d1c6294327968209784a1397d6fe001895c55",
+    "license": "CC BY-SA 4.0",
+    "upstreamBytesVerified": false
+  },
+  "reference": {
+    "repository": "elfifo4/bible-rag",
+    "commit": "de8f8068857c766ae035b870f148229c059ad5de",
+    "blob": "1b48bb8a4ea4ee6c4dd50f40ffd5f7aebb0e2ec9",
+    "verseCount": 23202,
+    "chapterCount": 929
+  },
+  "sourceVerseCount": 23145,
+  "sourceChapterCount": 929,
+  "duplicates": [],
+  "empty": [],
+  "sourceVerseInlineTagCounts": {
+    "f": 77,
+    "ft": 196,
+    "fqa": 140,
+    "qs": 70
+  },
+  "exactIdIntersection": 23001,
+  "missingUnderIdentity": [
+    "GEN.32.33",
+    "EXO.7.26",
+    "EXO.7.27",
+    "EXO.7.28",
+    "EXO.7.29",
+    "EXO.21.37",
+    "LEV.5.20",
+    "LEV.5.21",
+    "LEV.5.22",
+    "LEV.5.23",
+    "LEV.5.24",
+    "LEV.5.25",
+    "LEV.5.26",
+    "NUM.17.14",
+    "NUM.17.15",
+    "NUM.17.16",
+    "NUM.17.17",
+    "NUM.17.18",
+    "NUM.17.19",
+    "NUM.17.20",
+    "NUM.17.21",
+    "NUM.17.22",
+    "NUM.17.23",
+    "NUM.17.24",
+    "NUM.17.25",
+    "NUM.17.26",
+    "NUM.17.27",
+    "NUM.17.28",
+    "NUM.30.17",
+    "DEU.13.19",
+    "DEU.23.26",
+    "DEU.28.69",
+    "1SA.21.16",
+    "2SA.19.44",
+    "1KI.5.19",
+    "1KI.5.20",
+    "1KI.5.21",
+    "1KI.5.22",
+    "1KI.5.23",
+    "1KI.5.24",
+    "1KI.5.25",
+    "1KI.5.26",
+    "1KI.5.27",
+    "1KI.5.28",
+    "1KI.5.29",
+    "1KI.5.30",
+    "1KI.5.31",
+    "1KI.5.32",
+    "1KI.22.54",
+    "2KI.12.22",
+    "ISA.8.23",
+    "JER.8.23",
+    "JER.30.25",
+    "EZK.21.33",
+    "EZK.21.34",
+    "EZK.21.35",
+    "EZK.21.36",
+    "EZK.21.37",
+    "HOS.2.24",
+    "HOS.2.25",
+    "HOS.12.15",
+    "HOS.14.10",
+    "JOL.4.1",
+    "JOL.4.2",
+    "JOL.4.3",
+    "JOL.4.4",
+    "JOL.4.5",
+    "JOL.4.6",
+    "JOL.4.7",
+    "JOL.4.8",
+    "JOL.4.9",
+    "JOL.4.10",
+    "JOL.4.11",
+    "JOL.4.12",
+    "JOL.4.13",
+    "JOL.4.14",
+    "JOL.4.15",
+    "JOL.4.16",
+    "JOL.4.17",
+    "JOL.4.18",
+    "JOL.4.19",
+    "JOL.4.20",
+    "JOL.4.21",
+    "JON.2.11",
+    "MIC.4.14",
+    "NAM.2.14",
+    "ZEC.2.14",
+    "ZEC.2.15",
+    "ZEC.2.16",
+    "ZEC.2.17",
+    "MAL.3.19",
+    "MAL.3.20",
+    "MAL.3.21",
+    "MAL.3.22",
+    "MAL.3.23",
+    "MAL.3.24",
+    "PSA.3.9",
+    "PSA.4.9",
+    "PSA.5.13",
+    "PSA.6.11",
+    "PSA.7.18",
+    "PSA.8.10",
+    "PSA.9.21",
+    "PSA.12.9",
+    "PSA.18.51",
+    "PSA.19.15",
+    "PSA.20.10",
+    "PSA.21.14",
+    "PSA.22.32",
+    "PSA.30.13",
+    "PSA.31.25",
+    "PSA.34.23",
+    "PSA.36.13",
+    "PSA.38.23",
+    "PSA.39.14",
+    "PSA.40.18",
+    "PSA.41.14",
+    "PSA.42.12",
+    "PSA.44.27",
+    "PSA.45.18",
+    "PSA.46.12",
+    "PSA.47.10",
+    "PSA.48.15",
+    "PSA.49.21",
+    "PSA.51.20",
+    "PSA.51.21",
+    "PSA.52.10",
+    "PSA.52.11",
+    "PSA.53.7",
+    "PSA.54.8",
+    "PSA.54.9",
+    "PSA.55.24",
+    "PSA.56.14",
+    "PSA.57.12",
+    "PSA.58.12",
+    "PSA.59.18",
+    "PSA.60.13",
+    "PSA.60.14",
+    "PSA.61.9",
+    "PSA.62.13",
+    "PSA.63.12",
+    "PSA.64.11",
+    "PSA.65.14",
+    "PSA.67.8",
+    "PSA.68.36",
+    "PSA.69.37",
+    "PSA.70.6",
+    "PSA.75.11",
+    "PSA.76.13",
+    "PSA.77.21",
+    "PSA.80.20",
+    "PSA.81.17",
+    "PSA.83.19",
+    "PSA.84.13",
+    "PSA.85.14",
+    "PSA.88.19",
+    "PSA.89.53",
+    "PSA.92.16",
+    "PSA.102.29",
+    "PSA.108.14",
+    "PSA.140.14",
+    "PSA.142.8",
+    "JOB.40.25",
+    "JOB.40.26",
+    "JOB.40.27",
+    "JOB.40.28",
+    "JOB.40.29",
+    "JOB.40.30",
+    "JOB.40.31",
+    "JOB.40.32",
+    "SNG.7.14",
+    "ECC.4.17",
+    "DAN.3.31",
+    "DAN.3.32",
+    "DAN.3.33",
+    "DAN.6.29",
+    "NEH.3.33",
+    "NEH.3.34",
+    "NEH.3.35",
+    "NEH.3.36",
+    "NEH.3.37",
+    "NEH.3.38",
+    "NEH.10.40",
+    "1CH.5.27",
+    "1CH.5.28",
+    "1CH.5.29",
+    "1CH.5.30",
+    "1CH.5.31",
+    "1CH.5.32",
+    "1CH.5.33",
+    "1CH.5.34",
+    "1CH.5.35",
+    "1CH.5.36",
+    "1CH.5.37",
+    "1CH.5.38",
+    "1CH.5.39",
+    "1CH.5.40",
+    "1CH.5.41",
+    "1CH.12.41",
+    "2CH.1.18",
+    "2CH.13.23"
+  ],
+  "extraUnderIdentity": [
+    "GEN.31.55",
+    "EXO.8.29",
+    "EXO.8.30",
+    "EXO.8.31",
+    "EXO.8.32",
+    "EXO.20.23",
+    "EXO.20.24",
+    "EXO.20.25",
+    "EXO.20.26",
+    "EXO.22.31",
+    "LEV.6.24",
+    "LEV.6.25",
+    "LEV.6.26",
+    "LEV.6.27",
+    "LEV.6.28",
+    "LEV.6.29",
+    "LEV.6.30",
+    "NUM.16.36",
+    "NUM.16.37",
+    "NUM.16.38",
+    "NUM.16.39",
+    "NUM.16.40",
+    "NUM.16.41",
+    "NUM.16.42",
+    "NUM.16.43",
+    "NUM.16.44",
+    "NUM.16.45",
+    "NUM.16.46",
+    "NUM.16.47",
+    "NUM.16.48",
+    "NUM.16.49",
+    "NUM.16.50",
+    "NUM.29.40",
+    "DEU.5.30",
+    "DEU.5.31",
+    "DEU.5.32",
+    "DEU.5.33",
+    "DEU.12.32",
+    "DEU.22.30",
+    "DEU.29.29",
+    "JOS.21.44",
+    "JOS.21.45",
+    "2SA.18.33",
+    "1KI.4.21",
+    "1KI.4.22",
+    "1KI.4.23",
+    "1KI.4.24",
+    "1KI.4.25",
+    "1KI.4.26",
+    "1KI.4.27",
+    "1KI.4.28",
+    "1KI.4.29",
+    "1KI.4.30",
+    "1KI.4.31",
+    "1KI.4.32",
+    "1KI.4.33",
+    "1KI.4.34",
+    "2KI.11.21",
+    "1CH.6.67",
+    "1CH.6.68",
+    "1CH.6.69",
+    "1CH.6.70",
+    "1CH.6.71",
+    "1CH.6.72",
+    "1CH.6.73",
+    "1CH.6.74",
+    "1CH.6.75",
+    "1CH.6.76",
+    "1CH.6.77",
+    "1CH.6.78",
+    "1CH.6.79",
+    "1CH.6.80",
+    "1CH.6.81",
+    "2CH.2.18",
+    "2CH.14.15",
+    "NEH.4.18",
+    "NEH.4.19",
+    "NEH.4.20",
+    "NEH.4.21",
+    "NEH.4.22",
+    "NEH.4.23",
+    "NEH.7.73",
+    "NEH.9.38",
+    "JOB.41.27",
+    "JOB.41.28",
+    "JOB.41.29",
+    "JOB.41.30",
+    "JOB.41.31",
+    "JOB.41.32",
+    "JOB.41.33",
+    "JOB.41.34",
+    "ECC.5.20",
+    "SNG.6.13",
+    "ISA.9.21",
+    "ISA.64.12",
+    "JER.9.26",
+    "JER.31.40",
+    "EZK.20.45",
+    "EZK.20.46",
+    "EZK.20.47",
+    "EZK.20.48",
+    "EZK.20.49",
+    "DAN.4.35",
+    "DAN.4.36",
+    "DAN.4.37",
+    "DAN.5.31",
+    "HOS.1.10",
+    "HOS.1.11",
+    "HOS.11.12",
+    "HOS.13.16",
+    "JOL.2.28",
+    "JOL.2.29",
+    "JOL.2.30",
+    "JOL.2.31",
+    "JOL.2.32",
+    "JOL.3.6",
+    "JOL.3.7",
+    "JOL.3.8",
+    "JOL.3.9",
+    "JOL.3.10",
+    "JOL.3.11",
+    "JOL.3.12",
+    "JOL.3.13",
+    "JOL.3.14",
+    "JOL.3.15",
+    "JOL.3.16",
+    "JOL.3.17",
+    "JOL.3.18",
+    "JOL.3.19",
+    "JOL.3.20",
+    "JOL.3.21",
+    "JON.1.17",
+    "MIC.5.15",
+    "NAM.1.15",
+    "ZEC.1.18",
+    "ZEC.1.19",
+    "ZEC.1.20",
+    "ZEC.1.21",
+    "MAL.4.1",
+    "MAL.4.2",
+    "MAL.4.3",
+    "MAL.4.4",
+    "MAL.4.5",
+    "MAL.4.6"
+  ],
+  "chapterCountDifferences": [
+    {
+      "chapter": "GEN.31",
+      "source": 55,
+      "target": 54
+    },
+    {
+      "chapter": "GEN.32",
+      "source": 32,
+      "target": 33
+    },
+    {
+      "chapter": "EXO.7",
+      "source": 25,
+      "target": 29
+    },
+    {
+      "chapter": "EXO.8",
+      "source": 32,
+      "target": 28
+    },
+    {
+      "chapter": "EXO.20",
+      "source": 26,
+      "target": 22
+    },
+    {
+      "chapter": "EXO.21",
+      "source": 36,
+      "target": 37
+    },
+    {
+      "chapter": "EXO.22",
+      "source": 31,
+      "target": 30
+    },
+    {
+      "chapter": "LEV.5",
+      "source": 19,
+      "target": 26
+    },
+    {
+      "chapter": "LEV.6",
+      "source": 30,
+      "target": 23
+    },
+    {
+      "chapter": "NUM.16",
+      "source": 50,
+      "target": 35
+    },
+    {
+      "chapter": "NUM.17",
+      "source": 13,
+      "target": 28
+    },
+    {
+      "chapter": "NUM.29",
+      "source": 40,
+      "target": 39
+    },
+    {
+      "chapter": "NUM.30",
+      "source": 16,
+      "target": 17
+    },
+    {
+      "chapter": "DEU.5",
+      "source": 33,
+      "target": 29
+    },
+    {
+      "chapter": "DEU.12",
+      "source": 32,
+      "target": 31
+    },
+    {
+      "chapter": "DEU.13",
+      "source": 18,
+      "target": 19
+    },
+    {
+      "chapter": "DEU.22",
+      "source": 30,
+      "target": 29
+    },
+    {
+      "chapter": "DEU.23",
+      "source": 25,
+      "target": 26
+    },
+    {
+      "chapter": "DEU.28",
+      "source": 68,
+      "target": 69
+    },
+    {
+      "chapter": "DEU.29",
+      "source": 29,
+      "target": 28
+    },
+    {
+      "chapter": "JOS.21",
+      "source": 45,
+      "target": 43
+    },
+    {
+      "chapter": "1SA.21",
+      "source": 15,
+      "target": 16
+    },
+    {
+      "chapter": "2SA.18",
+      "source": 33,
+      "target": 32
+    },
+    {
+      "chapter": "2SA.19",
+      "source": 43,
+      "target": 44
+    },
+    {
+      "chapter": "1KI.4",
+      "source": 34,
+      "target": 20
+    },
+    {
+      "chapter": "1KI.5",
+      "source": 18,
+      "target": 32
+    },
+    {
+      "chapter": "1KI.22",
+      "source": 53,
+      "target": 54
+    },
+    {
+      "chapter": "2KI.11",
+      "source": 21,
+      "target": 20
+    },
+    {
+      "chapter": "2KI.12",
+      "source": 21,
+      "target": 22
+    },
+    {
+      "chapter": "ISA.8",
+      "source": 22,
+      "target": 23
+    },
+    {
+      "chapter": "ISA.9",
+      "source": 21,
+      "target": 20
+    },
+    {
+      "chapter": "ISA.64",
+      "source": 12,
+      "target": 11
+    },
+    {
+      "chapter": "JER.8",
+      "source": 22,
+      "target": 23
+    },
+    {
+      "chapter": "JER.9",
+      "source": 26,
+      "target": 25
+    },
+    {
+      "chapter": "JER.30",
+      "source": 24,
+      "target": 25
+    },
+    {
+      "chapter": "JER.31",
+      "source": 40,
+      "target": 39
+    },
+    {
+      "chapter": "EZK.20",
+      "source": 49,
+      "target": 44
+    },
+    {
+      "chapter": "EZK.21",
+      "source": 32,
+      "target": 37
+    },
+    {
+      "chapter": "HOS.1",
+      "source": 11,
+      "target": 9
+    },
+    {
+      "chapter": "HOS.2",
+      "source": 23,
+      "target": 25
+    },
+    {
+      "chapter": "HOS.11",
+      "source": 12,
+      "target": 11
+    },
+    {
+      "chapter": "HOS.12",
+      "source": 14,
+      "target": 15
+    },
+    {
+      "chapter": "HOS.13",
+      "source": 16,
+      "target": 15
+    },
+    {
+      "chapter": "HOS.14",
+      "source": 9,
+      "target": 10
+    },
+    {
+      "chapter": "JOL.2",
+      "source": 32,
+      "target": 27
+    },
+    {
+      "chapter": "JOL.3",
+      "source": 21,
+      "target": 5
+    },
+    {
+      "chapter": "JOL.4",
+      "source": 0,
+      "target": 21
+    },
+    {
+      "chapter": "JON.1",
+      "source": 17,
+      "target": 16
+    },
+    {
+      "chapter": "JON.2",
+      "source": 10,
+      "target": 11
+    },
+    {
+      "chapter": "MIC.4",
+      "source": 13,
+      "target": 14
+    },
+    {
+      "chapter": "MIC.5",
+      "source": 15,
+      "target": 14
+    },
+    {
+      "chapter": "NAM.1",
+      "source": 15,
+      "target": 14
+    },
+    {
+      "chapter": "NAM.2",
+      "source": 13,
+      "target": 14
+    },
+    {
+      "chapter": "ZEC.1",
+      "source": 21,
+      "target": 17
+    },
+    {
+      "chapter": "ZEC.2",
+      "source": 13,
+      "target": 17
+    },
+    {
+      "chapter": "MAL.3",
+      "source": 18,
+      "target": 24
+    },
+    {
+      "chapter": "PSA.3",
+      "source": 8,
+      "target": 9
+    },
+    {
+      "chapter": "PSA.4",
+      "source": 8,
+      "target": 9
+    },
+    {
+      "chapter": "PSA.5",
+      "source": 12,
+      "target": 13
+    },
+    {
+      "chapter": "PSA.6",
+      "source": 10,
+      "target": 11
+    },
+    {
+      "chapter": "PSA.7",
+      "source": 17,
+      "target": 18
+    },
+    {
+      "chapter": "PSA.8",
+      "source": 9,
+      "target": 10
+    },
+    {
+      "chapter": "PSA.9",
+      "source": 20,
+      "target": 21
+    },
+    {
+      "chapter": "PSA.12",
+      "source": 8,
+      "target": 9
+    },
+    {
+      "chapter": "PSA.18",
+      "source": 50,
+      "target": 51
+    },
+    {
+      "chapter": "PSA.19",
+      "source": 14,
+      "target": 15
+    },
+    {
+      "chapter": "PSA.20",
+      "source": 9,
+      "target": 10
+    },
+    {
+      "chapter": "PSA.21",
+      "source": 13,
+      "target": 14
+    },
+    {
+      "chapter": "PSA.22",
+      "source": 31,
+      "target": 32
+    },
+    {
+      "chapter": "PSA.30",
+      "source": 12,
+      "target": 13
+    },
+    {
+      "chapter": "PSA.31",
+      "source": 24,
+      "target": 25
+    },
+    {
+      "chapter": "PSA.34",
+      "source": 22,
+      "target": 23
+    },
+    {
+      "chapter": "PSA.36",
+      "source": 12,
+      "target": 13
+    },
+    {
+      "chapter": "PSA.38",
+      "source": 22,
+      "target": 23
+    },
+    {
+      "chapter": "PSA.39",
+      "source": 13,
+      "target": 14
+    },
+    {
+      "chapter": "PSA.40",
+      "source": 17,
+      "target": 18
+    },
+    {
+      "chapter": "PSA.41",
+      "source": 13,
+      "target": 14
+    },
+    {
+      "chapter": "PSA.42",
+      "source": 11,
+      "target": 12
+    },
+    {
+      "chapter": "PSA.44",
+      "source": 26,
+      "target": 27
+    },
+    {
+      "chapter": "PSA.45",
+      "source": 17,
+      "target": 18
+    },
+    {
+      "chapter": "PSA.46",
+      "source": 11,
+      "target": 12
+    },
+    {
+      "chapter": "PSA.47",
+      "source": 9,
+      "target": 10
+    },
+    {
+      "chapter": "PSA.48",
+      "source": 14,
+      "target": 15
+    },
+    {
+      "chapter": "PSA.49",
+      "source": 20,
+      "target": 21
+    },
+    {
+      "chapter": "PSA.51",
+      "source": 19,
+      "target": 21
+    },
+    {
+      "chapter": "PSA.52",
+      "source": 9,
+      "target": 11
+    },
+    {
+      "chapter": "PSA.53",
+      "source": 6,
+      "target": 7
+    },
+    {
+      "chapter": "PSA.54",
+      "source": 7,
+      "target": 9
+    },
+    {
+      "chapter": "PSA.55",
+      "source": 23,
+      "target": 24
+    },
+    {
+      "chapter": "PSA.56",
+      "source": 13,
+      "target": 14
+    },
+    {
+      "chapter": "PSA.57",
+      "source": 11,
+      "target": 12
+    },
+    {
+      "chapter": "PSA.58",
+      "source": 11,
+      "target": 12
+    },
+    {
+      "chapter": "PSA.59",
+      "source": 17,
+      "target": 18
+    },
+    {
+      "chapter": "PSA.60",
+      "source": 12,
+      "target": 14
+    },
+    {
+      "chapter": "PSA.61",
+      "source": 8,
+      "target": 9
+    },
+    {
+      "chapter": "PSA.62",
+      "source": 12,
+      "target": 13
+    },
+    {
+      "chapter": "PSA.63",
+      "source": 11,
+      "target": 12
+    },
+    {
+      "chapter": "PSA.64",
+      "source": 10,
+      "target": 11
+    },
+    {
+      "chapter": "PSA.65",
+      "source": 13,
+      "target": 14
+    },
+    {
+      "chapter": "PSA.67",
+      "source": 7,
+      "target": 8
+    },
+    {
+      "chapter": "PSA.68",
+      "source": 35,
+      "target": 36
+    },
+    {
+      "chapter": "PSA.69",
+      "source": 36,
+      "target": 37
+    },
+    {
+      "chapter": "PSA.70",
+      "source": 5,
+      "target": 6
+    },
+    {
+      "chapter": "PSA.75",
+      "source": 10,
+      "target": 11
+    },
+    {
+      "chapter": "PSA.76",
+      "source": 12,
+      "target": 13
+    },
+    {
+      "chapter": "PSA.77",
+      "source": 20,
+      "target": 21
+    },
+    {
+      "chapter": "PSA.80",
+      "source": 19,
+      "target": 20
+    },
+    {
+      "chapter": "PSA.81",
+      "source": 16,
+      "target": 17
+    },
+    {
+      "chapter": "PSA.83",
+      "source": 18,
+      "target": 19
+    },
+    {
+      "chapter": "PSA.84",
+      "source": 12,
+      "target": 13
+    },
+    {
+      "chapter": "PSA.85",
+      "source": 13,
+      "target": 14
+    },
+    {
+      "chapter": "PSA.88",
+      "source": 18,
+      "target": 19
+    },
+    {
+      "chapter": "PSA.89",
+      "source": 52,
+      "target": 53
+    },
+    {
+      "chapter": "PSA.92",
+      "source": 15,
+      "target": 16
+    },
+    {
+      "chapter": "PSA.102",
+      "source": 28,
+      "target": 29
+    },
+    {
+      "chapter": "PSA.108",
+      "source": 13,
+      "target": 14
+    },
+    {
+      "chapter": "PSA.140",
+      "source": 13,
+      "target": 14
+    },
+    {
+      "chapter": "PSA.142",
+      "source": 7,
+      "target": 8
+    },
+    {
+      "chapter": "JOB.40",
+      "source": 24,
+      "target": 32
+    },
+    {
+      "chapter": "JOB.41",
+      "source": 34,
+      "target": 26
+    },
+    {
+      "chapter": "SNG.6",
+      "source": 13,
+      "target": 12
+    },
+    {
+      "chapter": "SNG.7",
+      "source": 13,
+      "target": 14
+    },
+    {
+      "chapter": "ECC.4",
+      "source": 16,
+      "target": 17
+    },
+    {
+      "chapter": "ECC.5",
+      "source": 20,
+      "target": 19
+    },
+    {
+      "chapter": "DAN.3",
+      "source": 30,
+      "target": 33
+    },
+    {
+      "chapter": "DAN.4",
+      "source": 37,
+      "target": 34
+    },
+    {
+      "chapter": "DAN.5",
+      "source": 31,
+      "target": 30
+    },
+    {
+      "chapter": "DAN.6",
+      "source": 28,
+      "target": 29
+    },
+    {
+      "chapter": "NEH.3",
+      "source": 32,
+      "target": 38
+    },
+    {
+      "chapter": "NEH.4",
+      "source": 23,
+      "target": 17
+    },
+    {
+      "chapter": "NEH.7",
+      "source": 73,
+      "target": 72
+    },
+    {
+      "chapter": "NEH.9",
+      "source": 38,
+      "target": 37
+    },
+    {
+      "chapter": "NEH.10",
+      "source": 39,
+      "target": 40
+    },
+    {
+      "chapter": "1CH.5",
+      "source": 26,
+      "target": 41
+    },
+    {
+      "chapter": "1CH.6",
+      "source": 81,
+      "target": 66
+    },
+    {
+      "chapter": "1CH.12",
+      "source": 40,
+      "target": 41
+    },
+    {
+      "chapter": "2CH.1",
+      "source": 17,
+      "target": 18
+    },
+    {
+      "chapter": "2CH.2",
+      "source": 18,
+      "target": 17
+    },
+    {
+      "chapter": "2CH.13",
+      "source": 22,
+      "target": 23
+    },
+    {
+      "chapter": "2CH.14",
+      "source": 15,
+      "target": 14
+    }
+  ],
+  "equalCountChapters": 789,
+  "neighborLexicalDiagnostic": {
+    "comparator": "ARC1911, same mirror commit; not Hebrew semantic proof",
+    "method": "accent-stripped token Dice; equal-count chapters only; minimum 4 source tokens; neighbor score >=0.55 and improvement >=0.30",
+    "flagCount": 0,
+    "flags": []
+  },
+  "confirmedBoundaryIssues": [
+    {
+      "sourceRefs": [
+        "GEN.1.1",
+        "GEN.1.2"
+      ],
+      "targetRefs": [
+        "GEN.1.1",
+        "GEN.1.2"
+      ],
+      "reason": "Beginning clause of Hebrew GEN.1.2 occurs at end of BDL GEN.1.1; preserve original Portuguese wording and transfer only that clause after source validation.",
+      "status": "reviewed observation, not applied"
+    }
+  ],
+  "limitations": [
+    "Marker scan, not production XML/USFM parsing",
+    "Mirror conversion, not exact official USFM bytes",
+    "Counts and exact ID intersection do not establish semantic equivalence",
+    "Neighbor lexical scan can miss clause transfers and produce false positives",
+    "No candidate package, no reviewed full mapping, no partition approval"
+  ]
+}

@@ -59,3 +59,6 @@ Unpublished candidates and local review viewer: [successful full build 498925983
 
 ## Spanish RV1909 v1
 [Release review](docs/RV1909_V1_REVIEW.md) and hash-bound approval in config/rv1909-release.json. Build with `python scripts/build_edition.py` after the English v1 builders; validate with `python scripts/release_rv1909.py`. Stage only after approval using `--stage`. [Verified deployment 50002451918](https://github.com/elfifo4/bible-translations/actions/runs/50002451918), 2026-12-17. [Download Spanish v1](https://elfifo4.github.io/bible-translations/rv1909/v1/tanakh.json.gz). Spanish v2 stays unpublished. Reusable [add-bible-translation skill](.agents/skills/add-bible-translation/SKILL.md).
+
+## Brazilian Portuguese BDL v1
+Bíblia Desbloqueada Literal 6.10, language `pt-BR`, CC BY-SA 4.0. The [release review](docs/BDL_V1_REVIEW.md) and `config/bdl-release.json` pin the exact source, package, both alignment audits and full attribution notice. After staging JPS, BSB and RV1909, run `python scripts/release_bdl.py --stage`. Publication is gated by CI and the Pages deployment's live verification. Once deployed, the catalog advertises `bdl/v1/tanakh.json.gz` and the versioned public notice is `bdl/v1/credits.txt`. No partition offsets in v1.
