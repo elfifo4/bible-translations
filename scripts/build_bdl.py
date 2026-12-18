@@ -10,6 +10,34 @@ from build_edition import map_edition
 from bdl_source import read_bdl,SOURCE_URL,SOURCE_SHA
 from source_reconstruction import reconstruct
 
+def restore_psalm49(mapped, titles, audit, review):
+    """Restore exactly the owner-approved parallel heading after source reconstruction.
+
+    Keep original source inventory unchanged; the donor is explicitly a copied
+    superscription, not another consumed source segment.
+    """
+    restorations=review.get("editorialRestorations", [])
+    if len(restorations)!=1:
+        raise ValueError("expected exactly one authorized restoration")
+    r=restorations[0]
+    target,donor=r["target"],r["donorSourceRef"]
+    if (target,donor,r["donorTarget"])!=("PSA.49.1","PSA.47.1","PSA.47.1"):
+        raise ValueError("unexpected restoration references")
+    if (audit["missing"]!=[target] or audit["issues"] or audit["unusedSuperscriptions"]
+            or target in mapped or target in titles or audit.get("reconstructedSourceCount")!=23145):
+        raise ValueError("unexpected upstream gap or incomplete source reconstruction")
+    text=titles.get(donor)
+    if (not text or text!=r["expectedText"] or mapped.get(donor,{}).get("text")!=text
+            or mapped[donor]["sourceRefs"]!=[donor] or not r.get("approvedOn") or not r.get("reason")):
+        raise ValueError("restoration donor text or approval mismatch")
+    provenance={**r,"type":"parallelSuperscription","sourceSha256":SOURCE_SHA}
+    mapped[target]={"book":"PSA","chapter":49,"verse":1,"text":text,
+        "sourceRef":donor,"sourceRefs":[donor],"mappingMethod":"editorialParallelRestoration",
+        "editorialRestoration":provenance}
+    audit.update(upstreamMissing=[target],missing=[],mappedVerseCount=len(mapped),
+        editorialRestorations=[provenance])
+    return provenance
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--source",required=True,type=Path)
@@ -47,6 +75,8 @@ def main():
         audit["reconstructedSourceCount"]=len(sources)
     else:
         audit["reconstructedSourceCount"]=0
+    restoration=restore_psalm49(mapped,titles,audit,review)
+    audit["byMappingMethod"]=dict(Counter(v["mappingMethod"] for v in mapped.values()))
     expected={ref(v["book"],v["chapter"],v["verse"]) for v in reference["verses"]}
     if set(mapped)-expected or set(audit["missing"])!=expected-set(mapped):
         raise ValueError("target inventory mismatch")
@@ -57,7 +87,7 @@ def main():
     (a.out/"source-rows.json.gz").write_bytes(gzip.compress(json_bytes({"verses":rows,"superscriptions":titles,**meta}),mtime=0))
     payload={"schemaVersion":1,"editionId":"bdl","version":1,"sourceSha256":SOURCE_SHA,"versification":"bible-rag-hebrew",
              "source":SOURCE_URL,"license":"CC BY-SA 4.0","sourceOnly":source_only,"verses":[mapped[k] for k in sorted(mapped,key=sort_ref)],
-             "sourceMetadata":{**meta,"superscriptions":titles},"attribution":attribution}
+             "sourceMetadata":{**meta,"superscriptions":titles},"editorialRestorations":[restoration],"attribution":attribution}
     raw=json_bytes(payload)
     compressed=gzip.compress(raw,compresslevel=9,mtime=0)
     audit.update(packageSha256=digest(compressed),sizeBytes=len(compressed),uncompressedSizeBytes=len(raw))

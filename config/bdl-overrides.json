@@ -250,7 +250,7 @@
     },
     "PSA.49.1": {
       "sourceText": "Ouvi isto, vós, todos os povos; dai ouvidos, vós, todos os habitantes do mundo,",
-      "reason": "Source lacks Hebrew PSA.49.1 superscription; do not synthesize it",
+      "reason": "Original source Psalm 49:1 is Hebrew Psalm 49:2; missing superscription restored separately with explicit editorial provenance",
       "segments": [
         {
           "target": "PSA.49.2",
@@ -283,5 +283,16 @@
         }
       ]
     }
-  }
+  },
+  "editorialRestorations": [
+    {
+      "target": "PSA.49.1",
+      "donorSourceRef": "PSA.47.1",
+      "donorTarget": "PSA.47.1",
+      "expectedText": "Para o regente musical. Salmo dos filhos de Corá.",
+      "hebrewText": "למנצח לבני קרח מזמור",
+      "reason": "Owner approved copying the existing BDL superscription from Psalm 47:1 after historical search established the omission in Psalm 49:1; identical Hebrew wording also at Psalm 85:1.",
+      "approvedOn": "2026-12-18"
+    }
+  ]
 }
