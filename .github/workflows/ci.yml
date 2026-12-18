@@ -46,6 +46,8 @@ jobs:
           if python -c 'import json,sys; sys.exit(not json.load(open("config/rv1909-release.json"))["mappingReviewed"])'; then
             python scripts/release_rv1909.py --stage
           fi
+      - name: Exercise approved BDL v1 staging (no deploy)
+        run: python scripts/release_bdl.py --stage
       - name: Validate staged edition display names
         env:
           REQUIRE_BUILT_MANIFEST: '1'
@@ -71,5 +73,12 @@ jobs:
         with:
           name: translation-candidates-and-audit
           path: build/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bdl-candidate-and-audits
+          path: bdl-candidate/
           if-no-files-found: warn
           retention-days: 14

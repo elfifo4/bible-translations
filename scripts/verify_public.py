@@ -8,6 +8,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urljoin
 from build import ROOT
+from bdl_attribution import CREDITS_PATH
 
 BASE="https://elfifo4.github.io/bible-translations/"
 def fetch(path):
@@ -26,20 +27,33 @@ def matches_existing_descriptor(live, expected):
         live = dict(live, name=expected["name"])
     return live == expected
 
+def verify_existing(expected,live):
+    if live.get("schemaVersion")!=expected["schemaVersion"]:
+        raise ValueError("Live manifest schema mismatch")
+    entries={e["id"]:e for e in live["editions"]}
+    if len(entries)!=len(live["editions"]):
+        raise ValueError("Duplicate live ID")
+    configs={"rv1909":"rv1909-release.json","bdl":"bdl-release.json"}
+    def approved(e):
+        path=configs.get(e["id"])
+        if not path:return False
+        release=json.loads((ROOT/"config"/path).read_bytes())
+        return release["mappingReviewed"] and e["sha256"]==release["approvedPackageSha256"]
+    for e in expected["editions"]:
+        present=entries.get(e["id"])
+        # Only the new approved BDL may be absent prior to its first deployment.
+        if present is None and e["id"]=="bdl" and approved(e):continue
+        if not matches_existing_descriptor(present,e):
+            raise ValueError("Existing immutable public descriptor changed: "+e["id"])
+    extra=set(entries)-{e["id"] for e in expected["editions"]}
+    if any(not approved(entries[x]) for x in extra):
+        raise ValueError("Unexpected extra public edition")
+
 def verify(existing_only=False):
     expected=json.loads((ROOT/"build/manifest.json").read_bytes())
     live=json.loads(fetch("manifest.json"))
     if existing_only:
-        if live.get("schemaVersion")!=expected["schemaVersion"]:
-            raise ValueError("Live manifest schema mismatch")
-        entries={e["id"]:e for e in live["editions"]}
-        if len(entries)!=len(live["editions"]) or any(not matches_existing_descriptor(entries.get(e["id"]), e) for e in expected["editions"]):
-            raise ValueError("Existing immutable public descriptors changed")
-        extra=set(entries)-{e["id"] for e in expected["editions"]}
-        if extra:
-            release=json.loads((ROOT/"config/rv1909-release.json").read_bytes())
-            if extra!={"rv1909"} or not release["mappingReviewed"] or entries["rv1909"]["sha256"]!=release["approvedPackageSha256"]:
-                raise ValueError("Unexpected extra public edition")
+        verify_existing(expected,live)
     elif live!=expected:
         raise ValueError("Live manifest differs from reviewed build")
     reference=json.loads(gzip.decompress((ROOT/"build/jps1917/v1/tanakh.json.gz").read_bytes()))
@@ -57,6 +71,11 @@ def verify(existing_only=False):
             or p["version"]!=edition["version"] or len(ids)!=edition["verseCount"]
             or ids!=expected_ids or len(ids)!=len(p["verses"]) or any(not v["text"].strip() for v in p["verses"])):
             raise ValueError(f"Public package content mismatch: {edition['id']}")
+        if edition["id"]=="bdl":
+            credits=fetch(CREDITS_PATH)
+            release=json.loads((ROOT/"config/bdl-release.json").read_bytes())
+            if hashlib.sha256(credits).hexdigest()!=release["approvedCreditsSha256"] or p["attributionNotice"].encode("utf-8")!=credits:
+                raise ValueError("Public BDL attribution mismatch")
         print("Verified live:",edition["id"],edition["version"],len(data),len(ids),edition["sha256"])
 if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("--existing-only",action="store_true");args=parser.parse_args()

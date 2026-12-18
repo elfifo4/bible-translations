@@ -13,6 +13,7 @@ from build import ROOT,digest,ref,json_bytes
 from bdl_source import read_bdl,SOURCE_SHA
 from partition_hebrew import reference_rows
 from source_reconstruction import reconstruct
+from bdl_attribution import notice
 
 def require(condition, message):
     if not condition:
@@ -76,6 +77,7 @@ def validate(data,rows,titles,metadata,hebrew,review):
     original_notice=json.loads((ROOT/"docs/BDL_OFFICIAL_SOURCE_AUDIT.json").read_bytes())
     require(data["attribution"]==original_notice and len(original_notice["contributors"])==371
             and len(original_notice["checkingEntity"])==51,"attribution inventory")
+    require(data["attributionNotice"]==notice(),"complete attribution notice mismatch")
     return {"targetVerses":len(verses),"books":39,"chapters":929,"sourceRowsReconstructed":len(sources),
             "editorialRestorationCount":1,"sourceOnly":3,"hebrewHeadingEquality":True,"appVerseFieldCapsPassed":True,
             "maxVerseUtf16":max(utf16(v["text"]) for v in verses),"releaseReady":False}

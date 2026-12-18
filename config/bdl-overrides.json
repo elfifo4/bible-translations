@@ -282,6 +282,316 @@
           "join": true
         }
       ]
+    },
+    "EXO.14.16": {
+      "sourceText": "Levanta o teu cajado, estende a tua mão sobre o mar e divide-o em dois, para que o povo de Israel atravesse o mar em terra seca. Sabe que endurecerei os corações dos egípcios, para os perseguir.",
+      "reason": "Hebrew 14:17 begins with God hardening the Egyptians and their pursuit",
+      "segments": [
+        {
+          "target": "EXO.14.16",
+          "text": "Levanta o teu cajado, estende a tua mão sobre o mar e divide-o em dois, para que o povo de Israel atravesse o mar em terra seca."
+        },
+        {
+          "target": "EXO.14.17",
+          "text": "Sabe que endurecerei os corações dos egípcios, para os perseguir."
+        }
+      ]
+    },
+    "EXO.14.17": {
+      "sourceText": "Serei honrado por causa de Faraó e todo seu exército, suas carruagens e seus cavaleiros.",
+      "reason": "Hebrew 14:17 begins with God hardening the Egyptians and their pursuit; join original next source",
+      "segments": [
+        {
+          "target": "EXO.14.17",
+          "text": "Serei honrado por causa de Faraó e todo seu exército, suas carruagens e seus cavaleiros.",
+          "join": true
+        }
+      ]
+    },
+    "JOS.24.22": {
+      "sourceText": "Então, Josué disse ao povo: \"Sois testemunhas contra vós mesmos de que escolhestes servir a Yahweh\". Eles disseram: \"Somos testemunhas\". Josué disse:",
+      "reason": "Speaker attribution introduces the speech that starts Hebrew 24:23",
+      "segments": [
+        {
+          "target": "JOS.24.22",
+          "text": "Então, Josué disse ao povo: \"Sois testemunhas contra vós mesmos de que escolhestes servir a Yahweh\". Eles disseram: \"Somos testemunhas\"."
+        },
+        {
+          "target": "JOS.24.23",
+          "text": "Josué disse:"
+        }
+      ]
+    },
+    "JOS.24.23": {
+      "sourceText": "\"Agora, jogai fora os deuses estrangeiros que estão convosco e inclinai o vosso coração a Yahweh, o Deus de Israel\".",
+      "reason": "Speaker attribution introduces the speech that starts Hebrew 24:23; join original next source",
+      "segments": [
+        {
+          "target": "JOS.24.23",
+          "text": "\"Agora, jogai fora os deuses estrangeiros que estão convosco e inclinai o vosso coração a Yahweh, o Deus de Israel\".",
+          "join": true
+        }
+      ]
+    },
+    "1CH.8.12": {
+      "sourceText": "Os filhos de Elpaal eram Héber, Misã e Semede (que construiu Ono e Lode com seus povoados vizinhos). Havia também Berias e Sema.",
+      "reason": "Hebrew 8:13 starts with Beriah and Shema",
+      "segments": [
+        {
+          "target": "1CH.8.12",
+          "text": "Os filhos de Elpaal eram Héber, Misã e Semede (que construiu Ono e Lode com seus povoados vizinhos)."
+        },
+        {
+          "target": "1CH.8.13",
+          "text": "Havia também Berias e Sema."
+        }
+      ]
+    },
+    "1CH.8.13": {
+      "sourceText": "Eles foram cabeças dos clãs que viveram em Aijalom, os quais expulsaram os habitantes de Gate.",
+      "reason": "Hebrew 8:13 starts with Beriah and Shema; join original next source",
+      "segments": [
+        {
+          "target": "1CH.8.13",
+          "text": "Eles foram cabeças dos clãs que viveram em Aijalom, os quais expulsaram os habitantes de Gate.",
+          "join": true
+        }
+      ]
+    },
+    "1CH.27.30": {
+      "sourceText": "sobre os camelos, estava Obil, o ismaelita; sobre as jumentas, estava Jedias, o merononita; sobre os rebanhos, estava Jaziz, o hagrita.",
+      "reason": "Hebrew 27:31 starts with supervision of sheep/flocks by Jaziz",
+      "segments": [
+        {
+          "target": "1CH.27.30",
+          "text": "sobre os camelos, estava Obil, o ismaelita; sobre as jumentas, estava Jedias, o merononita;"
+        },
+        {
+          "target": "1CH.27.31",
+          "text": "sobre os rebanhos, estava Jaziz, o hagrita."
+        }
+      ]
+    },
+    "1CH.27.31": {
+      "sourceText": "Todos esses estavam supervisionando as propriedades do rei Davi.",
+      "reason": "Hebrew 27:31 starts with supervision of sheep/flocks by Jaziz; join original next source",
+      "segments": [
+        {
+          "target": "1CH.27.31",
+          "text": "Todos esses estavam supervisionando as propriedades do rei Davi.",
+          "join": true
+        }
+      ]
+    },
+    "PSA.132.15": {
+      "sourceText": "Eu a abençoarei abundantemente com provisões;",
+      "reason": "Hebrew 132:15 ends with satisfying the poor with bread; 132:16 begins with clothing priests with salvation",
+      "segments": [
+        {
+          "target": "PSA.132.15",
+          "text": "Eu a abençoarei abundantemente com provisões;"
+        }
+      ]
+    },
+    "PSA.132.16": {
+      "sourceText": "saciarei seus pobres com pão. Vestirei seus sacerdotes com salvação; seus fiéis bradarão de alegria.",
+      "reason": "Hebrew 132:15 ends with satisfying the poor with bread; 132:16 begins with clothing priests with salvation",
+      "segments": [
+        {
+          "target": "PSA.132.15",
+          "text": "saciarei seus pobres com pão.",
+          "join": true
+        },
+        {
+          "target": "PSA.132.16",
+          "text": "Vestirei seus sacerdotes com salvação; seus fiéis bradarão de alegria."
+        }
+      ]
+    },
+    "GEN.8.12": {
+      "sourceText": "Assim, Noé soube que as águas tinham diminuído sobre a terra. Ele esperou ainda outros sete dias e soltou a pomba novamente. Ela não retornou mais para ele.",
+      "reason": "Hebrew GEN 8:11 includes Noah knowing waters receded",
+      "segments": [
+        {
+          "target": "GEN.8.11",
+          "text": "Assim, Noé soube que as águas tinham diminuído sobre a terra.",
+          "join": true
+        },
+        {
+          "target": "GEN.8.12",
+          "text": "Ele esperou ainda outros sete dias e soltou a pomba novamente. Ela não retornou mais para ele."
+        }
+      ]
+    },
+    "GEN.11.32": {
+      "sourceText": "Foram até Harã e se estabeleceram ali. Terá viveu duzentos e cinco anos e depois morreu em Harã.",
+      "reason": "Hebrew GEN 11:31 includes arrival and settlement in Haran",
+      "segments": [
+        {
+          "target": "GEN.11.31",
+          "text": "Foram até Harã e se estabeleceram ali.",
+          "join": true
+        },
+        {
+          "target": "GEN.11.32",
+          "text": "Terá viveu duzentos e cinco anos e depois morreu em Harã."
+        }
+      ]
+    },
+    "GEN.24.6": {
+      "sourceText": "\"E se a mulher não estiver disposta a me seguir até esta terra? Devo levar teu filho de volta à terra da qual ele veio?\". Abraão lhe disse: \"Certifica-te de que tu não leves meu filho de volta!",
+      "reason": "Hebrew GEN 24:5 contains servant question",
+      "segments": [
+        {
+          "target": "GEN.24.5",
+          "text": "\"E se a mulher não estiver disposta a me seguir até esta terra? Devo levar teu filho de volta à terra da qual ele veio?\".",
+          "join": true
+        },
+        {
+          "target": "GEN.24.6",
+          "text": "Abraão lhe disse: \"Certifica-te de que tu não leves meu filho de volta!"
+        }
+      ]
+    },
+    "1KI.18.33": {
+      "sourceText": "A seguir, ele armou a lenha para o fogo, dividiu o novilho em pedaços, e colocou os pedaços sobre a lenha. Ele disse: \"Enchei quatro cântaros de água e despejai sobre o sacrifício e sobre a lenha\".",
+      "reason": "Hebrew 1KI 18:34 starts first water command",
+      "segments": [
+        {
+          "target": "1KI.18.33",
+          "text": "A seguir, ele armou a lenha para o fogo, dividiu o novilho em pedaços, e colocou os pedaços sobre a lenha."
+        },
+        {
+          "target": "1KI.18.34",
+          "text": "Ele disse: \"Enchei quatro cântaros de água e despejai sobre o sacrifício e sobre a lenha\"."
+        }
+      ]
+    },
+    "1KI.18.34": {
+      "sourceText": "Então disse: \"Façai pela segunda vez\", e eles fizeram isto pela segunda vez. Mais uma vez, ele disse: \"Façai uma terceira vez\", e eles fizeram pela terceira vez.",
+      "reason": "Hebrew 1KI 18:34 starts first water command",
+      "segments": [
+        {
+          "target": "1KI.18.34",
+          "text": "Então disse: \"Façai pela segunda vez\", e eles fizeram isto pela segunda vez. Mais uma vez, ele disse: \"Façai uma terceira vez\", e eles fizeram pela terceira vez.",
+          "join": true
+        }
+      ]
+    },
+    "1KI.20.2": {
+      "sourceText": "Enviou mensageiros à cidade de Acabe, rei de Israel, e lhe disse: \"Ben-Hadade te diz:",
+      "reason": "Hebrew 1KI 20:3 starts message introduction",
+      "segments": [
+        {
+          "target": "1KI.20.2",
+          "text": "Enviou mensageiros à cidade de Acabe, rei de Israel,"
+        },
+        {
+          "target": "1KI.20.3",
+          "text": "e lhe disse: \"Ben-Hadade te diz:"
+        }
+      ]
+    },
+    "1KI.20.3": {
+      "sourceText": "'Tua prata e teu ouro são meus. Também tuas mulheres e crianças, as melhores, agora são minhas'\".",
+      "reason": "Hebrew 1KI 20:3 starts message introduction",
+      "segments": [
+        {
+          "target": "1KI.20.3",
+          "text": "'Tua prata e teu ouro são meus. Também tuas mulheres e crianças, as melhores, agora são minhas'\".",
+          "join": true
+        }
+      ]
+    },
+    "2KI.18.33": {
+      "sourceText": "Por acaso algum dos deuses dos povos os resgatou do poder do rei da Assíria? Onde estão os deuses de Hamate e de Arpade?",
+      "reason": "Hebrew 2KI 18:34 starts Hamath and Arpad question",
+      "segments": [
+        {
+          "target": "2KI.18.33",
+          "text": "Por acaso algum dos deuses dos povos os resgatou do poder do rei da Assíria?"
+        },
+        {
+          "target": "2KI.18.34",
+          "text": "Onde estão os deuses de Hamate e de Arpade?"
+        }
+      ]
+    },
+    "2KI.18.34": {
+      "sourceText": "Onde estão os deuses de Sefarvaim, de Hena e de Iva? Algum desses resgatou Samaria de minha mão?",
+      "reason": "Hebrew 2KI 18:34 starts Hamath and Arpad question",
+      "segments": [
+        {
+          "target": "2KI.18.34",
+          "text": "Onde estão os deuses de Sefarvaim, de Hena e de Iva? Algum desses resgatou Samaria de minha mão?",
+          "join": true
+        }
+      ]
+    },
+    "1CH.2.49": {
+      "sourceText": "Ela também gerou Saafe, pai de Madmana, Seva, pai de Macbena e de Gibeá. A filha de Calebe foi Acsa. Esses foram os descendentes de Calebe.",
+      "reason": "Hebrew 1CH 2:50 starts Caleb genealogy",
+      "segments": [
+        {
+          "target": "1CH.2.49",
+          "text": "Ela também gerou Saafe, pai de Madmana, Seva, pai de Macbena e de Gibeá. A filha de Calebe foi Acsa."
+        },
+        {
+          "target": "1CH.2.50",
+          "text": "Esses foram os descendentes de Calebe."
+        }
+      ]
+    },
+    "1CH.2.50": {
+      "sourceText": "Os filhos de Hur foram estes: seu primogênito Efrata, Sobal, pai de Quiriate-Jearim,",
+      "reason": "Hebrew 1CH 2:50 starts Caleb genealogy",
+      "segments": [
+        {
+          "target": "1CH.2.50",
+          "text": "Os filhos de Hur foram estes: seu primogênito Efrata, Sobal, pai de Quiriate-Jearim,",
+          "join": true
+        }
+      ]
+    },
+    "2CH.3.2": {
+      "sourceText": "Ele preparou o lugar que Davi planejou para isto, na eira de Ornã, o jebuseu. Ele começou a construir no segundo dia do segundo mês, no quarto ano do seu reino.",
+      "reason": "Hebrew 2CH 3:1 contains threshing floor of Ornan",
+      "segments": [
+        {
+          "target": "2CH.3.1",
+          "text": "Ele preparou o lugar que Davi planejou para isto, na eira de Ornã, o jebuseu.",
+          "join": true
+        },
+        {
+          "target": "2CH.3.2",
+          "text": "Ele começou a construir no segundo dia do segundo mês, no quarto ano do seu reino."
+        }
+      ]
+    },
+    "PSA.68.12": {
+      "sourceText": "Reis de exércitos fogem. Eles fogem e as mulheres que esperam em casa dividem os despojos: pombas cobertas com prata e suas asas, com ouro amarelo.",
+      "reason": "Hebrew PSA 68:14 contains the dove imagery; preserve source clause order across target split, inversion within 68:14 retained",
+      "segments": [
+        {
+          "target": "PSA.68.13",
+          "text": "Reis de exércitos fogem. Eles fogem e as mulheres que esperam em casa dividem os despojos:"
+        },
+        {
+          "target": "PSA.68.14",
+          "text": "pombas cobertas com prata e suas asas, com ouro amarelo."
+        }
+      ]
+    },
+    "PSA.68.13": {
+      "sourceText": "Quando alguns de vós ficastes entre os currais, por que fizestes isso?",
+      "reason": "Hebrew PSA 68:14 contains the dove imagery; preserve source clause order across target split, inversion within 68:14 retained",
+      "segments": [
+        {
+          "target": "PSA.68.14",
+          "text": "Quando alguns de vós ficastes entre os currais, por que fizestes isso?",
+          "join": true
+        }
+      ]
     }
   },
   "editorialRestorations": [

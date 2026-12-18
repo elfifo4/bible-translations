@@ -10,3 +10,6 @@
 
 ## Reina-Valera 1909 (RV1909)
 Source: eBible.org, spaRV1909, https://ebible.org/spaRV1909/copyright.htm. Spanish Castellano 1909, Reina y Valera. Public Domain as declared by eBible. Source files dated 2015-08-10; archive SHA-256 25da82e20aafba5a1c4e7bc3ab4805e098a72fcbe2ded4c05dc17539c9e7dfc1. Original USFM markup stripped for reading; source references and documented source-only variants retained. No New Testament or extra-canonical books are published. Strong tags from the source are used for diagnostics, not distributed in production payload.
+
+## Bíblia Desbloqueada Literal (BDL)
+Door43 World Missions Community / Wycliffe Associates, version 6.10 (2022-03-30). Original work available at https://door43.org/. Licensed CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/. Adaptation: Tanakh subset, Hebrew numbering, clause boundaries, normalized USFX, historical 2 Samuel 17:5–7 repairs and one explicitly documented Psalm 49:1 parallel restoration. The complete original attribution, contributors, checking entities and change/provenance notice are embedded in the v1 package and generated as `bdl/v1/credits.txt`. The data and its adaptations remain CC BY-SA 4.0; no endorsement implied, no warranties. See [source and release review](docs/BDL_V1_REVIEW.md).

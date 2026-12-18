@@ -9,6 +9,7 @@ from build import ROOT,digest,json_bytes,sort_ref,ref
 from build_edition import map_edition
 from bdl_source import read_bdl,SOURCE_URL,SOURCE_SHA
 from source_reconstruction import reconstruct
+from bdl_attribution import notice
 
 def restore_psalm49(mapped, titles, audit, review):
     """Restore exactly the owner-approved parallel heading after source reconstruction.
@@ -87,7 +88,7 @@ def main():
     (a.out/"source-rows.json.gz").write_bytes(gzip.compress(json_bytes({"verses":rows,"superscriptions":titles,**meta}),mtime=0))
     payload={"schemaVersion":1,"editionId":"bdl","version":1,"sourceSha256":SOURCE_SHA,"versification":"bible-rag-hebrew",
              "source":SOURCE_URL,"license":"CC BY-SA 4.0","sourceOnly":source_only,"verses":[mapped[k] for k in sorted(mapped,key=sort_ref)],
-             "sourceMetadata":{**meta,"superscriptions":titles},"editorialRestorations":[restoration],"attribution":attribution}
+             "sourceMetadata":{**meta,"superscriptions":titles},"editorialRestorations":[restoration],"attribution":attribution,"attributionNotice":notice()}
     raw=json_bytes(payload)
     compressed=gzip.compress(raw,compresslevel=9,mtime=0)
     audit.update(packageSha256=digest(compressed),sizeBytes=len(compressed),uncompressedSizeBytes=len(raw))
