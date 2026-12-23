@@ -8,6 +8,7 @@ on:
       - 'config/bsb-release.json'
       - 'config/rv1909-release.json'
       - 'config/bdl-release.json'
+      - 'config/lsg1910-release.json'
 permissions:
   contents: read
   actions: read
@@ -45,6 +46,11 @@ jobs:
         run: |
           if python -c 'import json,sys; sys.exit(not json.load(open("config/bdl-release.json"))["mappingReviewed"])'; then
             python scripts/release_bdl.py --stage
+          fi
+      - name: Include LSG 1910 only if reviewed
+        run: |
+          if python -c 'import json,sys; sys.exit(not json.load(open("config/lsg1910-release.json"))["mappingReviewed"])'; then
+            python scripts/release_lsg1910.py --stage
           fi
       - run: rm -f build/candidate-manifest.json build/audit.json build/source-hashes.json build/source-rows.json.gz build/engjps_usfm.zip build/bsb-candidate-manifest.json build/bsb-audit.json build/bsb-source-rows.json.gz
       - name: Validate staged edition display names

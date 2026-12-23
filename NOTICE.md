@@ -13,3 +13,6 @@ Source: eBible.org, spaRV1909, https://ebible.org/spaRV1909/copyright.htm. Spani
 
 ## Bíblia Desbloqueada Literal (BDL)
 Door43 World Missions Community / Wycliffe Associates, version 6.10 (2022-03-30). Original work available at https://door43.org/. Licensed CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/. Adaptation: Tanakh subset, Hebrew numbering, clause boundaries, normalized USFX, historical 2 Samuel 17:5–7 repairs and one explicitly documented Psalm 49:1 parallel restoration. The complete original attribution, contributors, checking entities and change/provenance notice are embedded in the v1 package and generated as `bdl/v1/credits.txt`. The data and its adaptations remain CC BY-SA 4.0; no endorsement implied, no warranties. See [source and release review](docs/BDL_V1_REVIEW.md).
+
+## Louis Segond 1910 (French)
+Louis Segond, 1910; public domain according to [eBible's source notice](https://ebible.org/fraLSG/copyright.htm). Digital source: https://ebible.org/Scriptures/fraLSG_usfm.zip . Adaptation: Tanakh subset, Hebrew verse numbering, exact source-preserving clause alignment, normalized whitespace and removal of USFM editorial markup. No Strong annotations distributed in the app package. [Source and review](docs/LSG1910_V1_REVIEW.md).
