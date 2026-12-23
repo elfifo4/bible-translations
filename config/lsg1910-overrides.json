@@ -1,0 +1,104 @@
+{
+  "sourceSha256": "8099c448e9595dca7271ac6ec808bd19156b5a31e252bf753293a0e5d4ac1f3e",
+  "transfers": [
+    {
+      "from": "GEN.25.20",
+      "to": "GEN.25.19",
+      "edge": "start",
+      "phrase": "Abraham engendra Isaac.",
+      "reason": "genealogy begins with Abraham fathering Isaac in target verse 19",
+      "sourceText": "Abraham engendra Isaac. Isaac était âgé de quarante ans, quand il prit pour femme Rebecca, fille de Bethuel, l’Araméen, de Paddan-Aram, et sœur de Laban, l’Araméen.",
+      "targetText": "Voici la postérité d’Isaac, fils d’Abraham."
+    },
+    {
+      "from": "GEN.46.34",
+      "to": "GEN.46.33",
+      "edge": "start",
+      "phrase": "Quelle est votre occupation?",
+      "reason": "Pharaoh’s question belongs to preceding Hebrew verse",
+      "sourceText": "Quelle est votre occupation? Vous répondrez: Tes serviteurs ont élevé des troupeaux, depuis notre jeunesse jusqu’à présent, nous et nos pères. De cette manière, vous habiterez dans le pays de Gosen, car tous les bergers sont en abomination aux Égyptiens.",
+      "targetText": "Et quand Pharaon vous appellera, et dira:"
+    },
+    {
+      "from": "EXO.35.18",
+      "to": "EXO.35.19",
+      "edge": "end",
+      "phrase": "les vêtements d’office pour le service dans le sanctuaire,",
+      "reason": "Hebrew verse 19 starts with service garments",
+      "sourceText": "les pieux du tabernacle, les pieux du parvis, et leurs cordages; les vêtements d’office pour le service dans le sanctuaire,",
+      "targetText": "les vêtements sacrés pour le sacrificateur Aaron, et les vêtements de ses fils pour les fonctions du sacerdoce."
+    },
+    {
+      "from": "LEV.7.20",
+      "to": "LEV.7.19",
+      "edge": "start",
+      "phrase": "Tout homme pur peut manger de la chair;",
+      "reason": "permission for a clean person to eat ends Hebrew verse 19",
+      "sourceText": "Tout homme pur peut manger de la chair; mais celui qui, se trouvant en état d’impureté, mangera de la chair du sacrifice d’actions de grâces qui appartient à l’Éternel, celui-là sera retranché de son peuple.",
+      "targetText": "La chair qui a touché quelque chose d’impur ne sera point mangée: elle sera brûlée au feu."
+    },
+    {
+      "from": "LEV.14.20",
+      "to": "LEV.14.19",
+      "edge": "start",
+      "phrase": "Ensuite il égorgera l’holocauste.",
+      "reason": "slaughter of burnt offering ends prior Hebrew verse",
+      "sourceText": "Ensuite il égorgera l’holocauste. Le sacrificateur offrira sur l’autel l’holocauste et l’offrande; et il fera pour cet homme l’expiation, et il sera pur.",
+      "targetText": "Puis le sacrificateur offrira le sacrifice d’expiation; et il fera l’expiation pour celui qui se purifie de sa souillure."
+    },
+    {
+      "from": "2SA.13.17",
+      "to": "2SA.13.16",
+      "edge": "start",
+      "phrase": "Il ne voulut pas l’écouter,",
+      "reason": "refusal to listen closes preceding Hebrew verse",
+      "sourceText": "Il ne voulut pas l’écouter, et appelant le garçon qui le servait, il dit: Qu’on éloigne de moi cette femme et qu’on la mette dehors. Et ferme la porte après elle!",
+      "targetText": "Elle lui répondit: N’augmente pas, en me chassant, le mal que tu m’as déjà fait."
+    },
+    {
+      "from": "1KI.6.11",
+      "to": "1KI.6.12",
+      "edge": "end",
+      "phrase": "Tu bâtis cette maison!",
+      "reason": "the house being built opens Hebrew 6:12",
+      "sourceText": "L’Éternel adressa la parole à Salomon, et lui dit: Tu bâtis cette maison!",
+      "targetText": "Si tu marches selon mes lois, si tu pratiques mes ordonnances, si tu observes et suis tous mes commandements, j’accomplirai à ton égard la promesse que j’ai faite à David, ton père,"
+    },
+    {
+      "from": "2CH.16.3",
+      "to": "2CH.16.2",
+      "edge": "start",
+      "phrase": "Il lui fit dire:",
+      "reason": "Hebrew 16:2 ends with introduction to speech",
+      "sourceText": "Il lui fit dire: Qu’il y ait une alliance entre moi et toi, comme il y en eut une entre mon père et ton père. Voici, je t’envoie de l’argent et de l’or. Va, romps ton alliance avec Baescha, roi d’Israël, afin qu’il s’éloigne de moi.",
+      "targetText": "Asa sortit de l’argent et de l’or des trésors de la maison de l’Éternel et de la maison du roi, et il envoya des messagers vers Ben-Hadad, roi de Syrie, qui habitait à Damas."
+    },
+    {
+      "from": "NUM.28.1",
+      "to": "NUM.28.2",
+      "edge": "end",
+      "phrase": "Donne cet ordre aux enfants d’Israël, et dis-leur:",
+      "reason": "Command to Israelites belongs to Hebrew 28:2",
+      "sourceText": "L’Éternel parla à Moïse, et dit: Donne cet ordre aux enfants d’Israël, et dis-leur:",
+      "targetText": "Vous aurez soin de me présenter, au temps fixé, mon offrande, l’aliment de mes sacrifices consumés par le feu, et qui me sont d’une agréable odeur."
+    },
+    {
+      "from": "JOS.19.11",
+      "to": "JOS.19.10",
+      "edge": "start",
+      "phrase": "La limite de leur héritage s’étendait jusqu’à Sarid.",
+      "reason": "Boundary to Sarid belongs to Hebrew 19:10",
+      "sourceText": "La limite de leur héritage s’étendait jusqu’à Sarid. Elle montait à l’occident vers Mareala, et touchait à Dabbéscheth, puis au torrent qui coule devant Jokneam.",
+      "targetText": "La troisième part échut par le sort aux fils de Zabulon, selon leurs familles."
+    },
+    {
+      "from": "2KI.25.22",
+      "to": "2KI.25.21",
+      "edge": "start",
+      "phrase": "Ainsi Juda fut emmené captif loin de son pays.",
+      "reason": "Exile of Judah concludes Hebrew 25:21",
+      "sourceText": "Ainsi Juda fut emmené captif loin de son pays. Et Nebucadnetsar, roi de Babylone, plaça le reste du peuple, qu’il laissa dans le pays de Juda, sous le commandement de Guedalia, fils d’Achikam, fils de Schaphan.",
+      "targetText": "Le roi de Babylone les frappa et les fit mourir à Ribla, dans le pays de Hamath."
+    }
+  ]
+}

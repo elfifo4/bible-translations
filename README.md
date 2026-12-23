@@ -4,7 +4,7 @@ Versioned, downloadable Tanakh editions for bilingual reading, offline use and B
 
 ## Status
 
-**Production v1:** JPS Tanakh 1917, Berean Standard Bible, and Spanish Reina-Valera 1909 are published and verified. All three are public domain per eBible.org. Each maps to the same 23,202 Hebrew verse IDs across 929 chapters. No Mechon Mamre content is used. Further languages are planned.
+**Reviewed v1 editions:** JPS Tanakh 1917, Berean Standard Bible, Spanish Reina-Valera 1909, Portuguese Bíblia Desbloqueada Literal, and French Louis Segond 1910. See the live manifest for deployed versions. Each maps to the same 23,202 Hebrew verse IDs across 929 chapters. BDL is CC BY-SA 4.0; the other four are public domain per eBible.org. No Mechon Mamre content is used. Further languages are planned.
 
 ## Build locally (Python 3.11+, standard library only)
 
@@ -62,3 +62,7 @@ Unpublished candidates and local review viewer: [successful full build 498925983
 
 ## Brazilian Portuguese BDL v1
 Bíblia Desbloqueada Literal 6.10, language `pt-BR`, CC BY-SA 4.0. The [release review](docs/BDL_V1_REVIEW.md) and `config/bdl-release.json` pin the exact source, package, both alignment audits and full attribution notice. After staging JPS, BSB and RV1909, run `python scripts/release_bdl.py --stage`. Publication is gated by CI and the Pages deployment's live verification. Once deployed, the catalog advertises `bdl/v1/tanakh.json.gz` and the versioned public notice is `bdl/v1/credits.txt`. No partition offsets in v1.
+
+## French LSG 1910 v1
+
+See [full French release review](docs/LSG1910_V1_REVIEW.md). Rebuild and audit using `python scripts/release_lsg1910.py`; `--stage` includes the hash-approved package in the catalog after the other four v1 editions.

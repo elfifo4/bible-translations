@@ -54,12 +54,12 @@ def evidence(he,lex):
 def score(ps,weights):
     return sum(weights.get(p,0) for p in ps)/len(ps) if ps else 0
 
-def audit(payload,hebrew):
+def audit(payload,hebrew,tokenize=tokens):
     verses={key(v):v for v in payload["verses"]}
     if set(verses)!=set(hebrew):raise ValueError("Hebrew ID mismatch")
     keys=sorted(verses,key=sort_ref)
     he={k:he_tokens(v) for k,v in hebrew.items()}
-    pt={k:set(tokens(v["text"])) for k,v in verses.items()}
+    pt={k:set(tokenize(v["text"])) for k,v in verses.items()}
     flags=[];sums=[];counts=Counter()
     # Five disjoint book folds; each flagged row and its in-book neighbors are held out.
     for fold in range(5):
@@ -77,7 +77,7 @@ def audit(payload,hebrew):
                 if adjacent>=.65 and adjacent-own>=.50 and own<.40:
                     flags.append({"ref":k,"neighbor":n,"type":"verse","direction":direction,"own":round(own,4),"adjacent":round(adjacent,4)})
                 for d,clause,rest in boundary_pieces(verses[k]["text"]):
-                    ps,rs=set(tokens(clause)),set(tokens(rest))
+                    ps,rs=set(tokenize(clause)),set(tokenize(rest))
                     if d!=direction or len(ps)<3 or len(rs)<3:continue
                     cs=score(ps,ev[k]);cn=score(ps,ev[n]);r=score(rs,ev[k])
                     if cn>=.85 and cn-cs>=.65 and r>=.45:

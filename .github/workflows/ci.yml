@@ -48,6 +48,8 @@ jobs:
           fi
       - name: Exercise approved BDL v1 staging (no deploy)
         run: python scripts/release_bdl.py --stage
+      - name: Exercise approved French LSG v1 staging (no deploy)
+        run: python scripts/release_lsg1910.py --stage
       - name: Validate staged edition display names
         env:
           REQUIRE_BUILT_MANIFEST: '1'
@@ -80,5 +82,12 @@ jobs:
         with:
           name: bdl-candidate-and-audits
           path: bdl-candidate/
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lsg1910-candidate-and-audits
+          path: lsg-candidate/
           if-no-files-found: warn
           retention-days: 14

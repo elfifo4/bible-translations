@@ -33,7 +33,7 @@ def verify_existing(expected,live):
     entries={e["id"]:e for e in live["editions"]}
     if len(entries)!=len(live["editions"]):
         raise ValueError("Duplicate live ID")
-    configs={"rv1909":"rv1909-release.json","bdl":"bdl-release.json"}
+    configs={"rv1909":"rv1909-release.json","bdl":"bdl-release.json","lsg1910":"lsg1910-release.json"}
     def approved(e):
         path=configs.get(e["id"])
         if not path:return False
@@ -41,8 +41,8 @@ def verify_existing(expected,live):
         return release["mappingReviewed"] and e["sha256"]==release["approvedPackageSha256"]
     for e in expected["editions"]:
         present=entries.get(e["id"])
-        # Only the new approved BDL may be absent prior to its first deployment.
-        if present is None and e["id"]=="bdl" and approved(e):continue
+        # Only an explicitly approved first release may be absent before deployment.
+        if present is None and e["id"] in ("bdl","lsg1910") and approved(e):continue
         if not matches_existing_descriptor(present,e):
             raise ValueError("Existing immutable public descriptor changed: "+e["id"])
     extra=set(entries)-{e["id"] for e in expected["editions"]}
